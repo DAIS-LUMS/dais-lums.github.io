@@ -27,8 +27,16 @@ browser remembers the visitor's choice.
 
 ## Preview
 
-Open `index.html` in a browser, then refresh after each change. The menu links
-between the pages.
+Serve the folder, open http://localhost:8000, and refresh after each change:
+
+```
+python3 -m http.server 8000
+```
+
+Links to the home page point at the folder (`./`, or `../../` from a person's
+page) so the address bar shows `dais-lums.github.io` and not `.../index.html`.
+That needs a server: opening the HTML files straight from disk shows a file
+listing when you click Home.
 
 ## Edit the content
 
@@ -100,7 +108,7 @@ still in the git history, from before the "rebrand the site" commit.
 2. Under **Build and deployment**, choose **Deploy from a branch**.
 3. Select `main` and `/ (root)`, then save.
 
-The site will appear at `https://daisl-lums.github.io/LabWebsite/`.
+The site will appear at `https://dais-lums.github.io/`.
 
 On GitHub's free plan, Pages only works for public repositories. Make this
 repository public first, or upgrade the organization's plan.
