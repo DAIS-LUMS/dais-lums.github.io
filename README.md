@@ -12,9 +12,12 @@ publications.html   papers by year
 news.html           announcements
 assets/styles.css   colors, fonts, and layout
 assets/theme.js     light and dark mode toggle
-assets/brand/mark.svg      the logo mark used in the header and as the browser tab icon
-assets/brand/mark-cloud.svg   the lime cloud mark (the current one)
-assets/brand/mark-box.svg     the original lime-box mark, kept so you can switch back
+assets/brand/mark.svg      the logo used in the header and as the browser tab icon (the hex seal)
+assets/brand/seal.svg      the full hex seal; also shown in the footer of every page
+assets/brand/mark-hex.svg  a compact lime-hexagon version, for very small sizes
+assets/brand/mark-cloud.svg  an earlier mark: the dl in a lime cloud
+assets/brand/mark-box.svg    the first mark: the dl in a lime box
+assets/brand/apple-touch-icon.png  the home-screen icon on iPhones and iPads
 assets/lab-photo.jpg  group photo, shown as the banner on the home page
 assets/people/      portraits for people.html (square, about 320 px)
 ```
@@ -60,30 +63,35 @@ for the name and headings and Inter for body text. The wordmark is `dais` follow
 by a blinking lime bar: the bar is both the letter l and a terminal cursor. The
 blinking stops for visitors who prefer reduced motion.
 
+The logo is the **hex seal**: a hexagonal crest with the lab's name running around
+the edge, the pixel `dl` on a lime core, and a team of agents on the corners (calm
+ones in bone, one red intruder at the top), echoing the guardrail in the home-page
+animation. The lettering in `seal.svg` is outlined, so it looks the same everywhere
+without needing the font.
+
 In light mode lime is too close to the background to carry text or thin lines, so
 the accent there is ink and lime is only used as a solid fill (the button text, the
 labels, the cursor). In dark mode the accent is lime. Both are set in the variables
 at the top of `assets/styles.css`.
 
-**Switch the logo back to the original lime box** (one file; the header and the tab
-icon both read it):
+**Change the logo** (one file; the header and the tab icon both read it):
 
 ```
-cp assets/brand/mark-box.svg assets/brand/mark.svg
+cp assets/brand/mark-hex.svg assets/brand/mark.svg     # the compact hexagon
+cp assets/brand/mark-cloud.svg assets/brand/mark.svg   # the cloud
+cp assets/brand/mark-box.svg assets/brand/mark.svg     # the original box
+cp assets/brand/seal.svg assets/brand/mark.svg         # back to the full seal
 ```
 
-and to go back to the cloud: `cp assets/brand/mark-cloud.svg assets/brand/mark.svg`.
-
-**Go back to the old teal and navy look entirely:** the whole site as it was before
-this rebrand is saved in `~/LUMS/LabWebsite-before-L-rebrand.tar.gz`. Unpack it
-somewhere else and copy the files you want back.
+The footer uses `seal.svg` directly. The old teal and navy look of the site is
+still in the git history, from before the "rebrand the site" commit.
 
 ## Before going live
 
 - [ ] Replace the placeholder people, projects, publications, and news
 - [ ] Check the hero text and research descriptions (they are drafts)
-- [ ] Replace `contact@example.com` in every HTML file (use search: `grep -rl contact@example.com .`)
-- [ ] Replace or remove the `href="#"` links
+- [x] Contact email is Dr. Qazi's LUMS address (in the footer of every page)
+- [x] No placeholder `href="#"` links are left
 
 ## Publish with GitHub Pages
 
