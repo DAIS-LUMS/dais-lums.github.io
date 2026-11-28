@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>People · DAISL @ LUMS</title>
-  <meta name="description" content="Faculty, students, and alumni of the Distributed and AI Systems Lab at LUMS.">
+  <meta name="description" content="Faculty and researchers of the Distributed and AI Systems Lab at LUMS, and the projects they work on with Dr. Zafar Ayyub Qazi.">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/theme.js"></script>
 </head>
@@ -19,9 +19,10 @@
   <!-- Header: the same on every page. aria-current marks the open page. -->
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/favicon.svg" alt="" width="28" height="28">
-        <span>DAISL <span class="brand-sub">@ LUMS</span></span>
+      <a class="brand" href="index.html" aria-label="DAISL at LUMS, home">
+        <img src="assets/brand/mark.svg" alt="" width="40" height="40">
+        <span class="wordmark" aria-hidden="true">dais<i></i></span>
+        <span class="brand-sub" aria-hidden="true">@ LUMS</span>
       </a>
       <nav aria-label="Main">
         <a href="index.html">Home</a>
@@ -42,24 +43,24 @@
     <div class="page-header">
       <div class="wrap">
         <h1>People</h1>
-        <p class="lead">The faculty and students behind the lab's work.</p>
+        <p class="lead">The faculty and researchers behind the lab's work. Select a person to see their projects with Dr. Zafar Ayyub Qazi.</p>
       </div>
     </div>
 
-    <!-- To use a photo, replace <span class="avatar ...">FN</span> with
-         <img class="avatar ..." src="assets/people/name.jpg" alt=""> -->
+    <!-- Photos live in assets/people/ (square, about 320 px). Each person also has a page at people/<name>/index.html,
+         which holds their projects. To add someone, copy a card here and copy one of those folders. -->
 
     <section class="section">
       <div class="wrap">
         <h2>Faculty</h2>
-        <!-- Copy one <article> per faculty member -->
-        <article class="profile">
-          <span class="avatar large">FN</span>
+
+        <article class="profile" id="zafar">
+          <a class="avatar-link" href="people/zafar/" tabindex="-1" aria-hidden="true"><img class="avatar large" src="assets/people/zafar-qazi.jpg" width="140" height="140" alt=""></a>
           <div>
-            <h3>Faculty Name</h3>
-            <p class="role">Lab Director · Title, Department of Computer Science</p>
-            <p>A short biography: where they studied, what they work on, and anything students should know about their research interests.</p>
-            <p class="paper-links"><a href="#">Website</a><a href="#">Google Scholar</a><a href="#">Email</a></p>
+            <h3><a href="people/zafar/">Zafar Ayyub Qazi</a></h3>
+            <p class="role">Principal Investigator and Lab Director · Associate Professor, Department of Computer Science</p>
+            <p>Dr. Qazi's work lies at the intersection of networked systems and machine learning: how AI changes the Internet, and how Internet-scale constraints shape AI. Dr. Qazi is also a Visiting Associate Professor at KAUST and co-director of the Internet, Data, and Society Lab at LUMS.</p>
+            <p class="paper-links"><a href="people/zafar/">Profile</a><a href="https://web.lums.edu.pk/~zafar/">Website</a><a href="https://scholar.google.com/citations?user=O5uXfioAAAAJ&amp;hl=en">Google Scholar</a><a href="https://web.lums.edu.pk/~zafar/CV-zafar-long.pdf">CV</a></p>
           </div>
         </article>
       </div>
@@ -67,78 +68,66 @@
 
     <section class="section alt">
       <div class="wrap">
-        <h2>Students and researchers</h2>
+        <h2>Researchers</h2>
 
-        <!-- Copy one <li> per person -->
-        <h3 class="group-title">PhD Students</h3>
-        <ul class="people">
-          <li>
-            <span class="avatar">SN</span>
-            <div>
-              <a class="person-name" href="#">Student Name</a>
-              <p>Research topic</p>
-            </div>
-          </li>
-          <li>
-            <span class="avatar">SN</span>
-            <div>
-              <a class="person-name" href="#">Student Name</a>
-              <p>Research topic</p>
-            </div>
-          </li>
-        </ul>
+        <article class="profile" id="zaeem">
+          <a class="avatar-link" href="people/zaeem/" tabindex="-1" aria-hidden="true"><img class="avatar large" src="assets/people/zaeem-khan.jpg" width="140" height="140" alt=""></a>
+          <div>
+            <h3><a href="people/zaeem/">Zaeem Mohtashim Khan</a></h3>
+            <p class="role">Research Associate</p>
+            <p>A LUMS Computer Science graduate. Zaeem's research covers LLM security and child safety and, more broadly, embodied robotics and human-aware AI.</p>
+            <p class="paper-links"><a href="people/zaeem/">Projects</a><a href="https://portfolio-zaeem.vercel.app">Website</a></p>
+          </div>
+        </article>
 
-        <h3 class="group-title">MS Students</h3>
-        <ul class="people">
-          <li>
-            <span class="avatar">SN</span>
-            <div>
-              <a class="person-name" href="#">Student Name</a>
-              <p>Research topic</p>
-            </div>
-          </li>
-          <li>
-            <span class="avatar">SN</span>
-            <div>
-              <a class="person-name" href="#">Student Name</a>
-              <p>Research topic</p>
-            </div>
-          </li>
-        </ul>
+        <article class="profile" id="abubakar">
+          <a class="avatar-link" href="people/abubakar/" tabindex="-1" aria-hidden="true"><img class="avatar large" src="assets/people/abubakar-mughal.jpg" width="140" height="140" alt=""></a>
+          <div>
+            <h3><a href="people/abubakar/">Muhammad Abubakar Mughal</a></h3>
+            <p class="role">Research Associate</p>
+            <p>Holds a BS in Computer Science from LUMS (2026) and is co-advised by Dr. Zafar Ayyub Qazi and Dr. Ihsan Ayyub Qazi. Abubakar's interests are social computing, platform governance, and measurement studies.</p>
+            <p class="paper-links"><a href="people/abubakar/">Projects</a><a href="https://abubakarmugha1.github.io">Website</a></p>
+          </div>
+        </article>
 
-        <h3 class="group-title">Research Assistants and Undergraduates</h3>
-        <ul class="people">
-          <li>
-            <span class="avatar">SN</span>
-            <div>
-              <a class="person-name" href="#">Student Name</a>
-              <p>Research Assistant</p>
-            </div>
-          </li>
-          <li>
-            <span class="avatar">SN</span>
-            <div>
-              <a class="person-name" href="#">Student Name</a>
-              <p>Undergraduate Researcher</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
+        <article class="profile" id="umar">
+          <a class="avatar-link" href="people/umar/" tabindex="-1" aria-hidden="true"><img class="avatar large" src="assets/people/umar-habib.jpg" width="140" height="140" alt=""></a>
+          <div>
+            <h3><a href="people/umar/">Umar Habib</a></h3>
+            <p class="role">Research Assistant</p>
+            <p>A senior Computer Science student at LUMS (class of 2027, with a minor in Robotics) who has been a research assistant at the lab since November 2025. Umar is interested in Internet measurement, security and privacy, and distributed systems.</p>
+            <p class="paper-links"><a href="people/umar/">Projects</a><a href="https://umr-1000.github.io">Website</a></p>
+          </div>
+        </article>
 
-    <section class="section">
-      <div class="wrap">
-        <h2>Alumni</h2>
-        <ul class="rows">
-          <li>
-            <span class="paper-title">Alumni Name</span>
-            <span class="paper-meta">MS, Year · now at Organization</span>
-          </li>
-          <li>
-            <span class="paper-title">Alumni Name</span>
-            <span class="paper-meta">BS, Year · now at Organization</span>
-          </li>
-        </ul>
+        <article class="profile" id="muneeb">
+          <a class="avatar-link" href="people/muneeb/" tabindex="-1" aria-hidden="true"><img class="avatar large" src="assets/people/muneeb-pervez.jpg" width="140" height="140" alt=""></a>
+          <div>
+            <h3><a href="people/muneeb/">Muneeb Pervez</a></h3>
+            <p class="role">Research Assistant</p>
+            <p>A Computer Science undergraduate at LUMS (class of 2027) who has been with the lab since March 2026. Muneeb works on LLM and multi-agent security and on measurement studies.</p>
+            <p class="paper-links"><a href="people/muneeb/">Projects</a><a href="https://m-muneeb-pervez.github.io">Website</a></p>
+          </div>
+        </article>
+
+        <article class="profile" id="abdullah">
+          <a class="avatar-link" href="people/abdullah/" tabindex="-1" aria-hidden="true"><img class="avatar large" src="assets/people/muhammad-abdullah.jpg" width="140" height="140" alt=""></a>
+          <div>
+            <h3><a href="people/abdullah/">Muhammad Abdullah</a></h3>
+            <p class="role">Researcher</p>
+            <p class="paper-links"><a href="people/abdullah/">Projects</a></p>
+          </div>
+        </article>
+
+        <article class="profile" id="ammar">
+          <a class="avatar-link" href="people/ammar/" tabindex="-1" aria-hidden="true"><img class="avatar large" src="assets/people/ammar-faisal.jpg" width="140" height="140" alt=""></a>
+          <div>
+            <h3><a href="people/ammar/">Muhammad Ammar Faisal</a></h3>
+            <p class="role">Research Assistant</p>
+            <p>A Computer Science undergraduate at LUMS (class of 2027) who joined the lab in September 2026.</p>
+            <p class="paper-links"><a href="people/ammar/">Projects</a><a href="https://ammarfaisal.com">Website</a></p>
+          </div>
+        </article>
       </div>
     </section>
 

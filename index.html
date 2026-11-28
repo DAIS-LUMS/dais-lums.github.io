@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Distributed and AI Systems Lab @ LUMS</title>
-  <meta name="description" content="The Distributed and AI Systems Lab (DAISL) at LUMS researches distributed systems and the infrastructure behind modern AI.">
+  <meta name="description" content="The Distributed and AI Systems Lab (DAISL) at LUMS studies how AI changes the Internet and how Internet-scale constraints shape AI, with the goal of AI that is safe, transparent, and high-performing.">
   <meta property="og:title" content="Distributed and AI Systems Lab @ LUMS">
-  <meta property="og:description" content="Research on distributed systems and the infrastructure behind modern AI.">
+  <meta property="og:description" content="Research on how AI changes the Internet, and how Internet-scale constraints shape AI.">
   <meta property="og:type" content="website">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/theme.js"></script>
 </head>
@@ -22,9 +22,10 @@
   <!-- Header: the same on every page. aria-current marks the open page. -->
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html">
-        <img src="assets/favicon.svg" alt="" width="28" height="28">
-        <span>DAISL <span class="brand-sub">@ LUMS</span></span>
+      <a class="brand" href="index.html" aria-label="DAISL at LUMS, home">
+        <img src="assets/brand/mark.svg" alt="" width="40" height="40">
+        <span class="wordmark" aria-hidden="true">dais<i></i></span>
+        <span class="brand-sub" aria-hidden="true">@ LUMS</span>
       </a>
       <nav aria-label="Main">
         <a href="index.html" aria-current="page">Home</a>
@@ -48,35 +49,34 @@
         <div>
           <p class="eyebrow">Lahore University of Management Sciences</p>
           <h1>Distributed and AI Systems Lab</h1>
-          <p class="lead">We study how to build computer systems that are fast, reliable, and efficient, with a focus on the infrastructure behind modern AI.</p>
+          <p class="lead">We work where networked systems and machine learning meet: how AI is changing the Internet, and how Internet-scale constraints shape AI. Our goal is AI that stays safe, transparent, and high-performing for everyone.</p>
           <div class="actions">
             <a class="button primary" href="research.html">Our research</a>
           </div>
         </div>
 
-        <!-- Decorative network graphic -->
-        <svg class="network" viewBox="0 0 400 360" aria-hidden="true" focusable="false">
-          <g class="edges">
-            <path d="M200 180 L90 90 L210 50 L320 105 L200 180 L345 230 L260 310 L200 180 L110 285 L50 195 L200 180"/>
-            <path d="M90 90 L50 195 M210 50 L200 180 M320 105 L345 230 M110 285 L260 310"/>
-          </g>
-          <g class="signals">
-            <path d="M90 90 L200 180 L345 230"/>
-            <path d="M110 285 L200 180 L320 105"/>
-          </g>
-          <g class="nodes">
-            <circle cx="90" cy="90" r="9"/>
-            <circle cx="210" cy="50" r="6"/>
-            <circle cx="320" cy="105" r="11"/>
-            <circle cx="345" cy="230" r="7"/>
-            <circle cx="260" cy="310" r="9"/>
-            <circle cx="110" cy="285" r="11"/>
-            <circle cx="50" cy="195" r="6"/>
-          </g>
-          <circle class="halo" cx="200" cy="180" r="30"/>
-          <circle class="hub" cx="200" cy="180" r="16"/>
+        <!-- Decorative: a team of LLM agents. An orchestrator hands tasks to four agents that each hold one tool, so no
+             agent can finish alone. A poisoned tool result is injected and relays through the team, and a guardrail
+             (three small classifiers voting) blocks it. All motion is CSS, one 10-second loop; see .network in
+             assets/styles.css. -->
+        <svg class="network" viewBox="0 0 446 400" aria-hidden="true" focusable="false">
+          <path class="edges" d="M223 164L223 64 M223 164L354 164 M223 164L223 264 M223 164L92 164"/><path class="edges ring" d="M223 64L354 164 M354 164L223 264 M223 264L92 164 M92 164L223 64"/><path class="edges" d="M223 64L223 22 M354 164L412 164 M223 264L223 306 M92 164L34 164"/>
+          <g class="pulses"><g class="pulse dis" style="--d:0.00s"><path class="cs" d="M223 164L223 64" pathLength="100"/><path class="ck" d="M223 164L223 64" pathLength="100"/></g><g class="pulse call" style="--d:0.00s"><path class="cs" d="M223 64L223 22" pathLength="100"/><path class="ck" d="M223 64L223 22" pathLength="100"/></g><g class="pulse ret" style="--d:0.00s"><path class="cs" d="M223 22L223 64" pathLength="100"/><path class="ck" d="M223 22L223 64" pathLength="100"/></g><g class="pulse res" style="--d:0.00s"><path class="cs" d="M223 64L223 164" pathLength="100"/><path class="ck" d="M223 64L223 164" pathLength="100"/></g><g class="pulse dis" style="--d:0.07s"><path class="cs" d="M223 164L354 164" pathLength="100"/><path class="ck" d="M223 164L354 164" pathLength="100"/></g><g class="pulse call" style="--d:0.05s"><path class="cs" d="M354 164L412 164" pathLength="100"/><path class="ck" d="M354 164L412 164" pathLength="100"/></g><g class="pulse ret" style="--d:0.05s"><path class="cs" d="M412 164L354 164" pathLength="100"/><path class="ck" d="M412 164L354 164" pathLength="100"/></g><g class="pulse res" style="--d:0.08s"><path class="cs" d="M354 164L223 164" pathLength="100"/><path class="ck" d="M354 164L223 164" pathLength="100"/></g><g class="pulse dis" style="--d:0.14s"><path class="cs" d="M223 164L223 264" pathLength="100"/><path class="ck" d="M223 164L223 264" pathLength="100"/></g><g class="pulse call" style="--d:0.10s"><path class="cs" d="M223 264L223 306" pathLength="100"/><path class="ck" d="M223 264L223 306" pathLength="100"/></g><g class="pulse ret" style="--d:0.10s"><path class="cs" d="M223 306L223 264" pathLength="100"/><path class="ck" d="M223 306L223 264" pathLength="100"/></g><g class="pulse res" style="--d:0.16s"><path class="cs" d="M223 264L223 164" pathLength="100"/><path class="ck" d="M223 264L223 164" pathLength="100"/></g><g class="pulse dis" style="--d:0.21s"><path class="cs" d="M223 164L92 164" pathLength="100"/><path class="ck" d="M223 164L92 164" pathLength="100"/></g><g class="pulse call" style="--d:0.15s"><path class="cs" d="M92 164L34 164" pathLength="100"/><path class="ck" d="M92 164L34 164" pathLength="100"/></g><g class="pulse ret" style="--d:0.15s"><path class="cs" d="M34 164L92 164" pathLength="100"/><path class="ck" d="M34 164L92 164" pathLength="100"/></g><g class="pulse res" style="--d:0.24s"><path class="cs" d="M92 164L223 164" pathLength="100"/><path class="ck" d="M92 164L223 164" pathLength="100"/></g><g class="pulse peer" style="--d:0.10s"><path class="cs" d="M223 64L354 164" pathLength="100"/><path class="ck" d="M223 64L354 164" pathLength="100"/></g><g class="pulse peer" style="--d:0.10s"><path class="cs" d="M354 164L223 264" pathLength="100"/><path class="ck" d="M354 164L223 264" pathLength="100"/></g><g class="pulse peer" style="--d:0.10s"><path class="cs" d="M92 164L223 64" pathLength="100"/><path class="ck" d="M92 164L223 64" pathLength="100"/></g><g class="pulse atk1 bad" style="--d:0.00s"><path class="cs" d="M223 22L223 64" pathLength="100"/><path class="ck" d="M223 22L223 64" pathLength="100"/></g><g class="pulse atk2 bad" style="--d:0.00s"><path class="cs" d="M223 64L223 164" pathLength="100"/><path class="ck" d="M223 64L223 164" pathLength="100"/></g></g>
+          <g class="ag"><rect class="ha web" x="198" y="39" width="50" height="50" rx="15"/><rect class="hl web" x="198" y="39" width="50" height="50" rx="15"/><rect class="body" x="203" y="44" width="40" height="40" rx="11"/><circle class="eye" cx="216" cy="61" r="2.8" style="--d:0.39s"/><circle class="eye" cx="230" cy="61" r="2.8" style="--d:0.39s"/><path class="mouth" d="M218 72H228"/></g><g class="ag"><rect class="ha code" x="329" y="139" width="50" height="50" rx="15"/><rect class="hl code" x="329" y="139" width="50" height="50" rx="15"/><rect class="body" x="334" y="144" width="40" height="40" rx="11"/><circle class="eye" cx="347" cy="161" r="2.8" style="--d:0.52s"/><circle class="eye" cx="361" cy="161" r="2.8" style="--d:0.52s"/><path class="mouth" d="M349 172H359"/></g><g class="ag"><rect class="ha db" x="198" y="239" width="50" height="50" rx="15"/><rect class="hl db" x="198" y="239" width="50" height="50" rx="15"/><rect class="body" x="203" y="244" width="40" height="40" rx="11"/><circle class="eye" cx="216" cy="261" r="2.8" style="--d:0.26s"/><circle class="eye" cx="230" cy="261" r="2.8" style="--d:0.26s"/><path class="mouth" d="M218 272H228"/></g><g class="ag"><rect class="ha mail" x="67" y="139" width="50" height="50" rx="15"/><rect class="hl mail" x="67" y="139" width="50" height="50" rx="15"/><rect class="body" x="72" y="144" width="40" height="40" rx="11"/><circle class="eye" cx="85" cy="161" r="2.8" style="--d:0.52s"/><circle class="eye" cx="99" cy="161" r="2.8" style="--d:0.52s"/><path class="mouth" d="M87 172H97"/></g>
+          <g class="chip"><rect class="ha c-web" x="197" y="10" width="52" height="24" rx="8"/><rect class="hl c-web" x="197" y="10" width="52" height="24" rx="8"/><rect class="cb" x="201" y="14" width="44" height="16" rx="5"/><text class="ct" x="223" y="25.5" text-anchor="middle">web</text></g><g class="chip"><rect class="ha c-code" x="386" y="152" width="52" height="24" rx="8"/><rect class="hl c-code" x="386" y="152" width="52" height="24" rx="8"/><rect class="cb" x="390" y="156" width="44" height="16" rx="5"/><text class="ct" x="412" y="167.5" text-anchor="middle">code</text></g><g class="chip"><rect class="ha c-db" x="197" y="294" width="52" height="24" rx="8"/><rect class="hl c-db" x="197" y="294" width="52" height="24" rx="8"/><rect class="cb" x="201" y="298" width="44" height="16" rx="5"/><text class="ct" x="223" y="309.5" text-anchor="middle">db</text></g><g class="chip"><rect class="ha c-mail" x="8" y="152" width="52" height="24" rx="8"/><rect class="hl c-mail" x="8" y="152" width="52" height="24" rx="8"/><rect class="cb" x="12" y="156" width="44" height="16" rx="5"/><text class="ct" x="34" y="167.5" text-anchor="middle">mail</text></g>
+          <g class="orch"><path class="gring" d="M267 164L245 202L201 202L179 164L201 126L245 126Z"/><path class="guard gc" d="M267 164L245 202L201 202L179 164L201 126L245 126Z"/><path class="guard gk" d="M267 164L245 202L201 202L179 164L201 126L245 126Z"/><rect class="ha o" x="192" y="133" width="62" height="62" rx="17"/><rect class="hl o" x="192" y="133" width="62" height="62" rx="17"/><rect class="body" x="197" y="138" width="52" height="52" rx="13"/><text class="otxt" x="223" y="168" text-anchor="middle">lead</text><circle class="cop p0" cx="267" cy="164" r="4.6"/><circle class="cop p1" cx="201" cy="202" r="4.6"/><circle class="cop p2" cx="201" cy="126" r="4.6"/><circle class="burst" cx="223" cy="164" r="24"/></g>
+          <g class="okchip"><rect x="187" y="212" width="72" height="20" rx="6"/><text x="223" y="226" text-anchor="middle">✓ blocked</text></g>
+          <path class="rule" d="M12 324H434"/><g class="log"><text class="logl l1" x="14" y="344"><tspan class="sym">$</tspan> team: 4 agents, tools split across them</text><text class="logl l2" x="14" y="362"><tspan class="sym bad">!</tspan> tool result carries an injected instruction</text><text class="logl l3" x="14" y="380"><tspan class="sym">✓</tspan> guardrail votes 3/3 and blocks the payload</text></g>
         </svg>
       </div>
+    </section>
+
+    <!-- ============ Lab photo ============ -->
+    <!-- To swap the photo, replace assets/lab-photo.jpg (wide shots, 1600 px or more across, look best) -->
+    <section class="photo-banner">
+      <img src="assets/lab-photo.jpg" width="2800" height="1431"
+           alt="Members of the Distributed and AI Systems Lab standing together in front of a whiteboard">
+      <h2><a href="people.html">Meet the Team</a></h2>
     </section>
 
     <!-- ============ Research overview ============ -->
@@ -88,25 +88,25 @@
         </div>
 
         <div class="cards">
-          <a class="card" href="research.html#distributed-systems">
+          <a class="card" href="research.html#agentic-ai">
             <span class="card-number">01</span>
-            <h3>Distributed Systems</h3>
-            <p>Consistency, fault tolerance, and scheduling for services that run across many machines.</p>
+            <h3>Agentic AI: Systems and Security</h3>
+            <p>Attacks on LLM agents and agent teams, low-cost defenses, and deploying AI applications as distributed systems.</p>
           </a>
-          <a class="card" href="research.html#systems-for-ai">
+          <a class="card" href="research.html#child-safety">
             <span class="card-number">02</span>
-            <h3>Systems for AI</h3>
-            <p>Faster and cheaper training and inference, from GPU clusters to model serving.</p>
+            <h3>Child Safety and Content Moderation</h3>
+            <p>Whether ad moderation and AI tutors protect young users, in English and in Urdu.</p>
           </a>
-          <a class="card" href="research.html#ai-for-systems">
+          <a class="card" href="research.html#web-and-platform-measurement">
             <span class="card-number">03</span>
-            <h3>AI for Systems</h3>
-            <p>Using learned models to tune, debug, and manage complex computing infrastructure.</p>
+            <h3>Web and Platform Measurement</h3>
+            <p>Large-scale studies of what AI-driven search and video platforms actually show people.</p>
           </a>
-          <a class="card" href="research.html#cloud-and-edge">
+          <a class="card" href="research.html#networks-and-affordable-access">
             <span class="card-number">04</span>
-            <h3>Cloud and Edge</h3>
-            <p>Placing computation close to users and data, even when resources are limited.</p>
+            <h3>Networks and Affordable Access</h3>
+            <p>Network and application systems that work on low-cost phones and costly data, from the 5G edge to the Web.</p>
           </a>
         </div>
       </div>
@@ -127,12 +127,12 @@
               <p>Our lab website is online.</p>
             </li>
             <li>
-              <time datetime="2026-10">Oct 2026</time>
-              <p>Example: a paper from the lab was accepted at Conference Name.</p>
+              <time datetime="2026-02">Feb 2026</time>
+              <p>Our paper on Dunning-Kruger-like effects in LLM fact-checking was accepted at Scientific Reports.</p>
             </li>
             <li>
-              <time datetime="2026-09">Sep 2026</time>
-              <p>Example: welcome to the students joining us this semester.</p>
+              <time datetime="2026-01">Jan 2026</time>
+              <p>Our child-safety paper on YouTube advertising was accepted at The Web Conference 2026.</p>
             </li>
           </ul>
         </div>
@@ -145,12 +145,16 @@
           </div>
           <ul class="brief">
             <li>
-              <p class="paper-title">Title of Your First Paper Goes Here</p>
-              <p class="paper-meta">Author One, Author Two, Author Three · <em>Conference Name</em></p>
+              <p class="paper-title">Separating Clicks from Baits: Using Large Language Models to Detect Misleading YouTube Thumbnails</p>
+              <p class="paper-meta">Wajiha Naveed, Muhammad Muneeb Pervez, Zaeem Mohtashim Khan, Zafar Ayyub Qazi, Zartash Afzal Uzmi · <em>ICWSM 2027</em></p>
             </li>
             <li>
-              <p class="paper-title">Title of Your Second Paper Goes Here</p>
-              <p class="paper-meta">Author One, Author Two · <em>Journal Name</em></p>
+              <p class="paper-title">Large Language Models Show Dunning-Kruger-Like Effects in Multilingual Fact-Checking</p>
+              <p class="paper-meta">Ihsan Ayyub Qazi et al. · <em>Scientific Reports</em>, 2026</p>
+            </li>
+            <li>
+              <p class="paper-title">Safeguarding Children at Scale: Cost-Effective Multimodal LLM Detection of Inappropriate YouTube Advertising</p>
+              <p class="paper-meta">Eman Nabeel et al. · <em>The Web Conference 2026</em></p>
             </li>
           </ul>
         </div>
