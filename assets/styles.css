@@ -103,10 +103,10 @@ img { max-width: 100%; }
 .wordmark i {
   display: inline-block; width: 0.68em; height: 0.24em; margin-left: 0.1em; vertical-align: -0.16em;
   background: var(--cursor);   /* ink on the light theme (lime would vanish on bone), lime on the dark one */
-  animation: blink 1.06s steps(1, end) infinite;
+  animation: cursor-blink 1.06s steps(1, end) infinite;
 }
 /* a real terminal caret: 530 ms fully on, 530 ms fully off, no easing */
-@keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes cursor-blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
 .brand-sub { color: var(--muted); font: 500 0.8rem/1 var(--sans); margin-left: 0.1rem; }
 .site-header nav { display: flex; gap: 1.75rem; margin-left: auto; }
 .site-header nav a {
