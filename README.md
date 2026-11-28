@@ -60,7 +60,7 @@ Without a photo, use `<span class="avatar large">FN</span>` (their initials).
 
 The look is "Cursor": ink, bone, and one acid lime (`#d4ff3a`), with JetBrains Mono
 for the name and headings and Inter for body text. The wordmark is `dais` followed
-by a blinking lime bar: the bar is both the letter l and a terminal cursor. The
+by a blinking lime cursor, a horizontal bar like a terminal underscore. The
 blinking stops for visitors who prefer reduced motion.
 
 The logo is the **hex seal**: a hexagonal crest with the lab's name running around

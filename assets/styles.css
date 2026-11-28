@@ -97,9 +97,9 @@ img { max-width: 100%; }
 }
 .brand img { display: block; width: 54px; height: 54px; }
 .wordmark { font: 800 1.25rem/1 var(--display); letter-spacing: -0.06em; }
-/* the "l" is a terminal cursor; the global reduced-motion rule below stops the blink */
+/* a terminal cursor, drawn as a horizontal bar like an underscore; the global reduced-motion rule below stops the blink */
 .wordmark i {
-  display: inline-block; width: 0.27em; height: 0.72em; margin-left: 0.1em;
+  display: inline-block; width: 0.62em; height: 0.17em; margin-left: 0.09em;
   background: var(--lime); box-shadow: var(--cursor-ring);
   animation: blink 1.15s steps(1) infinite;
 }
@@ -428,6 +428,8 @@ details p { margin-top: 0.4rem; max-width: 44rem; }
 .footer-seal { flex: none; display: block; width: 88px; height: 88px; }
 .footer-name { color: var(--text); font-family: var(--display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
 .site-footer a { color: var(--muted); }
+.footer-inner ul { min-width: 0; max-width: 100%; }
+.site-footer a { overflow-wrap: anywhere; }   /* a long address must wrap, never be cut off */
 .site-footer a:hover { color: var(--accent); }
 .copyright { margin-top: 2.5rem; font-size: 0.82rem; }
 
