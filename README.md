@@ -64,7 +64,7 @@ by a blinking lime cursor, a horizontal bar like a terminal underscore. The
 blinking stops for visitors who prefer reduced motion.
 
 The logo is the **hex seal**: a hexagonal crest with the lab's name running around
-the edge, the pixel `dl` on a lime core, and a team of agents on the corners (calm
+the edge, `dais` in bold pixel letters with an olive drop shadow on a lime core, and a team of agents on the corners (calm
 ones in bone, one red intruder at the top), echoing the guardrail in the home-page
 animation. The lettering in `seal.svg` is outlined, so it looks the same everywhere
 without needing the font.
