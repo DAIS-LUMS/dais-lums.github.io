@@ -18,6 +18,7 @@
   --label-fg: #0b0b0b;
   --label-bg: #d4ff3a;
   --cursor-ring: 0 0 0 0.055em #0b0b0b;
+  --cursor: #0b0b0b;
 
   --display: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -40,6 +41,7 @@
   --label-fg: #d4ff3a;
   --label-bg: rgba(212, 255, 58, 0.12);
   --cursor-ring: none;
+  --cursor: #d4ff3a;
   --alert: #ff6a4a;
   color-scheme: dark;
 }
@@ -99,8 +101,8 @@ img { max-width: 100%; }
 .wordmark { font: 800 1.25rem/1 var(--display); letter-spacing: -0.06em; }
 /* a terminal cursor, drawn as a horizontal bar like an underscore; the global reduced-motion rule below stops the blink */
 .wordmark i {
-  display: inline-block; width: 0.62em; height: 0.17em; margin-left: 0.09em;
-  background: var(--lime); box-shadow: var(--cursor-ring);
+  display: inline-block; width: 0.68em; height: 0.24em; margin-left: 0.1em; vertical-align: -0.16em;
+  background: var(--cursor);   /* ink on the light theme (lime would vanish on bone), lime on the dark one */
   animation: blink 1.15s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
