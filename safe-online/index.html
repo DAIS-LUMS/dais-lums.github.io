@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe Online · DAIS @ LUMS</title>
+  <meta name="description" content="Safe Online at LUMS: a multi-year research program on inappropriate advertising on child-oriented YouTube content, across 30+ countries.">
+
+  <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/safe-online.css">
+  <script src="../assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: the same on every page. aria-current marks the open page. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="DAIS at LUMS, home">
+        <img src="../assets/brand/mark.svg" alt="" width="54" height="54">
+        <span class="wordmark" aria-hidden="true">dais<i></i></span>
+        <span class="brand-sub" aria-hidden="true">@ LUMS</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../research.html">Research</a>
+        <a href="./" aria-current="page">Safe Online</a>
+        <a href="../people.html">People</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../news.html">News</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="page-header">
+      <div class="wrap">
+        <span class="eyebrow">Funded project</span>
+        <h1>Safe Online</h1>
+        <p class="lead so-lead">Online child safety: combating inappropriate ads in the digital age. A multi-year research program on inappropriate advertising on child-oriented YouTube content, spanning 30+ countries and multimodal AI solutions.</p>
+        <p class="so-fund">Funded by UNICEF's Global Partnership to End Violence Against Children (Safe Online) · Lahore University of Management Sciences</p>
+
+        <div class="so-stats" role="list">
+          <div class="so-stat" role="listitem">
+            <p class="so-stat-value">8,611+</p>
+            <p class="so-stat-label">ads manually reviewed and annotated by human experts across all studies</p>
+          </div>
+          <div class="so-stat" role="listitem">
+            <p class="so-stat-value">30+</p>
+            <p class="so-stat-label">countries audited across the research program</p>
+          </div>
+          <div class="so-stat" role="listitem">
+            <p class="so-stat-value">2</p>
+            <p class="so-stat-label">peer-reviewed papers (WWW '24 and WWW '26), with a third in preparation</p>
+          </div>
+          <div class="so-stat" role="listitem">
+            <p class="so-stat-value">8×</p>
+            <p class="so-stat-label">more inappropriate ads documented in weak-policy countries than in strong-policy ones, watching the same video</p>
+          </div>
+          <div class="so-stat" role="listitem">
+            <p class="so-stat-value">21.4×</p>
+            <p class="so-stat-label">cheaper to run our AI detection pipeline than to send the full video to the model, with little loss in accuracy</p>
+          </div>
+        </div>
+
+        <nav class="jump" aria-label="On this page">
+          <a href="#about">Why it matters</a>
+          <a href="#pipeline">Research pipeline</a>
+          <a href="#team">Team</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <span class="card-number">Our mission</span>
+        <h2 class="so-section-title">Why this research matters</h2>
+        <div class="so-prose" style="margin-top: 1.25rem">
+          <p>Children are a significant and growing part of YouTube's global audience. Studies show that 95% of children aged 7 to 12 use the main YouTube platform rather than the safer YouTube Kids alternative. Unlike the videos a child picks, advertisements are served by algorithm, without parental oversight or the child's consent, which makes them an uncontrolled way in for potentially harmful content.</p>
+          <p>Our research program spans the full stack: measuring the scale of the problem in developing and developed countries, building automated AI tools that can detect inappropriate ads at platform scale, and understanding how families in low-income countries handle these risks.</p>
+          <p>The work is grounded in real data from real countries, and it uses YouTube's own published policies as the benchmark for what is and is not appropriate for children.</p>
+        </div>
+
+        <div class="so-steps two">
+          <div class="so-card">
+            <h3>Global inequality in child safety</h3>
+            <p>Children in developing countries face 8× higher exposure to inappropriate ads. It is the same video, but in a different country the safety is very different.</p>
+          </div>
+          <div class="so-card">
+            <h3>The labeling blind spot</h3>
+            <p>Billions of child-oriented views happen on videos that are never labeled "Made for Kids", so YouTube's main safeguard does not apply to them.</p>
+          </div>
+          <div class="so-card">
+            <h3>Automation at scale is hard</h3>
+            <p>Existing tools miss cultural nuance, work only for English content, and cost too much to run at the billions-of-ads-per-day scale YouTube operates at.</p>
+          </div>
+          <div class="so-card">
+            <h3>Low digital literacy amplifies risk</h3>
+            <p>Parents in low- and middle-income countries often lack awareness of safer alternatives, or the tools to protect their children online.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="pipeline">
+      <div class="wrap">
+        <span class="card-number">Research pipeline</span>
+        <h2 class="so-section-title">From measurement to solution</h2>
+        <p class="so-intro">The work unfolds in order, each paper building on the last, from documenting the problem to solving it at scale.</p>
+
+        <ol class="so-timeline">
+          <li>
+            <div class="so-when">2024<small>The Web Conference (WWW) 2024 · Singapore</small></div>
+            <div>
+              <h3>Analyzing Ad Exposure and Content in Child-Oriented Videos on YouTube</h3>
+              <p>The foundational study. We built the first cross-national dataset of YouTube ads on child-oriented content, 24,148 ads across 10 countries, and found an 8× disparity in inappropriate content between high- and low-policy regions. We also annotated 3,000 ads and found widespread policy violations in ad duration.</p>
+              <p class="paper-links"><a href="www-2024.html">Full results</a><a href="https://dl.acm.org/doi/10.1145/3589334.3645585">Paper</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="so-when">2026<small>The Web Conference (WWW) 2026 · Dubai</small></div>
+            <div>
+              <h3>Safeguarding Children at Scale: Cost-Effective Multimodal LLM Detection</h3>
+              <p>The first systematic study of multimodal LLMs (Gemini, GPT-4o, Claude) for ad safety detection. We propose DAVSP, a dynamic frame-sampling pipeline that reaches an F1 score of 0.89 while cutting costs by 21.4× compared with processing the full video. It covers 50+ languages.</p>
+              <p class="paper-links"><a href="www-2026.html">Full results</a><a href="https://dl.acm.org/doi/10.1145/3774904.3793040">Paper</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="so-when">2026</div>
+            <div>
+              <h3>A 30-Country Audit: Advertiser Identity and Children's Ad Safety <span class="so-status">In preparation</span></h3>
+              <p>A large global crawl that studies how advertiser verification status, country of origin, and provenance affect ad safety for children across 30 countries. It reveals large gaps between verified and unverified advertisers.</p>
+              <p class="paper-links"><a href="audit.html">Explore the results</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="so-when">Ongoing</div>
+            <div>
+              <h3>LMIC Family Field Study <span class="so-status">In progress</span></h3>
+              <p>A qualitative field study of how families in low- and middle-income countries perceive, navigate, and respond to YouTube's child safety guidelines in their daily lives.</p>
+            </div>
+          </li>
+          <li>
+            <div class="so-when">Ongoing</div>
+            <div>
+              <h3>Improving Automated Ad Detection <span class="so-status">In progress</span></h3>
+              <p>New automated methods that improve how accurately inappropriate advertising is detected across platforms, languages, and content types.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="wrap">
+        <span class="card-number">The people behind the work</span>
+        <h2 class="so-section-title">Team</h2>
+        <p class="so-intro">This research is carried out by an interdisciplinary group of faculty and student researchers at LUMS and partner institutions, who share a commitment to making the internet safer for children worldwide.</p>
+
+        <h3 class="group-title">Principal investigator</h3>
+        <div class="so-person so-pi">
+          <h4><a href="../people/zafar/">Zafar Ayyub Qazi</a></h4>
+          <p class="role">Principal Investigator and Lab Director · Associate Professor, Department of Computer Science, LUMS · Visiting Associate Professor, KAUST</p>
+          <p>Dr. Zafar Ayyub Qazi's research spans networked systems, web affordability, and the societal impact of AI.</p>
+          <p class="paper-links"><a href="../people/zafar/">Profile</a></p>
+        </div>
+
+        <h3 class="group-title">Co-principal investigators</h3>
+        <div class="so-people">
+          <div class="so-person">
+            <h4>Ihsan Ayyub Qazi</h4>
+            <p class="role">Professor of Computer Science · LUMS</p>
+            <p>Research on clinical AI, digital health, and trustworthy AI in low-resource settings.</p>
+            <p class="paper-links"><a href="https://www.ihsanqazi.com/">Website</a></p>
+          </div>
+          <div class="so-person">
+            <h4>Ayesha Ali</h4>
+            <p class="role">Associate Professor of Economics · LUMS</p>
+            <p>Applies information and development economics to media literacy, AI in labor markets, and misinformation in developing countries.</p>
+            <p class="paper-links"><a href="https://lums.edu.pk/lums_employee/4872">LUMS profile</a></p>
+          </div>
+          <div class="so-person">
+            <h4>Maryam Mustafa</h4>
+            <p class="role">Associate Professor of Computer Science · LUMS</p>
+            <p>Human-computer interaction research on inclusive, gender-sensitive technologies for low-resource communities. Directs the National AI Hub for MNCH and founded Awaaz-e-Sehat.</p>
+            <p class="paper-links"><a href="https://web.lums.edu.pk/~maryam/">Website</a></p>
+          </div>
+          <div class="so-person">
+            <h4>Usman Naseem</h4>
+            <p class="role">Lecturer (Assistant Professor) · Macquarie University</p>
+            <p>Research on natural language processing, multimodal analysis, and harmful content detection, in Macquarie's School of Computing.</p>
+            <p class="paper-links"><a href="https://researchers.mq.edu.au/en/persons/usman-naseem/">Macquarie profile</a></p>
+          </div>
+        </div>
+
+        <h3 class="group-title">Research team</h3>
+        <ul class="so-members">
+          <li>Ayleen Naushahi<small>LUMS · Class of 2025</small></li>
+          <li>Abdullah Ghani<small>LUMS · Class of 2025</small></li>
+          <li>Eman Nabeel<small>LUMS · Class of 2026</small></li>
+          <li><a href="../people/zaeem/">Zaeem Mohtashim Khan</a><small>LUMS · Class of 2026</small></li>
+          <li>Yahya Khawaja<small>LUMS · Class of 2026</small></li>
+          <li>Shizza Asher<small>LUMS · Teaching Fellow</small></li>
+          <li>Haleema Jamil<small>LUMS · Teaching Fellow</small></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="footer-seal" src="../assets/brand/seal.svg" alt="" width="88" height="88">
+        <div>
+        <p class="footer-name">Distributed and AI Systems Lab</p>
+        <p>Department of Computer Science<br>
+           Syed Babar Ali School of Science and Engineering<br>
+           LUMS, DHA, Lahore Cantt 54792, Pakistan</p>
+        </div>
+      </div>
+      <ul>
+        <li><a href="mailto:zafar.qazi@lums.edu.pk">zafar.qazi@lums.edu.pk</a></li>
+        <li><a href="https://github.com/DAIS-LUMS">GitHub</a></li>
+        <li><a href="https://lums.edu.pk">LUMS</a></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="copyright">© 2026 DAIS @ LUMS</p>
+    </div>
+  </footer>
+</body>
+</html>

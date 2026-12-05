@@ -1,0 +1,70 @@
+/* Home-page research graphic (loaded by index.html only).
+   assets/hero.js draws the scenes on the <canvas> inside .hz-window; this file styles the window, the topic name and
+   sentence under it, the Auto switch, and the topic buttons. The window's background matches the scenes'
+   background (#e8e7df light, #111 dark) so nothing flashes before the first frame. */
+
+.hero-art { width: 100%; max-width: 470px; justify-self: end; }
+.hz-window {
+  border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #e8e7df;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 28px 56px -34px rgba(11, 11, 11, 0.45);
+}
+[data-theme="dark"] .hz-window { background: #111111; box-shadow: none; }
+.hz-canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+
+/* the topic's name (with the Auto switch beside it) and one sentence */
+.hz-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.hz-kicker { margin: 0; font: 600 0.72rem/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hz-kicker b { color: var(--text); font-weight: 800; margin-right: 0.5em; }
+.hz-line { margin: 0.5rem 0 0; min-height: 2.8em; font: 500 1rem/1.4 var(--sans); color: var(--text); }
+.hz-kicker, .hz-line { transition: opacity 0.26s; }
+.hz-kicker.is-changing, .hz-line.is-changing { opacity: 0; }
+
+/* the Auto switch */
+.hero-switch {
+  display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; flex: none;
+  background: none; border: 0; padding: 0.3rem 0 0.3rem 0.5rem;
+  font: 600 0.66rem/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+.hero-switch:hover { color: var(--text); }
+.hero-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.hero-switch .sw { position: relative; flex: none; width: 26px; height: 15px; border: 1px solid var(--muted); border-radius: 999px; transition: background 0.2s, border-color 0.2s; }
+.hero-switch .sw::before { content: ""; position: absolute; top: 2px; left: 2px; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); transition: transform 0.2s, background 0.2s; }
+.hero-switch[aria-checked="true"] .sw { background: var(--lime); border-color: var(--text); }
+.hero-switch[aria-checked="true"] .sw::before { transform: translateX(11px); background: #0b0b0b; }
+
+/* topic buttons (same pill look as the year links on the Publications page) */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.8rem; }
+.ht {
+  position: relative; overflow: hidden; cursor: pointer;
+  font: 500 0.78rem/1.2 var(--sans); color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.36rem 0.65rem 0.44rem;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.ht:hover { border-color: var(--text); color: var(--text); }
+.ht:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* in the automatic cycle the topic on screen is outlined, and a thin line fills along it (hero.js sets --p, 0 to 1) */
+.ht[data-current] { border-color: var(--text); color: var(--text); }
+.ht::after {
+  content: ""; position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.2rem; height: 2px; border-radius: 1px;
+  background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left center;
+}
+[data-theme="dark"] .ht::after { background: var(--lime); }
+/* a held topic is filled */
+.ht[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.ht[aria-pressed="true"]::after { display: none; }
+
+@media (max-width: 760px) { .hero-art { justify-self: stretch; max-width: 520px; } }
+@media (max-width: 430px) {
+  .hz-window { border-radius: 14px; }
+  .hz-line { min-height: 4.2em; }
+  .hero-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .ht { text-align: center; }
+  .ht::after { left: 1rem; right: 1rem; }
+}
+
+/* Reduced motion: no cycle, so no Auto switch; each topic button shows a still of that topic. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-switch { display: none; }
+  .hz-kicker, .hz-line { transition: none; }
+}

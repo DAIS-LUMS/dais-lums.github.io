@@ -1,7 +1,7 @@
 # Distributed and AI Systems Lab @ LUMS
 
-The lab website. It is plain HTML and CSS with one small script: no build step
-and nothing to install.
+The lab website. It is plain HTML and CSS with a little script (the theme toggle
+and the Safe Online charts). There is no build step and nothing to install.
 
 ```
 index.html          home page
@@ -10,8 +10,15 @@ people.html         faculty and researchers, with a short description each
 people/NAME/        one page per person, with their projects (people/zaeem/index.html)
 publications.html   papers by year
 news.html           announcements
+safe-online/        the Safe Online project: index.html (the hub), www-2024.html,
+                    www-2026.html and audit.html (one interactive results page per study)
 assets/styles.css   colors, fonts, and layout
+assets/safe-online.css      extra styles for the four safe-online/ pages (charts, tables, the map)
+assets/safe-online/         their scripts: charts.js (shared), one script per results page,
+                            and audit-data.js (the numbers behind the audit map)
 assets/theme.js     light and dark mode toggle
+assets/hero.css     layout of the home page's hero graphic: its window, topic name, Auto switch, topic buttons (index.html only)
+assets/hero.js      draws the hero graphic's four scenes on a canvas, and runs its buttons (loaded by index.html only)
 assets/brand/mark.svg      the logo used in the header and as the browser tab icon (the hex seal)
 assets/brand/seal.svg      the full hex seal; also shown in the footer of every page
 assets/brand/mark-hex.svg  a compact lime-hexagon version, for very small sizes
@@ -49,16 +56,64 @@ listing when you click Home.
 | A person's work  | In `people/NAME/index.html`, add an `<li>` to the `<ul class="papers">` project list     |
 | Publications     | In `publications.html`, add an `<li>` under the year, or copy a `<div class="year">`    |
 | News             | In `news.html`, add an `<li>` at the top of the list                                    |
+| Safe Online text | Edit the page in `safe-online/`; the numbers in its charts are in `assets/safe-online/` |
 | Colors and fonts | Edit the variables at the top of `assets/styles.css` (light and dark have their own)    |
+| Hero animation   | The four scenes are drawn by `assets/hero.js` (see "Hero animation")                   |
 | The logo         | Copy a mark over `assets/brand/mark.svg` (see "Brand" below)                            |
 
 The home page shows the latest news and papers. Update those short lists in
 `index.html` when you add new items.
 
-The header and footer are repeated in every HTML file: the five pages and each
-`people/NAME/index.html`. When you change a menu link, the address, or the email,
-change it in every file. The person pages sit two folders down, so their links
-to the site start with `../../`.
+The header and footer are repeated in every HTML file: the five pages, the four
+pages in `safe-online/`, and each `people/NAME/index.html` (16 files today). When
+you change a menu link, the address, or the email, change it in every file. The
+person pages sit two folders down, so their links to the site start with `../../`.
+The `safe-online/` pages sit one folder down, so theirs start with `../`.
+
+## Hero animation
+
+The graphic beside the home page headline is a window that zooms through four small scenes, one per research
+area and numbered like the cards below it. Each scene is 11 seconds long and ends by zooming into one detail,
+which opens into the next scene, so the four loop without a cut:
+
+01 Agentic AI: a hidden instruction on a web page is caught by the guard before it reaches the lead agent;
+zooms into the video page the Browser agent opens next.
+02 Child Safety: a multimodal LLM checks a few frames of an ad on a children's video, flags it, and costs
+about 21 times less than checking every frame; zooms into the search box.
+03 Measurement: the AI Overview (with sponsored products) pushes publishers' results below the first screen,
+on desktop and phone, across 10,068 searches; zooms into the phone's 5G icon.
+04 Networks: a phone moves between two 5G cells, and its app state is already waiting at the next edge
+server; zooms into that edge server, which opens into scene 01 again.
+
+Everything is drawn on a `<canvas>` by `assets/hero.js`. Each scene is one function (`scene1` to `scene4`)
+that draws the scene at a given second, in a 440 x 330 design space, so any moment can be redrawn exactly.
+`PORTAL` lists the rectangle each zoom goes into, and `TOPICS` holds each area's name and the sentence
+shown under the window. `assets/hero.css` styles the window, that text, and the buttons. Keep each scene to
+what `research.html` says the lab has actually shown. The agent faces belong to scene 01 only.
+
+To look at one moment, add `?hero=TOPIC,SECONDS` to the page address, for example `index.html?hero=2,6`
+(topic 2 at 6 seconds) or `?hero=2,10` (in the middle of the zoom into topic 3).
+
+**Choosing a topic.** Under the window are the topic's name with an Auto switch beside it, and four buttons.
+Clicking a topic zooms forward to it, holds it, replays it, and turns Auto off. Switching Auto off holds the
+scene on screen; switching it back on carries the cycle on from there. Hovering the window pauses it, and it
+stops drawing when it is off screen. Visitors who ask their system for reduced motion get a still of each
+topic and no Auto switch. Without JavaScript the graphic is hidden.
+
+## Safe Online
+
+The charts on the results pages are plain JavaScript that draws them from the
+numbers at the top of each file in `assets/safe-online/` (no chart library). Each
+chart has a "View as table" fold, a tooltip on hover or focus, and works with the
+keyboard. They follow the light and dark themes.
+
+The 30-country audit page (`safe-online/audit.html`) is marked "In preparation".
+It does not name a venue and it is not listed in Publications or News: add it
+there only once it is accepted. Its map uses D3, topojson-client and a world outline,
+which are saved in `assets/safe-online/vendor/` (see the note there for versions and
+licences), so the page loads nothing from other sites except the fonts. If the map
+fails to load it is replaced by a message, and the explorer's text, the list of
+corridors and the table of values still work.
 
 For a new person's photo, put a square image in `assets/people/` and use
 `<img class="avatar large" src="assets/people/name.jpg" width="140" height="140" alt="">`.

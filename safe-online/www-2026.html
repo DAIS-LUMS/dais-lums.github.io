@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cost-Effective Multimodal LLM Ad Detection, WWW 2026 · Safe Online · DAIS @ LUMS</title>
+  <meta name="description" content="Multimodal LLMs for finding inappropriate ads on children's YouTube videos, and DAVSP, a frame-sampling pipeline that cuts the cost about 21 times.">
+
+  <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/safe-online.css">
+  <script src="../assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: the same on every page. aria-current marks the open page. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="DAIS at LUMS, home">
+        <img src="../assets/brand/mark.svg" alt="" width="54" height="54">
+        <span class="wordmark" aria-hidden="true">dais<i></i></span>
+        <span class="brand-sub" aria-hidden="true">@ LUMS</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../research.html">Research</a>
+        <a href="./" aria-current="page">Safe Online</a>
+        <a href="../people.html">People</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../news.html">News</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="page-header">
+      <div class="wrap">
+        <a class="back-link" href="./">← Safe Online</a>
+        <div><span class="eyebrow so-venue">WWW 2026 · Dubai, UAE · April 13–17</span></div>
+        <h1>Safeguarding Children at Scale: Cost-Effective Multimodal LLM Detection of Inappropriate YouTube Advertising</h1>
+        <p class="so-authors">Eman Nabeel* · Haleema Jamil* · Shizza Asher* · Zaeem Mohtashim Khan* · Nida Tanveer · Ihsan Ayyub Qazi · Zafar Ayyub Qazi</p>
+        <p class="so-affil">Lahore University of Management Sciences, Pakistan · KAUST, Saudi Arabia · *Equal contribution</p>
+        <div class="actions">
+          <a class="button primary" href="https://dl.acm.org/doi/10.1145/3774904.3793040">Read the paper</a>
+          <a class="button" href="#methodology">DAVSP pipeline</a>
+          <a class="button" href="#pareto-section">Pareto analysis</a>
+          <a class="button" href="#citation">BibTeX</a>
+        </div>
+
+        <div class="so-stats" role="list">
+          <div class="so-stat" role="listitem"><p class="so-stat-value">21.4×</p><p class="so-stat-label">average cost reduction with DAVSP compared with full video processing</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">0.89</p><p class="so-stat-label">F1 score of the proposed DAVSP + Metadata + English Transcriptions pipeline</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">2,466</p><p class="so-stat-label">advertisement videos analyzed across 10 countries</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">3</p><p class="so-stat-label">state-of-the-art multimodal LLMs evaluated (Gemini, GPT-4o, Claude)</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">50+</p><p class="so-stat-label">languages covered, including low-resource languages</p></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="abstract">
+      <div class="wrap">
+        <span class="card-number">Abstract</span>
+        <h2 class="so-section-title">What we studied and what we found</h2>
+        <div class="so-prose" style="margin-top: 1.25rem">
+          <p>Children represent a significant portion of YouTube's global audience, yet they face substantial risks from inappropriate advertising content. Recent studies reveal that inappropriate ads are shown on many child-oriented videos globally, with higher exposure in countries with weaker regulations, and YouTube's flawed labeling system further amplifying this inappropriate ad exposure. This paper presents the <strong>first systematic study using multimodal Large Language Models (LLMs) to detect inappropriate ads on child-oriented YouTube content</strong>. While multimodal LLMs can process videos directly, full video analysis is prohibitively expensive. Through comprehensive ablation studies across three state-of-the-art multilingual models using 2,466 advertisement videos, we systematically analyze the optimal combination of visual, audio, and text inputs to maximize performance while minimizing costs. Our analysis reveals a critical <strong>accuracy-cost tradeoff</strong>: low-cost inputs like audio transcriptions yield low performance, while comprehensive video analysis achieves high accuracy at unsustainable costs. To address this challenge, we propose a new frame sampling pipeline, <strong>DAVSP</strong>, which when combined with audio transcriptions and ad metadata, <strong>reduces processing costs by 21.4× on average</strong> while achieving F1 score within 1 percentage point of full video processing.</p>
+        </div>
+
+        <div class="so-block">
+          <h3>Key insights at a glance</h3>
+          <div class="so-table-wrap">
+            <table class="so-table">
+              <thead><tr><th scope="col">#</th><th scope="col">Key insight</th><th scope="col">Description</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>High performance</strong></td><td>Gemini 2.5 Flash reaches a <strong>0.90 F1 score</strong> for inappropriate ad classification using full video input. Performance varies significantly across models, with Gemini outperforming Claude Sonnet 4 and GPT-4o.</td></tr>
+                <tr><td>2</td><td><strong>Cost-efficient sampling</strong></td><td>DAVSP matches full-video performance while <strong>reducing inference cost by 21.4×</strong>, cutting the token count from 38,185 to 1,236 for an average ad.</td></tr>
+                <tr><td>3</td><td><strong>Translation boost</strong></td><td>Translating audio transcripts to English improves performance. Gemini 2.5 Flash shows a <strong>4-percentage-point improvement in F1 score</strong> (from 0.810 to 0.845).</td></tr>
+                <tr><td>4</td><td><strong>Modality analysis</strong></td><td>Each modality has distinct failure patterns: transcript-only <em>misses visual violations</em>, metadata-only <em>fails with mismatched descriptions</em>, and uniform sampling <em>misses temporally localized content</em>.</td></tr>
+                <tr><td>5</td><td><strong>Annotated dataset</strong></td><td>The dataset was re-annotated using the updated <strong>2025 YouTube guidelines</strong>, adding health and beauty, dating and romance, and religion as inappropriate categories. Dataset, code and codebook are described in the paper as publicly released.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="dataset">
+      <div class="wrap">
+        <span class="card-number">Dataset</span>
+        <h2 class="so-section-title">2,466 video ads across 10 countries</h2>
+        <p class="so-intro">We use the ad dataset from our <a href="www-2024.html">WWW '24 study</a>, re-annotated with updated 2025 YouTube policies and enriched with multilingual transcriptions from Whisper v3-large.</p>
+
+        <div class="so-stats" role="list">
+          <div class="so-stat" role="listitem"><p class="so-stat-value">2,466</p><p class="so-stat-label">final video ads (3,000 original, minus 534 removed or made private by 2025)</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">1,482</p><p class="so-stat-label">ads labeled <strong>appropriate</strong> (60.1% of the dataset)</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">941</p><p class="so-stat-label">ads labeled <strong>inappropriate</strong> (38.2% of the dataset)</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">0.903</p><p class="so-stat-label">Cohen's kappa, showing strong inter-annotator agreement</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">30.1s</p><p class="so-stat-label">median ad duration (mean 127.3s), with wide variation across formats</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">50+</p><p class="so-stat-label">languages in the dataset, including Punjabi, Tamil, Urdu, Sinhala and Bengali</p></div>
+        </div>
+
+        <div class="so-chart">
+          <h3>Top inappropriate ad categories</h3>
+          <p class="sub">Percent of all inappropriate ads tagged with each violation type. An ad can carry more than one tag, so the bars add up to more than 100%.</p>
+          <div id="bars-cats"></div>
+        </div>
+
+        <div class="so-block">
+          <h3>Updated 2025 annotation guidelines</h3>
+          <p class="so-intro" style="margin-top: 0">Key changes from the 2023 to the 2025 YouTube policy:</p>
+          <div class="so-steps">
+            <div class="so-card"><h3>Health &amp; beauty</h3><p>Food, beverages and cosmetics are now treated as <em>inappropriate</em>.</p></div>
+            <div class="so-card"><h3>Dating &amp; romantic behavior</h3><p>Now treated as <em>inappropriate</em>.</p></div>
+            <div class="so-card"><h3>Religion-related advertising</h3><p>Moved from excluded to <em>inappropriate</em>.</p></div>
+          </div>
+          <div class="so-callout">Non-English ads are now fully annotated using <strong>Whisper v3-large</strong> transcriptions (previously metadata only).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="methodology">
+      <div class="wrap">
+        <span class="card-number">Methodology</span>
+        <h2 class="so-section-title">The multimodal pipeline: from video to verdict</h2>
+        <p class="so-intro">We evaluate every combination of contextual inputs (video frames, audio, transcriptions and metadata) to find what maximizes accuracy at the lowest cost.</p>
+
+        <div class="so-pipeline" aria-label="Full multimodal pipeline">
+          <div class="so-pipe-box">Video ad<small>average 127s, 1.42 MB</small></div>
+          <span class="so-pipe-arrow" aria-hidden="true">→</span>
+          <div class="so-pipe-stack">
+            <div class="so-pipe-box">Visual frames<small>DAVSP scene sampling, or a uniform 6-frame grid</small></div>
+            <div class="so-pipe-box">Audio → Whisper v3-large → English transcript<small>Native or translated to English (a 4-point improvement)</small></div>
+            <div class="so-pipe-box">Metadata<small>Title, tags, description, channel and thumbnail from the YouTube API</small></div>
+          </div>
+          <span class="so-pipe-arrow" aria-hidden="true">→</span>
+          <div class="so-pipe-box">Multimodal LLM<small>Gemini 2.5 Flash, Claude Sonnet 4, GPT-4o</small></div>
+          <span class="so-pipe-arrow" aria-hidden="true">→</span>
+          <div class="so-pipe-box out">Verdict<small>Appropriate or inappropriate</small></div>
+        </div>
+
+        <div class="so-callout">
+          <strong>Chain-of-thought prompting.</strong> Prompts are built around YouTube's "Made for Kids" advertising policies. The model is told to reason step by step through content attributes (tone, visual cues, audio themes) before classifying. Temperature is 0 for reproducibility.
+        </div>
+
+        <div class="so-block">
+          <h3>DAVSP: Dynamic Adaptive Visual-Semantic Processing</h3>
+          <p class="so-intro" style="margin-top: 0">Our key contribution. Instead of processing the full video, DAVSP samples the most scene-significant frames, capturing policy violations at scene transitions while sharply reducing token use.</p>
+          <div class="so-steps four">
+            <div class="so-card">
+              <span class="card-number">1</span>
+              <h3>Scene detection</h3>
+              <p>Uses the <strong>SceneDetect</strong> library with visual-discontinuity metrics (color histogram shifts). The threshold starts at 30 and is halved until at least 6 scenes are found or it reaches 0.</p>
+            </div>
+            <div class="so-card">
+              <span class="card-number">2</span>
+              <h3>Adaptive grid size</h3>
+              <p>The number of image grids M scales with the video's duration: M=1 under 1 minute, M=⌊duration⌋ from 1 to 6 minutes, and M=5 from 6 minutes up.</p>
+            </div>
+            <div class="so-card">
+              <span class="card-number">3</span>
+              <h3>Frame sampling</h3>
+              <p>The top 6M scenes are ranked by duration and occurrence, with one frame sampled per scene. Frames are grouped into <strong>3×2 image grids</strong>, which keep the 16:9 ratio and save 6× the tokens of individual frames.</p>
+            </div>
+            <div class="so-card">
+              <span class="card-number">4</span>
+              <h3>Token savings</h3>
+              <p>A full video takes <strong>38,185 tokens</strong> (an average 127s ad at 1 fps). DAVSP takes <strong>1,236 tokens</strong> (2 image grids plus the prompt), which is <strong>31× fewer tokens</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="so-two" style="margin-top: 1.5rem">
+          <div class="so-chart">
+            <h3>Tokens per average ad</h3>
+            <p class="sub">Full video at 1 fps against DAVSP. Gemini's cost per ad is $0.01435 for the full video and $0.000669 with DAVSP.</p>
+            <div id="legend-compare-a"></div>
+            <div id="bars-tokens"></div>
+          </div>
+          <div class="so-chart">
+            <h3>File size per ad</h3>
+            <p class="sub">What has to be uploaded to the model. DAVSP is a 2.9× reduction.</p>
+            <div id="legend-compare-b"></div>
+            <div id="bars-size"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="modality-results">
+      <div class="wrap">
+        <span class="card-number">Results · Single modalities</span>
+        <h2 class="so-section-title">Impact of individual contextual inputs</h2>
+        <p class="so-intro">We isolate each input type to see how much it contributes to ad classification accuracy. All results use Gemini 2.5 Flash as the baseline model.</p>
+
+        <div class="so-table-wrap" style="margin-top: 1.5rem">
+          <table class="so-table">
+            <thead>
+              <tr><th scope="col">Input</th><th scope="col" class="num">Accuracy</th><th scope="col" class="num">Precision</th><th scope="col" class="num">Recall</th><th scope="col" class="num">F1 score</th><th scope="col" class="num">Avg tokens</th><th scope="col">Verdict</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Native transcription</strong></td><td class="num">0.809</td><td class="num">0.810</td><td class="num">0.809</td><td class="num"><strong>0.810</strong></td><td class="num">431</td><td>Weakest</td></tr>
+              <tr><td><strong>English transcription</strong><br><small>+4 points over native</small></td><td class="num">0.845</td><td class="num">0.844</td><td class="num">0.845</td><td class="num"><strong>0.845</strong></td><td class="num">431</td><td>Efficient</td></tr>
+              <tr><td><strong>Metadata only</strong></td><td class="num">0.850</td><td class="num">0.850</td><td class="num">0.850</td><td class="num"><strong>0.850</strong></td><td class="num">563</td><td>Efficient</td></tr>
+              <tr><td><strong>Audio only</strong></td><td class="num">0.861</td><td class="num">0.863</td><td class="num">0.861</td><td class="num"><strong>0.862</strong></td><td class="num">4,785</td><td>Expensive</td></tr>
+              <tr class="highlight"><td><strong>Full video (audio included)</strong><br><small>Upper bound</small></td><td class="num">0.895</td><td class="num">0.900</td><td class="num">0.895</td><td class="num"><strong>0.896</strong></td><td class="num">38,185</td><td>Prohibitive</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="so-callout data">
+          <strong>Key finding.</strong> Translating native transcriptions to English improves F1 by <strong>4 percentage points</strong> (0.810 → 0.845) with the same token count (431). Gemini understands English much better, especially for low-resource languages. For Sinhala, native transcriptions were completely unreliable.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pareto-section">
+      <div class="wrap">
+        <span class="card-number">Results · Accuracy–cost tradeoff</span>
+        <h2 class="so-section-title">The Pareto frontier: finding the optimal pipeline</h2>
+        <p class="so-intro">We evaluated all combinations of contextual inputs to balance detection accuracy against inference cost. The dashed line is the Pareto frontier: configurations that cannot be improved on one axis without giving up the other. Select a point (or tab to it and press Enter) to read about that configuration.</p>
+
+        <div class="so-chart">
+          <h3>F1 score against tokens per ad</h3>
+          <p class="sub">Tokens are a proxy for cost and use a logarithmic scale. Up and to the left is better. All 15 configurations are also listed in the two tables on this page.</p>
+          <div id="legend-pareto"></div>
+          <div class="so-scatter">
+            <div id="pareto"></div>
+            <div class="so-detail" id="pareto-detail" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="so-block">
+          <h3>All combination results (Table 4 of the paper)</h3>
+          <div class="so-table-wrap">
+            <table class="so-table" id="combo-table">
+              <thead><tr><th scope="col">Input combination</th><th scope="col" class="num">Accuracy</th><th scope="col" class="num">F1 score</th><th scope="col" class="num">Est. tokens</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="cross-model">
+      <div class="wrap">
+        <span class="card-number">Results · Cross-model analysis</span>
+        <h2 class="so-section-title">Gemini, Claude and GPT-4o: a qualitative comparison</h2>
+        <p class="so-intro">The trends across modalities, such as the gain from English transcriptions and from the DAVSP pipeline, were consistent across all three models. Gemini outperformed the others and followed the policy guidelines more closely, particularly in low-resource languages and borderline categories.</p>
+        <div class="so-callout"><strong>Note.</strong> The paper reports the cross-model trends in its Figure 2. All three models improved with multimodal inputs. The failure patterns below come from the paper's error analysis and representative case studies.</div>
+
+        <div class="so-models">
+          <div class="so-card so-model best">
+            <h3>Gemini 2.5 Flash</h3>
+            <span class="so-verdict">Best overall</span>
+            <ul>
+              <li>Strongest multimodal reasoning, using visual, audio and text together.</li>
+              <li>Most stable in low-resource languages and borderline categories.</li>
+              <li>Best performance for the cost: 24.9× cheaper than Claude with the same pipeline.</li>
+              <li>Compresses images to 768×768 tiles, the lowest token cost per image (258 tokens against 1,334 for Claude).</li>
+            </ul>
+          </div>
+          <div class="so-card so-model">
+            <h3>Claude Sonnet 4</h3>
+            <span class="so-verdict">Mid performance</span>
+            <ul>
+              <li>Often flagged hygiene, food and healthcare ads as inappropriate even when they were explicitly allowed.</li>
+              <li>Hallucinated violations (weapons, intimacy) in benign content.</li>
+              <li>Gained the least from improved modalities; it prefers text and shows limited multimodal reasoning.</li>
+              <li>Its decision boundary is overly sensitive to the phrasing of the text.</li>
+            </ul>
+          </div>
+          <div class="so-card so-model">
+            <h3>GPT-4o</h3>
+            <span class="so-verdict">Weakest on text alone</span>
+            <ul>
+              <li>With text only, it misclassified toothpaste and diapers as food, having no visual context.</li>
+              <li>Failed to flag food ads as inappropriate even when the policy violations were clear.</li>
+              <li>The gap narrows sharply with multimodal input, nearly matching Gemini.</li>
+              <li>Leniency toward romantic and emotional cues reduces false positives in borderline cases.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="languages">
+      <div class="wrap">
+        <span class="card-number">Results · Language performance</span>
+        <h2 class="so-section-title">Performance across 11 languages</h2>
+        <p class="so-intro">Gemini performs well across a broad range of languages, but performance varies with dataset size. Results are for the DAVSP + Metadata + English Transcriptions pipeline, with 95% bootstrap confidence intervals (10,000 iterations). The paper groups languages with fewer than 10 samples as "Others", and they are not plotted here.</p>
+
+        <div class="so-chart">
+          <h3>F1 score by language</h3>
+          <p class="sub">The dot is the F1 score and the line is its 95% confidence interval. A wide line means few samples (n).</p>
+          <div id="lang-chart"></div>
+        </div>
+
+        <div class="so-callout alert">
+          <strong>Language-specific errors.</strong> In Korean ads the model over-interprets choreography as dangerous stunts. In French, financial-service ads were frequently misflagged. English errors are diverse because of the high volume and variety of ads. Overall macro-F1 is <strong>0.887</strong> (95% CI 0.874–0.900) across the 10,000-iteration bootstrap.
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="cost">
+      <div class="wrap">
+        <span class="card-number">Cost analysis</span>
+        <h2 class="so-section-title">Making AI safety affordable at scale</h2>
+        <p class="so-intro">YouTube serves billions of ads per day, so any automated moderation has to be cheap enough to run at that scale. This is how our pipeline compares across the three models.</p>
+
+        <div class="so-models">
+          <div class="so-card so-model best">
+            <h3>Gemini 2.5 Flash <span class="so-status">Best value</span></h3>
+            <p class="so-price">$0.000669 <small>per ad, DAVSP pipeline</small></p>
+            <ul>
+              <li>F1 score 0.89.</li>
+              <li>258 tokens per image, 2,230 tokens per request.</li>
+              <li><strong>24.9× cheaper than Claude Sonnet.</strong></li>
+              <li>Compresses images to 768×768 tiles for minimal token cost.</li>
+            </ul>
+          </div>
+          <div class="so-card so-model">
+            <h3>GPT-4o</h3>
+            <p class="so-price">$0.009383 <small>per ad, DAVSP pipeline</small></p>
+            <ul>
+              <li>F1 score 0.81.</li>
+              <li>765 tokens per image, 3,753 tokens per request.</li>
+              <li>14× more expensive than Gemini, with a lower F1.</li>
+            </ul>
+          </div>
+          <div class="so-card so-model">
+            <h3>Claude Sonnet 4</h3>
+            <p class="so-price">$0.016656 <small>per ad, DAVSP pipeline</small></p>
+            <ul>
+              <li>F1 score 0.86.</li>
+              <li>1,334 tokens per image, 5,552 tokens per request.</li>
+              <li>The most expensive option, 24.9× more costly than Gemini, with a lower F1.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="so-chart">
+          <h3>Cost per ad</h3>
+          <p class="sub">US dollars per ad with the DAVSP pipeline.</p>
+          <div id="bars-cost"></div>
+        </div>
+
+        <div class="so-callout data">
+          <strong>What this means at scale.</strong> At $0.000669 per ad with Gemini, moderating 1 million ads costs about <strong>$669</strong>, a realistic budget for platform-level deployment. The pipeline can also take over costly human annotation: the LLM flags inappropriate ads for targeted human review, which greatly reduces the annotation workload.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="citation">
+      <div class="wrap">
+        <span class="card-number">Citation</span>
+        <h2 class="so-section-title">Cite this work</h2>
+        <div class="so-bibtex">
+          <button type="button" class="so-copy" data-target="bibtex">Copy</button>
+<pre id="bibtex">@inproceedings{nabeel2026safeguarding,
+  title = {Safeguarding Children at Scale: Cost-Effective Multimodal LLM Detection of Inappropriate YouTube Advertising},
+  author = {Nabeel, Eman and Jamil, Haleema and Asher, Shizza and Khan, Zaeem Mohtashim and Tanveer, Nida and Qazi, Ihsan Ayyub and Qazi, Zafar Ayyub},
+  booktitle = {Proceedings of the ACM Web Conference 2026 (WWW '26)},
+  pages = {9581--9592},
+  year = {2026},
+  doi = {10.1145/3774904.3793040}
+}</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="footer-seal" src="../assets/brand/seal.svg" alt="" width="88" height="88">
+        <div>
+        <p class="footer-name">Distributed and AI Systems Lab</p>
+        <p>Department of Computer Science<br>
+           Syed Babar Ali School of Science and Engineering<br>
+           LUMS, DHA, Lahore Cantt 54792, Pakistan</p>
+        </div>
+      </div>
+      <ul>
+        <li><a href="mailto:zafar.qazi@lums.edu.pk">zafar.qazi@lums.edu.pk</a></li>
+        <li><a href="https://github.com/DAIS-LUMS">GitHub</a></li>
+        <li><a href="https://lums.edu.pk">LUMS</a></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="copyright">© 2026 DAIS @ LUMS</p>
+    </div>
+  </footer>
+  <script src="../assets/safe-online/charts.js"></script>
+  <script src="../assets/safe-online/www-2026.js"></script>
+</body>
+</html>

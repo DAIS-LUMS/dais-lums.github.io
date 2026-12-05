@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advertisers, Provenance, and Safety: A 30-Country Audit · Safe Online · DAIS @ LUMS</title>
+  <meta name="description" content="A 30-country audit of children's YouTube ads: how advertiser identity, verification status and country of origin relate to the safety of the ads children see. In preparation.">
+
+  <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/safe-online.css">
+  <script src="../assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: the same on every page. aria-current marks the open page. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="DAIS at LUMS, home">
+        <img src="../assets/brand/mark.svg" alt="" width="54" height="54">
+        <span class="wordmark" aria-hidden="true">dais<i></i></span>
+        <span class="brand-sub" aria-hidden="true">@ LUMS</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../research.html">Research</a>
+        <a href="./" aria-current="page">Safe Online</a>
+        <a href="../people.html">People</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../news.html">News</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="page-header">
+      <div class="wrap">
+        <a class="back-link" href="./">← Safe Online</a>
+        <div><span class="eyebrow so-venue">In preparation</span></div>
+        <h1>Advertisers, Provenance, and Safety: A 30-Country Audit of Children's YouTube Ads</h1>
+        <p class="lead so-lead">Investigating how advertiser identity, verification status and geographical origin shape the safety of ads shown to children across varying child-protection frameworks worldwide.</p>
+        <p class="so-authors">Abdullah Ghani · Yahya Khawaja · Usman Naseem · Ihsan Ayyub Qazi · Zafar Ayyub Qazi</p>
+        <div class="actions">
+          <a class="button primary" href="#explorer">Explore the results</a>
+          <a class="button" href="#takeaways">Key findings</a>
+        </div>
+
+        <div class="so-stats" role="list">
+          <div class="so-stat" role="listitem"><p class="so-stat-value">22,766</p><p class="so-stat-label">ad impressions collected</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">30</p><p class="so-stat-label">countries analyzed</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">2,928</p><p class="so-stat-label">unique advertisers</p></div>
+        </div>
+
+        <div class="so-callout">This study is in preparation for publication. The results on this page may change before it is published.</div>
+      </div>
+    </div>
+
+    <section class="section" id="headline">
+      <div class="wrap">
+        <div class="so-callout alert" style="margin-top: 0">
+          <strong>A 3.6× disparity.</strong> Children in countries with the weakest online safety frameworks (COSI Quartile D) see inappropriate ads at <strong>55.2%</strong>, compared with just <strong>15.3%</strong> in top-ranked countries (Quartile A). Advertiser verification, origin country and regulatory environment are the dominant predictors. COSI is the Child Online Safety Index, and countries are grouped into quartiles from A (strongest protection) to D (weakest).
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="methodology">
+      <div class="wrap">
+        <span class="card-number">About the study</span>
+        <h2 class="so-section-title">Study design and data collection</h2>
+        <p class="so-intro">A multi-national audit covering 22,766 ad impressions across 30 countries, with 5,611 manually annotated ads.</p>
+
+        <div class="so-steps four">
+          <div class="so-card">
+            <span class="card-number">1</span>
+            <h3>30-country geo-distributed crawl</h3>
+            <p>Automated browser bots watched popular children's YouTube videos from 30 countries across all continents, collecting 22,766 ad impressions through country-specific proxies.</p>
+          </div>
+          <div class="so-card">
+            <span class="card-number">2</span>
+            <h3>Expert manual annotation</h3>
+            <p>Trained annotators labeled 5,611 unique ad videos using a codebook aligned with YouTube's "Made for Kids" advertising policies, covering 18+ content, violence, sexual themes and more.</p>
+          </div>
+          <div class="so-card">
+            <span class="card-number">3</span>
+            <h3>Advertiser identity and provenance</h3>
+            <p>For each ad we extracted the advertiser's verification status, identity disclosure and geographic origin from Google's Ads Transparency Center, linking ad safety to advertiser accountability.</p>
+          </div>
+          <div class="so-card">
+            <span class="card-number">4</span>
+            <h3>COSI-stratified analysis</h3>
+            <p>Countries were grouped by their COSI child online safety index (Quartiles A to D). Logistic regression and interaction models show how regulatory strength, verification and ad provenance interact.</p>
+          </div>
+        </div>
+
+        <div class="so-callout">
+          <strong>Why advertiser provenance matters.</strong> Unlike prior audits that focused only on ad content, this study links each ad to its advertiser's identity, verification status and country of origin. It finds that <strong>who</strong> places an ad and <strong>where they come from</strong> are stronger predictors of ad safety than the content category alone.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="explorer">
+      <div class="wrap">
+        <span class="card-number">Interactive results</span>
+        <h2 class="so-section-title">Ad safety explorer</h2>
+        <p class="so-intro">Choose a measure to see how ad safety, targeting and advertiser accountability vary across the 30 countries. Hover or focus a country for its value. A table of every value sits below the map.</p>
+
+        <div class="so-metrics" role="group" aria-label="Measure shown on the map" id="metric-buttons" style="margin-top: 1.5rem">
+          <button type="button" data-metric="inapp" aria-pressed="true">Inappropriate ads %</button>
+          <button type="button" data-metric="child" aria-pressed="false">Child-directed ads %</button>
+          <button type="button" data-metric="unver" aria-pressed="false">Ads by unverified advertisers %</button>
+          <button type="button" data-metric="native" aria-pressed="false">Ads by native advertisers %</button>
+          <button type="button" data-metric="flows" aria-pressed="false">Cross-border flows</button>
+        </div>
+
+        <div class="so-explorer" style="margin-top: 0">
+          <div class="so-map-card">
+            <svg id="dashboard-map" viewBox="0 0 800 400" role="group" aria-label="World map of the 30 countries analyzed"></svg>
+            <div class="so-map-fail" id="map-fail" hidden>The map could not be loaded. The table below the map lists the same values.</div>
+            <div class="so-scale" id="map-scale"><span id="scale-min">0%</span><span class="bar" id="scale-bar"></span><span id="scale-max">80%</span></div>
+            <p class="so-map-note" id="map-note"></p>
+          </div>
+
+          <div class="so-info" id="info-panel">
+            <div data-panel="inapp">
+              <h3>Inappropriate ad rates by country</h3>
+              <p>Children in regions with weaker child online safety frameworks face far higher exposure to inappropriate ads. Rates rise from <strong>15.3%</strong> in top-ranked countries (COSI Quartile A) to <strong>55.2%</strong> in the weakest (Quartile D).</p>
+              <div class="so-callout alert"><strong>3.6× disparity.</strong> Children in Quartile D countries are <strong>3.6 times more likely</strong> to see inappropriate ads than those in Quartile A, which shows that regulatory strength shapes children's ad exposure.</div>
+              <h4>What counts as "inappropriate"?</h4>
+              <dl>
+                <dt>18+ interests</dt><dd>Alcohol, tobacco, recreational drugs, gambling, casino games.</dd>
+                <dt>Sexual and romantic</dt><dd>Dating services, suggestive imagery, significant skin exposure.</dd>
+                <dt>Violent, scary or crude</dt><dd>Fight sports, first-person shooters, shocking or gory content.</dd>
+                <dt>Dangerous products</dt><dd>Fireworks, weapons, or activities requiring adult supervision.</dd>
+              </dl>
+            </div>
+
+            <div data-panel="child" hidden>
+              <h3>Child-directed ad targeting rates</h3>
+              <p>Only <strong>7.7% to 12.4%</strong> of ads served on children's content are actually child-directed, so the vast majority of ads children see are not designed for them.</p>
+              <div class="so-callout"><strong>Systemic mistargeting.</strong> Across all 30 countries, fewer than 1 in 8 ads is meant for a child audience. Advertisers waste spend while children face age-inappropriate content, which is a lose-lose for everyone.</div>
+              <h4>What counts as "child-directed"?</h4>
+              <dl>
+                <dt>Toys and play</dt><dd>Promotions, unboxing, play sessions with toys.</dd>
+                <dt>Cartoons and movies</dt><dd>Animated shows, family-friendly films rated under 13.</dd>
+                <dt>Nursery rhymes</dt><dd>Songs and poems intended specifically for children.</dd>
+                <dt>Educational content</dt><dd>Science demos, learning apps tailored to kids.</dd>
+              </dl>
+            </div>
+
+            <div data-panel="unver" hidden>
+              <h3>Advertiser verification and ad safety</h3>
+              <p>Advertiser verification status is one of the strongest per-ad predictors of safety. Globally, unverified advertisers are <strong>about 1.2× more likely</strong> to serve inappropriate ads, but the gap widens sharply in weaker regulatory environments.</p>
+              <div class="so-callout alert"><strong>A 3–4× gap in low-safety countries.</strong> In COSI Quartiles C and D, unverified advertisers are <strong>3 to 4 times more likely</strong> to serve inappropriate content than verified ones, a critical enforcement gap.</div>
+              <h4>Google's 30-day grace period</h4>
+              <p>Google gives new advertisers up to 30 days to verify their identity. The audit found that <strong>63%</strong> of flagged unverified advertisers serving inappropriate ads <em>remained</em> unverified well past this deadline, which suggests the grace period enables rather than prevents abuse.</p>
+            </div>
+
+            <div data-panel="native" hidden>
+              <h3>Native and foreign advertisers</h3>
+              <p>In top-safety countries (Quartile A), <strong>69.3%</strong> of ads come from native advertisers. In the weakest regulatory environments (Quartile D), that falls to just <strong>22.8%</strong>.</p>
+              <div class="so-callout data"><strong>A 3× drop in local ad presence.</strong> Low-safety countries have three times fewer native advertisers, which leaves a gap filled by cross-border advertisers who often mismatch local cultural norms and content standards.</div>
+              <p>This structural gap opens the door to foreign advertisers who are less accountable to local regulations, which directly drives higher rates of inappropriate content.</p>
+            </div>
+
+            <div data-panel="flows" hidden>
+              <h3>Cross-border inappropriate ad flows</h3>
+              <p>Non-native ads show <strong>36.9%</strong> inappropriate rates against <strong>21.5%</strong> for native ads, a <strong>1.7× gap</strong>. The map shows only corridors with 10 or more inappropriate ads.</p>
+              <div class="so-callout alert"><strong>Ecuador and Lebanon</strong> account for over <strong>90%</strong> of inappropriate ads in some target countries.</div>
+              <label for="flow-origin">Filter by origin</label>
+              <select id="flow-origin"><option value="all">All origins</option></select>
+              <label for="flow-target">Filter by destination</label>
+              <select id="flow-target"><option value="all">All destinations</option></select>
+              <div id="flow-detail" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="so-flowlist" id="flow-list" hidden></div>
+        <div id="country-table-host"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="takeaways">
+      <div class="wrap">
+        <span class="card-number">Key research findings</span>
+        <h2 class="so-section-title">What the audit found</h2>
+        <p class="so-intro">Insights from a multi-country audit of children's YouTube ad safety.</p>
+
+        <div class="so-steps">
+          <div class="so-card">
+            <h3>3.6× more inappropriate ads across regulatory tiers</h3>
+            <p>Inappropriate ad rates rise from <strong>15.3%</strong> in countries with the strongest child-safety frameworks (COSI Quartile A) to <strong>55.2%</strong> in the weakest (Quartile D), a <strong>3.6×</strong> increase. Regulatory environment is the single strongest predictor of children's exposure to harmful advertising, and it disproportionately affects the Global South.</p>
+          </div>
+          <div class="so-card">
+            <h3>Unverified advertisers are 3–4× more likely to serve unsafe ads in low-safety countries</h3>
+            <p>Advertiser verification is the strongest per-ad safety predictor. Unverified advertisers are <strong>about 1.2×</strong> more likely to serve inappropriate ads globally, but in low-safety countries (Quartiles C and D) the gap widens to <strong>3–4×</strong>. Google's 30-day verification grace period is systematically exploited: <strong>63%</strong> of flagged unverified advertisers remained unverified well past the deadline.</p>
+          </div>
+          <div class="so-card">
+            <h3>50.9% of inappropriate ads are music videos, a non-English moderation gap</h3>
+            <p>Music-video ads account for <strong>50.9%</strong> of all inappropriate ads served to children, dominated by Punjabi, Hindi and Arabic-language content. This points to a systematic content-moderation blind spot for non-English media: policy enforcement is significantly weaker outside English-language advertising.</p>
+          </div>
+          <div class="so-card">
+            <h3>Cross-border ads are 1.7× more likely to be inappropriate</h3>
+            <p>Ads from non-native advertisers (from outside the viewer's country) show <strong>36.9%</strong> inappropriate rates, against <strong>21.5%</strong> for native advertisers, a <strong>1.7×</strong> gap. Ecuador and Lebanon emerged as key cross-border sources, supplying over <strong>90%</strong> of inappropriate ads in some target countries through culturally mismatched music-video advertising.</p>
+          </div>
+          <div class="so-card">
+            <h3>83.8% accuracy using only ad metadata</h3>
+            <p>A lightweight classifier using only advertiser metadata (verification status, geographic origin and language) predicts inappropriate ads with <strong>83.8%</strong> accuracy. Platforms could therefore deploy scalable pre-screening filters without any content analysis, for immediate, low-cost protection of children.</p>
+          </div>
+          <div class="so-card">
+            <h3>Only 7.7–12.4% of ads are actually child-directed</h3>
+            <p>Across all regulatory tiers, child-directed ads are a mere <strong>7.7%–12.4%</strong> of impressions, so the vast majority of ads children see are not designed for them. Advertisers waste spend on audiences who don't understand their products, while children are exposed to age-inappropriate content: a systemic targeting failure that harms both sides.</p>
+          </div>
+        </div>
+
+        <div class="so-callout data">
+          <strong>Bottom line.</strong> Platform-level interventions such as mandatory pre-verification, metadata-based pre-screening and origin-aware ad filtering could sharply reduce children's exposure to inappropriate advertising, without expensive content analysis. The tools already exist; what is missing is enforcement.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="footer-seal" src="../assets/brand/seal.svg" alt="" width="88" height="88">
+        <div>
+        <p class="footer-name">Distributed and AI Systems Lab</p>
+        <p>Department of Computer Science<br>
+           Syed Babar Ali School of Science and Engineering<br>
+           LUMS, DHA, Lahore Cantt 54792, Pakistan</p>
+        </div>
+      </div>
+      <ul>
+        <li><a href="mailto:zafar.qazi@lums.edu.pk">zafar.qazi@lums.edu.pk</a></li>
+        <li><a href="https://github.com/DAIS-LUMS">GitHub</a></li>
+        <li><a href="https://lums.edu.pk">LUMS</a></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="copyright">© 2026 DAIS @ LUMS</p>
+    </div>
+  </footer>
+  <script src="../assets/safe-online/vendor/d3.min.js"></script>
+  <script src="../assets/safe-online/vendor/topojson-client.min.js"></script>
+  <script src="../assets/safe-online/charts.js"></script>
+  <script src="../assets/safe-online/audit-data.js"></script>
+  <script src="../assets/safe-online/audit.js"></script>
+</body>
+</html>

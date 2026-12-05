@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Exposure on Child-Oriented YouTube, WWW 2024 · Safe Online · DAIS @ LUMS</title>
+  <meta name="description" content="The first large-scale comparison of YouTube ads on child-oriented videos across ten countries, showing an 8x gap in inappropriate ad exposure.">
+
+  <link rel="icon" href="../assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/safe-online.css">
+  <script src="../assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header: the same on every page. aria-current marks the open page. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="DAIS at LUMS, home">
+        <img src="../assets/brand/mark.svg" alt="" width="54" height="54">
+        <span class="wordmark" aria-hidden="true">dais<i></i></span>
+        <span class="brand-sub" aria-hidden="true">@ LUMS</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../research.html">Research</a>
+        <a href="./" aria-current="page">Safe Online</a>
+        <a href="../people.html">People</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../news.html">News</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="page-header">
+      <div class="wrap">
+        <a class="back-link" href="./">← Safe Online</a>
+        <div><span class="eyebrow so-venue">WWW 2024 · Singapore · May 13–17</span></div>
+        <h1>Analyzing Ad Exposure and Content in Child-Oriented Videos on YouTube</h1>
+        <p class="so-authors">Emaan Bilal Khan · Nida Tanveer · Aima Shahid · Muhammad Jaffer Iqbal · Haashim Ali Mirza · Armish Javed · Ihsan Ayyub Qazi · Zafar Ayyub Qazi</p>
+        <p class="so-affil">Lahore University of Management Sciences, Pakistan</p>
+        <div class="actions">
+          <a class="button primary" href="https://dl.acm.org/doi/10.1145/3589334.3645585">Read the paper</a>
+          <a class="button" href="#country-results">Country results</a>
+          <a class="button" href="#citation">BibTeX</a>
+        </div>
+
+        <div class="so-stats" role="list">
+          <div class="so-stat" role="listitem"><p class="so-stat-value">10</p><p class="so-stat-label">countries studied (5 high-policy, 5 low-policy)</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">1,500</p><p class="so-stat-label">YouTube videos analyzed (750 labeled + 750 unlabeled)</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">24,148</p><p class="so-stat-label">total ads collected across all countries and content types</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">3,000+</p><p class="so-stat-label">ads manually annotated using a codebook derived from YouTube's policies</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">9.98B</p><p class="so-stat-label">cumulative views on the unlabeled child-oriented videos in our dataset</p></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="abstract">
+      <div class="wrap">
+        <span class="card-number">Abstract</span>
+        <h2 class="so-section-title">What we studied and what we found</h2>
+        <div class="so-prose" style="margin-top: 1.25rem">
+          <p>As a popular choice for video and entertainment streaming, YouTube hosts a large audience, including children, who form a growing proportion of its users. Despite separate "made for kids" labelling and stricter moderation of these videos, <strong>inappropriate advertising remains a concern</strong> as it threatens the safety of YouTube for young viewers. This paper is the <strong>first comparative measurement study</strong> that explores how advertisement exposure and content vary across child-oriented videos on YouTube. We do this by conducting a cross-regional advertisement analysis on highly viewed "made for kids" labelled content across a total of ten countries with varying regulation. A second front of comparison is carried out between ad patterns on unlabelled and labelled child-oriented videos. Our analysis reveals that the safety of a child's YouTube experience is shaped significantly by their external environment. There also appears to be lax enforcement of YouTube ad and child protection policies, indicated by the presence of unlabelled child-oriented content with weak ad regulation.</p>
+        </div>
+
+        <div class="so-block">
+          <h3>Key insights at a glance</h3>
+          <div class="so-table-wrap">
+            <table class="so-table">
+              <thead><tr><th scope="col">#</th><th scope="col">Finding</th><th scope="col">Detail</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>8× geographic disparity</strong></td><td>High-policy regions: <strong>3.6%</strong> inappropriate ads. Low-policy: <strong>28.8%</strong>. Same videos, vastly different safety outcomes.</td></tr>
+                <tr><td>2</td><td><strong>Widespread policy violations</strong></td><td><strong>49.5%</strong> and <strong>77.2%</strong> of unique unskippable ads in high- and low-policy regions violate the 15-second limit, going up to <strong>1.8 hours</strong> in length.</td></tr>
+                <tr><td>3</td><td><strong>Longer ads in weak regions</strong></td><td>Average cumulative ad time is <strong>15% longer</strong> in low-policy regions (184s vs 159s). Pakistan shows a mean of 488s per video, with an outlier of <strong>1.9 hours</strong>, 42× the video length.</td></tr>
+                <tr><td>4</td><td><strong>Labeling gap</strong></td><td>Our dataset includes <strong>750 child-oriented videos</strong> with 9.98 billion cumulative views that are not labeled "made for kids". <strong>60.4%</strong> target non-English speaking audiences.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="methodology">
+      <div class="wrap">
+        <span class="card-number">Methodology</span>
+        <h2 class="so-section-title">How we conducted this study</h2>
+        <p class="so-intro">A three-phase approach: building a controlled video dataset, collecting ad metadata at scale across ten countries, and manually annotating a stratified sample with a codebook derived from YouTube's policies.</p>
+
+        <div class="so-pipeline" aria-label="Study pipeline">
+          <div class="so-pipe-stack">
+            <div class="so-pipe-box">750 top "Made for Kids" videos<small>From the top 75 YouTube Kids channels</small></div>
+            <div class="so-pipe-box">750 unlabeled child videos<small>Identified through popular search terms</small></div>
+          </div>
+          <span class="so-pipe-arrow" aria-hidden="true">→</span>
+          <div class="so-pipe-box">Selenium scraper<small>Viewed from 10 countries (VPNs)</small></div>
+          <span class="so-pipe-arrow" aria-hidden="true">→</span>
+          <div class="so-pipe-box">24,148 total ads<small>Skippable, unskippable, sidebar, and more</small></div>
+          <span class="so-pipe-arrow" aria-hidden="true">→</span>
+          <div class="so-pipe-box out">Manual annotation<small>3,000 ads · 2 coders · κ = 0.98</small></div>
+        </div>
+
+        <div class="so-steps">
+          <div class="so-card">
+            <span class="card-number">1</span>
+            <h3>Video dataset construction</h3>
+            <p><strong>Labeled set:</strong> the top 10 videos from the 75 highest-viewed "Made for Kids" channels via Social Blade, filtered using the YouTube API. 750 videos with 360 billion+ cumulative views.</p>
+            <p><strong>Unlabeled set:</strong> popular child-interest search terms (toys, kids cartoon, barbie), then manual verification by 2 coders. 750 videos confirmed as child-oriented but unlabeled.</p>
+          </div>
+          <div class="so-card">
+            <span class="card-number">2</span>
+            <h3>Cross-country ad collection</h3>
+            <p>Each video was played from <strong>10 countries</strong> using Selenium WebDriver in a clean, logged-out Chrome session. Countries were chosen using the DQ Institute's <strong>Child Online Safety Index 2022</strong>.</p>
+            <p><strong>High-policy:</strong> US, UK, France, Germany, Sweden.<br><strong>Low-policy:</strong> Bangladesh, Pakistan, Sri Lanka, Morocco, Venezuela.</p>
+          </div>
+          <div class="so-card">
+            <span class="card-number">3</span>
+            <h3>Codebook and annotation</h3>
+            <p>The codebook comes entirely from <strong>YouTube's own advertising policies</strong>. Primary tags: child-directed, irrelevant, inappropriate, ambiguous. Secondary tags per category include physical violence, suggestive content, and scariness.</p>
+            <p>3,000 ads were coded by 2 independent coders, with <strong>Cohen's κ = 0.98</strong> ("almost perfect" agreement).</p>
+          </div>
+        </div>
+
+        <div class="so-callout">
+          <strong>Why this methodology matters.</strong> By using the same 1,500 videos in all 10 countries and playing them in a logged-out, cookie-free browser, we make sure that any difference in the ads is due to geographic ad targeting, not to a viewer's history or to different videos.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="country-results">
+      <div class="wrap">
+        <span class="card-number">Finding 1 · Geographic disparity</span>
+        <h2 class="so-section-title">Country-by-country ad safety report</h2>
+        <p class="so-intro">Children watching from different countries see very different ads, even on the same video. Switch between the measures to compare inappropriate ad rates, child-directed rates, and ad volume.</p>
+
+        <div class="so-tabs" role="tablist" aria-label="Measure" id="tabs-country">
+          <button type="button" role="tab" data-panel="panel-inapp">Inappropriate ads %</button>
+          <button type="button" role="tab" data-panel="panel-childdir">Child-directed ads %</button>
+          <button type="button" role="tab" data-panel="panel-totalads">Total ads collected</button>
+        </div>
+
+        <div class="so-panel" id="panel-inapp" role="tabpanel">
+          <div class="so-chart">
+            <h3>Inappropriate ad rate by country</h3>
+            <p class="sub">Labeled "Made for Kids" content. Percent of sampled ads that human annotators coded as inappropriate.</p>
+            <div data-legend></div>
+            <div id="bars-inapp"></div>
+          </div>
+        </div>
+        <div class="so-panel" id="panel-childdir" role="tabpanel">
+          <div class="so-chart">
+            <h3>Child-directed ad rate by country</h3>
+            <p class="sub">Labeled "Made for Kids" content. Percent of sampled ads that are genuinely child-directed. High-policy regions show a stronger match between ads and child viewers.</p>
+            <div data-legend></div>
+            <div id="bars-childdir"></div>
+          </div>
+        </div>
+        <div class="so-panel" id="panel-totalads" role="tabpanel">
+          <div class="so-chart">
+            <h3>Total ads collected per country</h3>
+            <p class="sub">Labeled content. Number of unique ads observed in each country. Higher counts in high-policy regions mean more total advertising volume.</p>
+            <div data-legend></div>
+            <div id="bars-totalads"></div>
+          </div>
+        </div>
+
+        <div class="so-callout alert">
+          <strong>The 8× disparity.</strong> Across our labeled "Made for Kids" video sample, <strong>3.6%</strong> of ads in high-policy regions were flagged as inappropriate, versus <strong>28.8%</strong> in low-policy regions. Nearly <strong>1 in 3 ads</strong> in developing countries was inappropriate, on the same videos and with only the viewer's location changed.
+        </div>
+
+        <div class="so-block">
+          <h3>Full country comparison</h3>
+          <div class="so-table-wrap">
+            <table class="so-table" id="country-table">
+              <thead>
+                <tr><th scope="col">Country</th><th scope="col">Policy</th><th scope="col" class="num">Inapp. (labeled)</th><th scope="col" class="num">Inapp. (unlabeled)</th><th scope="col" class="num">Child-dir. (labeled)</th><th scope="col" class="num">Child-dir. (unlabeled)</th><th scope="col" class="num">Mean duration</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="duration">
+      <div class="wrap">
+        <span class="card-number">Finding 2 · Policy violations</span>
+        <h2 class="so-section-title">Ad duration: widespread non-compliance</h2>
+        <p class="so-intro">YouTube has publicly stated limits: 15 seconds for unskippable ads and 6 minutes for skippable ads in the main app. Our data shows systematic violations, especially in low-policy regions.</p>
+
+        <div class="so-callouts">
+          <div class="so-callout alert">
+            <strong>Unskippable ad limit (15 seconds)</strong><br>
+            <span class="big">77.2%</span><br>
+            of unique unskippable ads in <em>low-policy</em> regions violate this limit. <strong>49.5%</strong> in high-policy regions also violate it.
+          </div>
+          <div class="so-callout">
+            <strong>Median skippable ad duration</strong><br>
+            <span class="big">31s vs 160s</span><br>
+            in high-policy vs low-policy regions. YouTube Kids' safe limit is 60s.
+          </div>
+          <div class="so-callout alert">
+            <strong>Pakistan: an extreme outlier</strong><br>
+            <span class="big">488 seconds</span><br>
+            mean ad time per video. The worst case was <strong>1.9 hours</strong> of ads on a single video, <strong>42× longer</strong> than the video itself.
+          </div>
+        </div>
+
+        <div class="so-chart">
+          <h3>Ad time per video, by country</h3>
+          <p class="sub">Mean cumulative ad time (seconds) per video. Low-policy regions show greater variance and more extreme outliers. Values from the paper plus values derived from the dataset.</p>
+          <div data-legend></div>
+          <div id="bars-duration"></div>
+        </div>
+
+        <div class="so-callout">
+          <strong>Policy context.</strong> YouTube's stated experiment with long ads reportedly ended in September 2022, yet our data, collected February to May 2023, shows the same violations. That suggests they are systemic, not experimental.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="labeling">
+      <div class="wrap">
+        <span class="card-number">Finding 3 · The labeling gap</span>
+        <h2 class="so-section-title">Unlabeled is not safer: the "Made for Kids" blind spot</h2>
+        <p class="so-intro">YouTube requires creators to label their own content as "Made for Kids". But a large number of child-oriented videos stay unlabeled, and our data shows they get weaker ad protections.</p>
+
+        <div class="so-two" style="margin-top: 2rem">
+          <div>
+            <h3>Unlabeled dataset composition</h3>
+            <div class="so-callout">
+              <strong>60.4%</strong> of unlabeled child videos target non-English speaking audiences. <strong>33.6%</strong> are in subcontinent languages (Urdu, Tamil, Hindi, Bengali). <strong>115 videos</strong> contain no spoken dialogue at all.
+            </div>
+            <div class="so-callout">
+              <strong>80.6%</strong> of our unlabeled dataset has more than 1 million views, and <strong>42.6%</strong> have more than 5 million. These are not obscure videos, and a child using common search terms is very likely to find them.
+            </div>
+          </div>
+          <div>
+            <h3>Impact of labeling on ad safety</h3>
+            <div class="so-chart" style="margin-top: 0">
+              <h3>Inappropriate ads, by region and label</h3>
+              <p class="sub">Percent of sampled ads flagged inappropriate. Data from manual annotation of 3,000 ads across 10 countries.</p>
+              <div data-legend></div>
+              <div id="bars-label-inapp"></div>
+            </div>
+            <div class="so-chart">
+              <h3>Child-directed ads, by region and label</h3>
+              <p class="sub">Percent of sampled ads that are child-directed.</p>
+              <div id="bars-label-child"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="so-callout alert">
+          <strong>Key finding.</strong> In low-policy regions, going from labeled to unlabeled content raises inappropriate ads from <strong>25.3% → 28.8%</strong>, while genuinely child-directed ads stay at just <strong>6.8%</strong> in both cases, which shows that the label gives minimal real-world protection in weak regulatory environments. In high-policy regions the label works much better: inappropriate ads jump from <strong>3.6% → 8.3%</strong> without it, and child-directed content drops from <strong>19.2% → 6.8%</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="themes">
+      <div class="wrap">
+        <span class="card-number">Finding 4 · Content analysis</span>
+        <h2 class="so-section-title">What makes an ad inappropriate? Theme breakdown</h2>
+        <p class="so-intro">Our codebook uses YouTube's own restricted and prohibited ad categories as the basis for classification. The types of inappropriate content differ a lot between high- and low-policy regions.</p>
+
+        <div class="so-two">
+          <div class="so-chart">
+            <h3>High-policy regions</h3>
+            <p class="sub">Top inappropriate ad themes (% of inappropriate ads)</p>
+            <div id="bars-theme-high"></div>
+            <p class="foot">High-policy regions show more fear-based content (horror trailers, jump-scare games) and subtle suggestive content in entertainment ads.</p>
+          </div>
+          <div class="so-chart">
+            <h3>Low-policy regions</h3>
+            <p class="sub">Top inappropriate ad themes (% of inappropriate ads)</p>
+            <div id="bars-theme-low"></div>
+            <p class="foot">Low-policy regions show far higher rates of sexually suggestive content (often in music video ads) and of weapons.</p>
+          </div>
+        </div>
+
+        <div class="so-chart">
+          <h3>Ad category distribution</h3>
+          <p class="sub">YouTube's own content categories for the ads shown on child-oriented videos, by region group.</p>
+          <div class="so-bars-2">
+            <div><h4>High-policy regions</h4><div id="bars-cat-high"></div></div>
+            <div><h4>Low-policy regions</h4><div id="bars-cat-low"></div></div>
+          </div>
+        </div>
+
+        <div class="so-callout alert">
+          <strong>Music ads drive inappropriate content in low-policy regions.</strong> 36.8% of all ads served in low-policy regions are in the "Music" category. Of those music ads, <strong>53.8%</strong> were tagged as inappropriate, mainly because of adult themes, sexual imagery, and references to substances in music videos.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ml-analysis">
+      <div class="wrap">
+        <span class="card-number">Finding 5 · Automated detection</span>
+        <h2 class="so-section-title">Can AI catch these ads? Google Video Intelligence analysis</h2>
+        <p class="so-intro">We tested the explicit content detection feature of the Google Cloud Video Intelligence API on our manually annotated inappropriate ads, to see how well automated moderation does today.</p>
+
+        <div class="so-stats" role="list">
+          <div class="so-stat" role="listitem"><p class="so-stat-value">76.7%</p><p class="so-stat-label"><strong>Frames with potential adult content.</strong> Of our 253 "explicit content" ads, this share had frames the API flagged as potentially containing adult content.</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">26.1%</p><p class="so-stat-label"><strong>Likely to contain explicit elements.</strong> The share of the same ads flagged as "likely" to contain explicit elements in video frames.</p></div>
+          <div class="so-stat" role="listitem"><p class="so-stat-value">11.9%</p><p class="so-stat-label"><strong>Very likely inappropriate.</strong> Flagged as "VERY_LIKELY" to contain explicit adult content, which is inappropriate for audiences under 18.</p></div>
+        </div>
+
+        <div class="so-callout">
+          <strong>Limits of existing tools.</strong> Google Video Intelligence only flags <em>explicit</em> sexual and adult content. It does not capture the full range of age-inappropriate content for children aged 0 to 8, such as scary content, weapons, or adult humor. That gap directly motivated our <a href="www-2026.html">WWW 2026 study of multimodal LLMs</a>.
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="citation">
+      <div class="wrap">
+        <span class="card-number">Citation</span>
+        <h2 class="so-section-title">Cite this work</h2>
+        <div class="so-bibtex">
+          <button type="button" class="so-copy" data-target="bibtex">Copy</button>
+<pre id="bibtex">@inproceedings{khan2024analyzing,
+  title = {Analyzing Ad Exposure and Content in Child-Oriented Videos on YouTube},
+  author = {Khan, Emaan Bilal and Tanveer, Nida and Shahid, Aima and Iqbal, Muhammad Jaffer and Mirza, Haashim Ali and Javed, Armish and Qazi, Ihsan Ayyub and Qazi, Zafar Ayyub},
+  booktitle = {Proceedings of the ACM Web Conference 2024 (WWW '24)},
+  year = {2024},
+  doi = {10.1145/3589334.3645585}
+}</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img class="footer-seal" src="../assets/brand/seal.svg" alt="" width="88" height="88">
+        <div>
+        <p class="footer-name">Distributed and AI Systems Lab</p>
+        <p>Department of Computer Science<br>
+           Syed Babar Ali School of Science and Engineering<br>
+           LUMS, DHA, Lahore Cantt 54792, Pakistan</p>
+        </div>
+      </div>
+      <ul>
+        <li><a href="mailto:zafar.qazi@lums.edu.pk">zafar.qazi@lums.edu.pk</a></li>
+        <li><a href="https://github.com/DAIS-LUMS">GitHub</a></li>
+        <li><a href="https://lums.edu.pk">LUMS</a></li>
+      </ul>
+    </div>
+    <div class="wrap">
+      <p class="copyright">© 2026 DAIS @ LUMS</p>
+    </div>
+  </footer>
+  <script src="../assets/safe-online/charts.js"></script>
+  <script src="../assets/safe-online/www-2024.js"></script>
+</body>
+</html>
