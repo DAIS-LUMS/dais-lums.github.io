@@ -49,7 +49,7 @@
 .so-section-title { margin-top: 0.4rem; }
 .so-block { margin-top: 2.5rem; }
 .so-block > h3 { margin-bottom: 1rem; }
-.so-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+.so-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 
 /* ---------- Callouts ---------- */
 .so-callout {
@@ -144,7 +144,7 @@
 .so-bar-fill.c1 { background: var(--d1); } .so-bar-fill.c2 { background: var(--d2); } .so-bar-fill.c3 { background: var(--d3); }
 .so-bar-fill.cn { background: var(--d-neutral); }
 .so-bar-value { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.82rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.so-bars-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+.so-bars-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2.5rem; }
 .so-bars-2 > div > h4 { font-size: 0.95rem; margin-top: 1.25rem; }
 
 /* a bar with a confidence interval (language results) */
@@ -168,7 +168,7 @@
 .so-tip span { opacity: 0.8; }
 
 /* ---------- Scatter plot (accuracy against cost) ---------- */
-.so-scatter { display: grid; grid-template-columns: 1.8fr 1fr; gap: 1.5rem; align-items: start; margin-top: 1.25rem; }
+.so-scatter { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 1.25rem; }
 .so-scatter svg { width: 100%; height: auto; display: block; overflow: visible; }
 .so-scatter text { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
 .so-scatter .grid { stroke: var(--line); stroke-width: 1; }
@@ -239,7 +239,7 @@
 .so-copy:hover { border-color: var(--accent); }
 
 /* ---------- The map explorer (audit page) ---------- */
-.so-explorer { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-top: 1.5rem; align-items: start; }
+.so-explorer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; margin-top: 1.5rem; align-items: start; }
 .so-map-card { position: relative; padding: 1rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 #dashboard-map { width: 100%; height: auto; display: block; }
 #dashboard-map .country { stroke: var(--map-edge); stroke-width: 0.5; transition: fill 0.2s; }
@@ -283,12 +283,14 @@
 
 /* ---------- Small screens ---------- */
 @media (max-width: 860px) {
-  .so-explorer, .so-scatter, .so-two, .so-bars-2 { grid-template-columns: 1fr; }
+  .so-explorer, .so-scatter, .so-two, .so-bars-2 { grid-template-columns: minmax(0, 1fr); }
   .so-bars-2 { gap: 0; }
 }
 @media (max-width: 760px) {
+  .so-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .so-stat { padding: 1rem 0.75rem 1rem 0; }
   .so-stat + .so-stat { padding-left: 0.75rem; }
+  .so-stat:nth-child(2n+1) { padding-left: 0; border-left: 0; }
   .so-timeline > li { grid-template-columns: 1fr; }
   .so-bar { grid-template-columns: minmax(5.2rem, 7rem) 1fr; gap: 0.5rem; }
   .so-chart { padding: 1rem 1rem 1.2rem; }
@@ -297,6 +299,7 @@
 }
 
 .so-table td.nowrap { white-space: nowrap; }
+#country-table th { white-space: normal; }
 
 /* four steps in a row, then two, then one */
 .so-steps.four { grid-template-columns: repeat(4, 1fr); }

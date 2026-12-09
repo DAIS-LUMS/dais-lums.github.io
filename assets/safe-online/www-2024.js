@@ -65,8 +65,8 @@
   var labeled = [
     { label: 'High policy', sub: 'Labeled',   inapp: 3.6,  child: 19.2, cls: 'c1' },
     { label: 'High policy', sub: 'Unlabeled', inapp: 8.3,  child: 6.8,  cls: 'c1' },
-    { label: 'Low policy',  sub: 'Labeled',   inapp: 25.3, child: 8.3,  cls: 'c2' },
-    { label: 'Low policy',  sub: 'Unlabeled', inapp: 28.8, child: 6.8,  cls: 'c2' }
+    { label: 'Low policy',  sub: 'Labeled',   inapp: 28.8, child: 8.3,  cls: 'c2' },
+    { label: 'Low policy',  sub: 'Unlabeled', inapp: 25.3, child: 6.8,  cls: 'c2' }
   ];
   function labelRows(key) {
     return labeled.map(function (r) {
