@@ -9,7 +9,7 @@ research.html       research areas and projects
 people.html         faculty and researchers, with a short description each
 people/NAME/        one page per person, with their projects (people/zaeem/index.html)
 alumni.html         past students and researchers: a name and where they went next
-publications.html   papers since 2019 by year, plus Under review and Preprints
+publications.html   papers since 2018 by year, plus Under review and Preprints
 news.html           announcements
 safe-online/        the Safe Online project: index.html (the hub), www-2024.html,
                     www-2026.html and audit.html (one interactive results page per study)
