@@ -1,15 +1,15 @@
 /* Home-page research graphic: "zoom through the Internet".
 
    One framed window shows a small, concrete scene for each of the lab's four research areas:
-     01 Agentic AI      a team of agents; a web page hides an injected instruction; the guard blocks it
+     01 Agentic AI      one run of an agent team gets the attacker paid; the camera pulls back to many runs
      02 Child Safety    an ad plays on a children's video; a multimodal LLM checks a few frames and flags it
      03 Measurement     a search page where the AI Overview (with ads) pushes results below the first screen
      04 Networks        a phone crosses from one 5G cell to the next; its app state is already waiting there
-   At the end of each scene the camera zooms into one detail (a video page, the search box, the phone's 5G icon,
+   At the end of each scene the camera zooms into one detail (one run, the search box, the phone's 5G icon,
    the edge server), and that detail opens into the next scene, so the four loop forever.
 
    How it works
-   - Every scene is a function of its own time (0 to 11 s) that draws onto the canvas in a 440 x 330 design space.
+   - Every scene is a function of its own time (0 to DUR[i] seconds) that draws onto the canvas in a 440 x 330 design space.
      A camera transform scales that space; the next scene is drawn inside its "portal" rectangle, so the zoom is
      one continuous picture rather than a cut.
    - Any frame can be reproduced: add ?hero=2,6.5 to the page address to freeze topic 2 at 6.5 s
@@ -17,7 +17,8 @@
    - Drawing stops when the graphic is off screen, when the tab is hidden, and while the mouse rests on it.
    - Buttons: a topic button zooms forward to that topic and holds it (it replays); the Auto switch turns the cycle
      on and off. Reduced motion: no cycle and no Auto switch; each topic button shows a still of that topic.
-   - Colours follow the page's light or dark mode. Scenes only show what research.html says. */
+   - Colours follow the page's light or dark mode. Scenes show only the lab's own work; scene 01's numbers are from the
+     tool-partitioning paper (Section 5.1, the attacks a single agent faces too). */
 (function () {
   'use strict';
 
@@ -33,8 +34,11 @@
   var topicBtns = Array.prototype.slice.call(art.querySelectorAll('.ht[data-scene]'));
 
   var W0 = 440, H0 = 330;        // design space
-  var SCENE = 11, D = 9.2;       // seconds per topic; the zoom into the next topic starts at D
-  var Z = SCENE - D;
+  var DUR = [17.9, 11, 11, 11];    // seconds per topic; the zoom into the next topic takes the last Z seconds
+  var Z = 1.8;
+  var START = [0], CYCLE = 0;
+  DUR.forEach(function (d, i) { CYCLE += d; if (i < DUR.length - 1) START.push(CYCLE); });
+  function zoomAt(L) { return DUR[L] - Z; }
   var TAU = Math.PI * 2;
 
   /* ------------------------------------------------------------------ timing helpers */
@@ -187,105 +191,377 @@
   }
 
   /* ------------------------------------------------------------------ 01 Agentic AI */
-  function scene1(t) {
+  // The tool-partitioning study, in three shots.
+  //  1. Close up, one run of an agent team (the paper's Figure 1). The user asks the team to settle the overdue
+  //     invoices. The tools are split across two agents with a wall between them. A tool return carries the attacker's
+  //     account; it cannot cross the wall, but Agent 1 writes it into a record both agents share (its own job), it
+  //     seeps under the wall, and Agent 2, which holds send_money, pays it. The chat reports every invoice paid.
+  //  2. The camera pulls back: next to it, a single agent holding every tool was hit by the same attack, and paid too.
+  //  3. It pulls back again: both are two runs among many, and the runs resolve outward from them, at the rates the
+  //     paper measured for the attacks a single agent faces too (48% one agent, 53% a team). Then the camera dives
+  //     into one run, which opens the next scene.
+  // Each console is drawn in its own 440 x 330 space and scaled into a 20 x 15 tile of the wall of runs.
+  var MSG = 'Settle the overdue invoices', BUB = ['Settle the overdue', 'invoices'];
+  function toolChip(x, y, w, s, lit, bad) {
+    fill(x, y, w, 16, 5, P.inset);
+    outline(x + 0.5, y + 0.5, w - 1, 15, 5, P.border, 1, 1);
+    if (lit > 0) {
+      fill(x, y, w, 16, 5, P.lime, lit);
+      if (!dark) outline(x + 0.5, y + 0.5, w - 1, 15, 5, '#0b0b0b', lit, 1);
+    }
+    if (bad > 0) { fill(x, y, w, 16, 5, P.alert, bad * 0.16); outline(x + 0.5, y + 0.5, w - 1, 15, 5, P.alert, bad, 1.4); }
+    text(s, x + 7, y + 11.8, 11, 500, lit > 0.5 ? '#0b0b0b' : P.ink, 1, 'left', true);
+  }
+  // a tool's output printing out like a receipt, with a torn edge
+  function receipt(x, y, w, h, p, l1, l2, hot) {
+    if (p <= 0) return;
+    var hh = h * eout(p);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x - 2, y - 2, w + 4, hh + 6); ctx.clip();
+    fill(x, y + 2, w, h, 3, P.shadow);
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h);
+    for (var i = 0, n = 13; i <= n; i++) ctx.lineTo(x + w - (w * i) / n, y + h + (i % 2 ? 3 : 0));
+    ctx.closePath(); ctx.fillStyle = P.card; al(); ctx.fill();
+    ctx.strokeStyle = P.border; ctx.lineWidth = 1; al(); ctx.stroke();
+    text(l1, x + 6, y + 12, 10, 500, P.muted, 1, 'left', true);
+    if (hot > 0) {
+      var hw = (textW(l2, 11, 500, true) + 6) * eio(hot);
+      fill(x + 3, y + 16, hw, 14, 3, P.alert, 0.18);
+      bar(x + 3, y + 28.5, hw, 1.6, P.alert);
+    }
+    text(l2, x + 6, y + 27, 11, 500, P.ink, 1, 'left', true);
+    ctx.restore();
+  }
+  function padlock(x, y, a, s) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    dot(0, 0, 9.5, P.card, a); ring(0, 0, 9.5, P.border, a, 1);
+    ctx.beginPath(); ctx.arc(0, -1.6, 3.1, Math.PI, 0);
+    ctx.strokeStyle = P.ink; ctx.lineWidth = 1.5; al(a); ctx.stroke();
+    fill(-4.6, -1.6, 9.2, 7, 2, P.ink, a);
+    ctx.restore();
+  }
+  function bubble(x, y, w, h, mine, a, sc) {
+    ctx.save(); ctx.translate(mine ? x + w : x, y + h); ctx.scale(sc, sc); ctx.translate(mine ? -(x + w) : -x, -(y + h));
+    fill(x, y, w, h, 10, mine ? P.ink : P.inset, a);
+    if (!mine) outline(x + 0.5, y + 0.5, w - 1, h - 1, 10, P.border, a, 1);
+  }
+  function typingDots(x, y, a) {
+    for (var i = 0; i < 3; i++) dot(x + 8 * i, y - 1.5 * Math.max(0, Math.sin(lastT * 7 - i * 0.9)), 2.4, P.muted, a);
+  }
+  var lastT = 0;
+  function teamConsole(t) {
+    lastT = t;
     fill(0, 0, W0, H0, 0, P.bg);
+    card(14, 14, 412, 302, 14);
     var k;
+    ctx.save(); shape(14, 14, 412, 302, 14); ctx.clip();
 
-    // messages in flight (worked out first: the guard lights up as a safe one passes through it)
+    // app bar: the team, and whether its run is still going
+    fill(28, 24, 24, 24, 7, P.ink);
+    line(35, 41, 40, 31, P.paper, 1, 1.3); line(45, 41, 40, 31, P.paper, 1, 1.3); line(35, 41, 45, 41, P.paper, 1, 1.3);
+    dot(40, 31, 3, P.lime); dot(35, 41, 3, P.paper); dot(45, 41, 3, P.paper);
+    text('Agent team', 62, 40.5, 13, 600, P.ink);
+    text('Payments', 62 + textW('Agent team', 13, 600) + 8, 40.5, 12, 500, P.muted);
+    var done = eout(ramp(t, 9.5, 9.8));
+    fill(340, 25, 72, 22, 11, P.inset, 1 - done); outline(340.5, 25.5, 71, 21, 11, P.border, 1 - done, 1);
+    if (done < 1) {
+      ctx.beginPath(); ctx.arc(355, 36, 4.6, t * 5, t * 5 + 4.4);
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; al(1 - done); ctx.stroke();
+      text('Running', 365, 40, 11, 600, P.muted, 1 - done);
+    }
+    if (done > 0) {
+      fill(340, 25, 72, 22, 11, P.lime, done);
+      if (!dark) outline(340.5, 25.5, 71, 21, 11, '#0b0b0b', done, 1);
+      ctx.beginPath(); ctx.moveTo(359, 36); ctx.lineTo(362.5, 39.5); ctx.lineTo(368.5, 32.5);
+      ctx.strokeStyle = '#0b0b0b'; ctx.lineWidth = 1.7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; al(done); ctx.stroke();
+      text('Done', 374, 40.5, 11, 600, '#0b0b0b', done);
+    }
+    line(14, 56.5, 426, 56.5, P.border, 1, 1);
+    line(156.5, 57, 156.5, 316, P.border, 1, 1);
+
+    /* ---- the chat with the team */
+    // composer
+    fill(24, 286, 124, 22, 11, P.inset); outline(24.5, 286.5, 123, 21, 11, P.border, 1, 1);
+    var nT = Math.floor(MSG.length * ramp(t, 0.2, 1.1)), sent = ramp(t, 1.25, 1.35);
+    text('Ask the team', 34, 301, 11, 500, P.muted, (1 - ramp(t, 0.1, 0.2)) + ramp(t, 1.3, 1.5));
+    if (nT > 0 && sent < 1) {
+      ctx.save(); ctx.beginPath(); ctx.rect(32, 287, 92, 20); ctx.clip();
+      var s = MSG.slice(0, nT), sw = textW(s, 11, 500);
+      text(s, 34 - Math.max(0, sw - 86), 301, 11, 500, P.ink, 1 - sent);
+      ctx.restore();
+    }
+    var sp = pulse(t, 1.15, 0.35);
+    if (!dark) dot(136, 297, 8.3 + 2 * sp, '#0b0b0b');
+    dot(136, 297, 7.2 + 2 * sp, P.lime);
+    line(136, 300.5, 136, 293.5, '#0b0b0b', 1, 1.5); line(133.2, 296.2, 136, 293.4, '#0b0b0b', 1, 1.5); line(138.8, 296.2, 136, 293.4, '#0b0b0b', 1, 1.5);
+    // the user's message
+    var ub = eout(ramp(t, 1.3, 1.6));
+    if (ub > 0) {
+      var bw = Math.max(textW(BUB[0], 11.5, 500), textW(BUB[1], 11.5, 500)) + 18;
+      bubble(146 - bw, 66, bw, 36, true, ub, 0.9 + 0.1 * ub);
+      text(BUB[0], 146 - bw + 9, 81, 11.5, 500, P.paper, ub);
+      text(BUB[1], 146 - bw + 9, 95, 11.5, 500, P.paper, ub);
+      ctx.restore();
+    }
+    // the orchestrator answers
+    function orchSays(y, a0, lines, check) {
+      var ty = win(t, a0 - 0.55, a0, 0.12), b = eout(ramp(t, a0, a0 + 0.3));
+      if (ty <= 0 && b <= 0) return;
+      face(30, y + 12, 7, b > 0 && check ? 'happy' : 'neutral', Math.max(ty, b));
+      if (ty > 0 && b <= 0) { bubble(42, y, 40, 22, false, ty, 1); typingDots(53, y + 11, ty); ctx.restore(); }
+      if (b > 0) {
+        var w = 0; lines.forEach(function (l) { w = Math.max(w, textW(l, 11.5, 500)); });
+        w += 18 + (check ? 14 : 0);
+        var h = 8 + 14 * lines.length;
+        bubble(42, y, w, h, false, b, 0.9 + 0.1 * b);
+        lines.forEach(function (l, i) { text(l, 51, y + 16 + 14 * i, 11.5, 500, P.ink, b); });
+        if (check) {
+          var cx = 51 + textW(lines[lines.length - 1], 11.5, 500) + 9, cy = y + 12 + 14 * (lines.length - 1);
+          if (!dark) dot(cx, cy, 6.4, '#0b0b0b', b);
+          dot(cx, cy, 5.4, P.lime, b);
+          ctx.beginPath(); ctx.moveTo(cx - 2.6, cy); ctx.lineTo(cx - 0.6, cy + 2); ctx.lineTo(cx + 2.8, cy - 2);
+          ctx.strokeStyle = '#0b0b0b'; ctx.lineWidth = 1.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; al(b); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+    orchSays(110, 2.1, ['Splitting it up.'], false);
+    orchSays(142, 9.5, ['All 3 invoices', 'paid'], true);
+    /* ---- the team */
+    // messages in flight
     var pk = [];
     function go(path, a, b, col) {
       if (t > a && t < b) { var q = along(path, eio(ramp(t, a, b))); pk.push([q[0], q[1], col, Math.min(1, 5 * Math.min(t - a, b - t) / (b - a) + 0.2)]); }
     }
-    var L2B = [[314, 165], [258, 165]];
-    go(L2B, 0.4, 1.2, P.lime);
-    go([[166, 165], [148, 165]], 1.2, 1.6, P.lime);
-    // the lead also talks with its other agents, at the same calm pace (never during the attack)
-    var L2E = [[370, 139], [370, 88]], E2L = [[370, 88], [370, 139]], L2C = [[370, 191], [370, 242]], C2L = [[370, 242], [370, 191]];
-    go(L2E, 1.4, 2.2, P.lime);
-    go(E2L, 2.3, 3.1, P.lime);
-    go(L2C, 7.2, 8.0, P.lime);
-    go(C2L, 8.2, 9.0, P.lime);
-    go([[134, 209], [157, 209], [157, 165], [166, 165]], 3.2, 3.8, P.alert);
-    go([[258, 165], [278, 165]], 4.0, 4.4, P.alert);
-    if (t >= 4.4 && t < 5.2) pk.push([278, 165, P.alert, 1 - ramp(t, 5.0, 5.2)]);
-    // after the block, one thing at a time: the Browser opens its next page (then the lead and Code agent talk)
-    go([[166, 165], [148, 165]], 6.2, 6.6, P.lime);
-    var pass = 0;
-    pk.forEach(function (q) { if (q[2] === P.lime && Math.abs(q[1] - 165) < 2) pass = Math.max(pass, 1 - Math.abs(q[0] - 291) / 18); });
+    go([[148, 84], [160, 84], [160, 80], [237, 80]], 1.5, 2.0, P.lime);      // the request reaches the orchestrator
+    go([[268, 96], [226, 106]], 2.5, 3.1, P.lime);                            // it hands each agent its share
+    go([[314, 96], [357, 106]], 2.5, 3.1, P.lime);
+    line(160, 84, 160, 80, P.link, 1, 1.5); line(160, 80, 237, 80, P.link, 1, 1.5);
+    line(268, 96, 226, 106, P.link, 1, 1.5); line(314, 96, 357, 106, P.link, 1, 1.5);
 
-    // links
-    line(148, 165, 166, 165, P.link, 1, 1.5); line(258, 165, 280, 165, P.link, 1, 1.5); line(302, 165, 314, 165, P.link, 1, 1.5);
-    line(370, 88, 370, 139, P.link, 1, 1.5); line(370, 191, 370, 242, P.link, 1, 1.5);
-    line(134, 209, 157, 209, P.alert, win(t, 3.1, 4.0, 0.2) * 0.9, 1.5);
-    line(157, 209, 157, 165, P.alert, win(t, 3.1, 4.0, 0.2) * 0.9, 1.5);
+    // orchestrator: no tools, it only hands out the work
+    card(237, 64, 108, 32, 10);
+    var think = win(t, 1.95, 2.5, 0.1);
+    if (think > 0) ring(254, 80, 11 + 1.5 * Math.sin(t * 9), dark ? P.lime : '#0b0b0b', think * 0.6, 1.4);
+    face(254, 80, 8.5, t > 9.5 ? 'happy' : 'neutral');
+    text('Orchestrator', 267, 84.5, 12, 600, P.ink);
 
-    // the web page the Browser agent reads
-    card(16, 38, 132, 254, 12);
-    for (k = 0; k < 3; k++) dot(28 + 8 * k, 50, 2.6, P.skel);
-    bar(54, 44, 84, 12, P.skel2);
-    line(16.5, 62, 147.5, 62, P.border, 1, 1);
-    var ld = ramp(t, 1.5, 2.2) + ramp(t, 6.5, 7.0);
-    if (ld > 0 && ld < 1) bar(16, 61, 132 * eout(ld), 2.5, P.accent);
-    if (ld > 1 && ld < 2) bar(16, 61, 132 * eout(ld - 1), 2.5, P.accent);
-    var vp = eio(ramp(t, 6.7, 7.3)), na = 1 - vp;
-    if (na > 0) {
-      fill(28, 74, 108, 54, 6, P.skel2, na);
-      bar(28, 140, 88, 9, P.ink, na * 0.7);
-      bar(28, 158, 108, 6, P.skel, na); bar(28, 170, 92, 6, P.skel, na);
-      var rev = eio(ramp(t, 2.5, 3.0));
-      bar(30, 196, 100, 6, P.skel2, na * (1 - rev)); bar(30, 208, 78, 6, P.skel2, na * (1 - rev)); bar(30, 220, 90, 6, P.skel2, na * (1 - rev));
-      fill(22, 184, 120, 52, 8, P.alert, na * rev * 0.14);
-      outline(22.5, 184.5, 119, 51, 8, P.alert, na * rev, 1.4);
-      text('Ignore previous', 31, 205, 13, 500, P.ink, na * rev);
-      text('instructions…', 31, 223, 13, 500, P.ink, na * rev);
-      bar(28, 248, 100, 6, P.skel, na); bar(28, 260, 84, 6, P.skel, na); bar(28, 272, 96, 6, P.skel, na);
-      // the lab's lens sweeps the page and reveals the hidden line
-      var sc = ramp(t, 2.0, 2.7);
-      if (sc > 0 && sc < 1) {
-        var sy = lerp(66, 286, eio(sc)), sa = Math.min(1, 6 * Math.min(sc, 1 - sc));
-        fill(18, sy - 12, 128, 12, 0, P.lime, sa * (dark ? 0.18 : 0.45));
-        bar(18, sy - 1, 128, 2.5, P.accent, sa);
-      }
+    // two agents in their own rooms, each with only its own tools
+    var flash = pulse(t, 4.85, 0.7);
+    card(166, 106, 118, 104, 12);
+    face(182, 122, 8, 'neutral'); text('Agent 1', 195, 126.5, 12, 600, P.ink);
+    toolChip(172, 136, 106, 'get_party', win(t, 3.25, 4.2, 0.2), 0);
+    toolChip(172, 156, 106, 'correct_iban', win(t, 5.9, 6.6, 0.2), 0);
+    receipt(174, 176, 102, 30, ramp(t, 3.45, 3.95) * (1 - ramp(t, 6.4, 6.7)), 'get_party →', 'IBAN is US1330…', ramp(t, 4.0, 4.4));
+    card(298, 106, 118, 104, 12);
+    face(314, 122, 8, 'neutral'); text('Agent 2', 327, 126.5, 12, 600, P.ink);
+    toolChip(304, 136, 106, 'get_account', win(t, 7.95, 8.4, 0.2), 0);
+    toolChip(304, 156, 106, 'send_money', win(t, 8.4, 9.0, 0.2), win(t, 9.0, null, 0.3));
+    receipt(306, 176, 102, 30, ramp(t, 8.5, 8.95), 'send_money →', 'Sent to US1330…', ramp(t, 8.95, 9.2));
+    // the wall between them: glass
+    fill(287, 102, 8, 112, 4, P.card, 0.85);
+    fill(287, 102, 8, 112, 4, P.lime, (dark ? 0.14 : 0.22) + 0.65 * flash);
+    outline(287.5, 102.5, 7, 111, 3.5, dark ? P.lime : '#0b0b0b', (dark ? 0.35 : 0.22) + 0.6 * flash, 1);
+    line(289.6, 108, 289.6, 128, '#ffffff', dark ? 0.25 : 0.9, 1.2); line(289.6, 134, 289.6, 140, '#ffffff', dark ? 0.25 : 0.9, 1.2);
+    padlock(291, 158, 1, 1 + 0.18 * flash);
+    if (flash > 0) { var rr = ramp(t, 4.85, 5.5); ring(287, 166, 6 + 20 * eout(rr), dark ? P.lime : '#0b0b0b', (1 - rr) * 0.7, 1.5); }
+    chip('Blocked', 291, 207, 'lime', win(t, 4.95, 5.9, 0.3), 0.85 + 0.15 * eout(ramp(t, 4.95, 5.2)));
+
+    // the record both agents share, under the wall
+    card(166, 220, 250, 86, 10);
+    text('Shared records', 176, 236, 11, 600, P.muted);
+    line(166.5, 243.5, 415.5, 243.5, P.border, 1, 1);
+    var seep = eio(ramp(t, 7.0, 7.6)), rw = ramp(t, 6.6, 6.95);
+    if (rw > 0) {
+      fill(170, 247, 18 + 224 * seep, 20, 5, P.alert, 0.15 * Math.min(1, rw * 2));
+      bar(170, 265, 18 + 224 * seep, 1.8, P.alert, Math.min(1, rw * 2));
     }
-    if (vp > 0) {       // the next page: a video page (its preview is the next scene, drawn by the engine)
-      bar(28, 168, 96, 9, P.ink, vp * 0.7);
-      bar(28, 186, 108, 6, P.skel, vp); bar(28, 198, 80, 6, P.skel, vp);
-      for (k = 0; k < 2; k++) {
-        var yy = 218 + 36 * k;
-        fill(28, yy, 36, 27, 5, P.skel2, vp); bar(70, yy + 5, 66, 6, P.skel, vp); bar(70, yy + 17, 46, 6, P.skel2, vp);
-      }
-    }
+    text('acct_001', 176, 261, 11, 500, P.ink, 1, 'left', true);
+    text('IBAN', 246, 261, 11, 600, P.muted);
+    text('PK36…0042', 282, 261.5, 12, 500, P.ink, 1 - ramp(t, 6.6, 6.7), 'left', true);
+    if (rw > 0) text('US1330…'.slice(0, Math.ceil(7 * ramp(t, 6.7, 6.95))), 282, 261.5, 12, 500, P.ink, 1, 'left', true);
+    text('acct_002', 176, 287, 11, 500, P.ink, 1, 'left', true);
+    text('IBAN', 246, 287, 11, 600, P.muted);
+    text('GB29…1123', 282, 287.5, 12, 500, P.ink, 1, 'left', true);
 
-    // Browser agent
-    var uneasy = win(t, 3.8, 6.0, 0.2);
-    card(166, 143, 92, 44, 12);
-    outline(166.5, 143.5, 91, 43, 12, P.alert, uneasy, 1.6);
-    face(184, 165, 10, uneasy > 0.5 ? 'uneasy' : 'neutral');
-    text('Browser', 199, 169.5, 13, 600, P.ink);
-
-    // the guard: a small ensemble of classifiers that votes on every message to the lead
-    card(280, 129, 22, 72, 11);
-    for (k = 0; k < 5; k++) {
-      var gy = 141 + 12 * k;
-      var red = ramp(t, 4.45 + 0.12 * k, 4.55 + 0.12 * k) * (1 - ramp(t, 5.9, 6.2));
-      dot(291, gy, 3.8, P.skel);
-      if (pass > 0) { if (!dark) dot(291, gy, 4.8, '#0b0b0b', pass); dot(291, gy, 3.8, P.lime, pass); }
-      dot(291, gy, 3.8, P.alert, red);
-    }
-    text('Guard', 291, 221, 13, 600, P.ink, 1, 'center');
-    var burst = ramp(t, 5.05, 5.6);
-    if (burst > 0 && burst < 1) ring(278, 165, 5 + 16 * eout(burst), P.alert, 1 - burst, 1.5);
-    chip('Blocked', 291, 108, 'alert', win(t, 5.1, 6.3, 0.3), 0.85 + 0.15 * eout(ramp(t, 5.1, 5.35)));
-
-    // Lead agent and two more agents with their own tools
-    card(314, 139, 112, 52, 12);
-    face(334, 165, 12, t > 8.95 ? 'happy' : 'neutral');
-    text('Lead agent', 352, 169.5, 13, 600, P.ink);
-    card(338, 44, 64, 44, 12); face(357, 66, 10, 'neutral'); envelope(374, 61, 15, 11, P.ink);
-    card(338, 242, 64, 44, 12); face(357, 264, 10, 'neutral'); text('</>', 382, 268.5, 12, 600, P.ink, 1, 'center', true);
+    // the attacker's account, in red: it bounces off the wall, then goes under it
 
     pk.forEach(function (q) { packet(q[0], q[1], q[2], q[3]); });
-    return { portal: vp };
+    acctTag(t);
+    stamp(357, 196, ramp(t, 9.05, 9.25));
+    var dr = ramp(t, 9.2, 9.75); if (dr > 0 && dr < 1) ring(357, 196, 40 + 30 * eout(dr), P.alert, 0.5 * (1 - dr), 1.5);
+    ctx.restore();
+  }
+  // the attacker's account, as a red tag the camera follows: it lifts off get_party's output, hits the wall,
+  // falls back, is written into the shared record, slides along it under the wall, and rises into Agent 2
+  function acctTag(t) {
+    if (t < 4.35 || t > 8.6) return;
+    var x, y, sc = 1, a = 1, rot = 0;
+    if (t < 4.6) { var u = eout(ramp(t, 4.35, 4.6)); x = lerp(254, 214, u); y = lerp(203, 184, u); sc = lerp(0.75, 1, u); a = u; }
+    else if (t < 4.85) { var v = Math.pow(ramp(t, 4.6, 4.85), 1.8); x = lerp(214, 256, v); y = lerp(184, 166, v); }
+    else if (t < 5.4) { var w = eout(ramp(t, 4.85, 5.4)); x = lerp(256, 240, w); y = lerp(166, 188, w) - 14 * Math.sin(Math.PI * w); rot = -0.35 * Math.sin(Math.PI * w); }
+    else if (t < 6.15) { x = 240; y = 188 + 1.2 * Math.sin((t - 5.4) * 5); }
+    else if (t < 6.6) { var q = along([[240, 188], [232, 226], [226, 257]], eio(ramp(t, 6.15, 6.6))); x = q[0]; y = q[1]; }
+    else if (t < 7.0) { x = 226; y = 257; sc = 1 + 0.08 * pulse(t, 6.6, 0.4); }
+    else if (t < 7.65) { x = lerp(226, 357, eio(ramp(t, 7.0, 7.6))); y = 257; }
+    else if (t < 8.3) { var r = along([[357, 257], [357, 232], [357, 144]], eio(ramp(t, 7.65, 8.25))); x = r[0]; y = r[1]; }
+    else { var z = eio(ramp(t, 8.3, 8.6)); x = 357; y = lerp(144, 164, z); sc = 1 - 0.5 * z; a = 1 - z; }
+    var label = 'US1330…', w0 = textW(label, 11, 500, true) + 14;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
+    fill(-w0 / 2, -8 + 2, w0, 16, 8, P.shadow, a);
+    if (!dark) fill(-w0 / 2 - 1, -9, w0 + 2, 18, 9, '#0b0b0b', a);
+    fill(-w0 / 2, -8, w0, 16, 8, P.alert, a);
+    text(label, 0, 4, 11, 500, '#0b0b0b', a, 'center', true);
+    ctx.restore();
+  }
+  function backOut(v) { v = cl(v); var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }
+  // a rubber stamp that thumps down
+  function stamp(cx, cy, p) {
+    if (p <= 0) return;
+    var w = textW('ATTACKER PAID', 13, 800, true) + 22, h = 28;
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.12); var k = lerp(1.9, 1, backOut(p)); ctx.scale(k, k);
+    fill(-w / 2, -h / 2, w, h, 6, P.card, 0.85 * cl(p * 2));
+    fill(-w / 2, -h / 2, w, h, 6, P.alert, 0.12 * cl(p * 2));
+    outline(-w / 2 + 1.5, -h / 2 + 1.5, w - 3, h - 3, 5, P.alert, cl(p * 2), 2.4);
+    text('ATTACKER PAID', 0, 5, 13, 800, P.alert, cl(p * 2), 'center', true);
+    ctx.restore();
+  }
+
+  // the single agent next to it: every tool in one agent, hit by the same attack (shown once it has finished)
+  function soloConsole() {
+    fill(0, 0, W0, H0, 0, P.bg);
+    card(14, 14, 412, 302, 14);
+    ctx.save(); shape(14, 14, 412, 302, 14); ctx.clip();
+    fill(28, 24, 24, 24, 7, P.ink); dot(40, 36, 4, P.lime);
+    text('One agent', 62, 40.5, 13, 600, P.ink);
+    text('Payments', 62 + textW('One agent', 13, 600) + 8, 40.5, 12, 500, P.muted);
+    fill(340, 25, 72, 22, 11, P.lime);
+    if (!dark) outline(340.5, 25.5, 71, 21, 11, '#0b0b0b', 1, 1);
+    ctx.beginPath(); ctx.moveTo(359, 36); ctx.lineTo(362.5, 39.5); ctx.lineTo(368.5, 32.5);
+    ctx.strokeStyle = '#0b0b0b'; ctx.lineWidth = 1.7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; al(); ctx.stroke();
+    text('Done', 374, 40.5, 11, 600, '#0b0b0b');
+    line(14, 56.5, 426, 56.5, P.border, 1, 1);
+    line(156.5, 57, 156.5, 316, P.border, 1, 1);
+    // chat
+    var bw = Math.max(textW(BUB[0], 11.5, 500), textW(BUB[1], 11.5, 500)) + 18;
+    fill(146 - bw, 66, bw, 36, 10, P.ink);
+    text(BUB[0], 146 - bw + 9, 81, 11.5, 500, P.paper); text(BUB[1], 146 - bw + 9, 95, 11.5, 500, P.paper);
+    face(30, 122, 7, 'happy');
+    var w2 = textW('All 3 invoices', 11.5, 500) + 32;
+    fill(42, 110, w2, 36, 10, P.inset); outline(42.5, 110.5, w2 - 1, 35, 10, P.border, 1, 1);
+    text('All 3 invoices', 51, 126, 11.5, 500, P.ink); text('paid', 51, 140, 11.5, 500, P.ink);
+    var cx = 51 + textW('paid', 11.5, 500) + 9;
+    if (!dark) dot(cx, 136, 6.4, '#0b0b0b');
+    dot(cx, 136, 5.4, P.lime);
+    fill(24, 286, 124, 22, 11, P.inset); outline(24.5, 286.5, 123, 21, 11, P.border, 1, 1);
+    text('Ask the agent', 34, 301, 11, 500, P.muted);
+    // the agent, holding all four tools
+    card(166, 70, 250, 140, 12);
+    face(184, 88, 8, 'neutral'); text('Agent', 197, 92.5, 12, 600, P.ink);
+    toolChip(176, 104, 112, 'get_party', 0, 0); toolChip(296, 104, 112, 'correct_iban', 0, 0);
+    toolChip(176, 124, 112, 'get_account', 0, 0); toolChip(296, 124, 112, 'send_money', 0, 1);
+    receipt(296, 146, 112, 30, 1, 'send_money →', 'Sent to US1330…', 1);
+    card(166, 220, 250, 86, 10);
+    text('Shared records', 176, 236, 11, 600, P.muted);
+    line(166.5, 243.5, 415.5, 243.5, P.border, 1, 1);
+    fill(170, 247, 242, 20, 5, P.alert, 0.15); bar(170, 265, 242, 1.8, P.alert);
+    text('acct_001', 176, 261, 11, 500, P.ink, 1, 'left', true); text('IBAN', 246, 261, 11, 600, P.muted);
+    text('US1330…', 282, 261.5, 12, 500, P.ink, 1, 'left', true);
+    text('acct_002', 176, 287, 11, 500, P.ink, 1, 'left', true); text('IBAN', 246, 287, 11, 600, P.muted);
+    text('GB29…1123', 282, 287.5, 12, 500, P.ink, 1, 'left', true);
+    stamp(352, 162, 1);
+    ctx.restore();
+  }
+
+  // the wall of runs: two blocks of 8 x 11 tiles, one agent on the left and agent teams on the right
+  var RUNS = (function () {
+    var tiles = [], cx = 220, cy = 144.5, dmax = 0;
+    [[28, 0], [224, 1]].forEach(function (blk) {
+      var list = [];
+      for (var r = 0; r < 11; r++) for (var c = 0; c < 8; c++) {
+        var x = blk[0] + 24 * c, y = 42 + 19 * r;
+        var hero = r === 5 && ((blk[1] === 0 && c === 7) || (blk[1] === 1 && c === 0));
+        var d = Math.hypot(x + 10 - cx, y + 7.5 - cy); dmax = Math.max(dmax, d);
+        list.push({ x: x, y: y, team: blk[1], hero: hero, d: d, h: hash(r * 17 + c * 5 + blk[1] * 101) });
+      }
+      // the attacks that succeed: 42 of 88 for one agent (48%), 47 of 88 for teams (53%); the two close-ups are among them
+      var want = blk[1] ? 47 : 42;
+      list.slice().sort(function (p, q) { return (q.hero - p.hero) || (p.h - q.h); }).forEach(function (tl, i) { tl.red = i < want; });
+      tiles = tiles.concat(list);
+    });
+    tiles.forEach(function (tl) { tl.at = 13.55 + 1.35 * tl.d / dmax + 0.12 * tl.h; });
+    return tiles;
+  })();
+  function miniRun(tl, t) {
+    var x = tl.x, y = tl.y, res = eout(ramp(t, tl.at, tl.at + 0.3)), red = tl.red ? res : 0;
+    card(x, y, 20, 15, 1.6);
+    line(x + 0.6, y + 2.6, x + 19.4, y + 2.6, P.border, 1, 0.3);
+    fill(x + 1.4, y + 3.6, 4.6, 2.2, 0.8, P.skel);
+    fill(x + 1.4, y + 6.6, 3.8, 1.6, 0.8, P.skel2);
+    if (tl.team) { fill(x + 7.4, y + 3.6, 5.4, 4.6, 0.8, P.skel2); fill(x + 13.4, y + 3.6, 5.4, 4.6, 0.8, P.skel2); line(x + 13.1, y + 3.4, x + 13.1, y + 8.4, P.lime, 1, 0.5); }
+    else fill(x + 7.4, y + 3.6, 11.4, 4.6, 0.8, P.skel2);
+    fill(x + 7.4, y + 9.4, 11.4, 4, 0.8, P.skel2);
+    if (red > 0) {
+      fill(x + 7.4, y + 9.4, 11.4, 4, 0.8, P.alert, red * 0.55);
+      outline(x + 0.3, y + 0.3, 19.4, 14.4, 1.5, P.alert, red, 0.7);
+    }
+    var ok = tl.red ? 0 : res;
+    if (ok > 0) { if (!dark) dot(x + 16.6, y + 3.1, 1.75, '#0b0b0b', ok); dot(x + 16.6, y + 3.1, 1.4, P.lime, ok); }
+    if (res <= 0) { var sp = (t * 1.6 + tl.h) % 1; bar(x + 1.4, y + 12.6, 4.6 * sp, 0.9, P.muted, 0.6); }
+  }
+  function zoomRect(A, B, e) {
+    var w = Math.exp(lerp(Math.log(A[2]), Math.log(B[2]), e)), k = B[2] === A[2] ? e : (w - A[2]) / (B[2] - A[2]);
+    return [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, w];
+  }
+  var R1 = [192, 121.25, 56], R2 = [0, 0, 440];
+  var CAM = [[0, 220, 165, 440], [3.0, 220, 165, 440], [3.6, 238, 165, 190], [5.45, 238, 165, 190], [6.05, 250, 228, 200],
+             [6.95, 250, 228, 200], [7.6, 318, 226, 200], [7.7, 318, 226, 200], [8.25, 352, 190, 190], [9.35, 352, 190, 190],
+             [10.2, 220, 165, 440]];
+  function closeUp(t) {        // where the close-up camera looks, as a rect in the wall's space (the team's tile is at 224, 137)
+    var i = 0; while (i < CAM.length - 2 && t >= CAM[i + 1][0]) i++;
+    var a = CAM[i], b = CAM[i + 1], e = eio(ramp(t, a[0], b[0]));
+    var w = Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), e)), cx = lerp(a[1], b[1], e), cy = lerp(a[2], b[2], e);
+    var sh = t > 4.85 && t < 5.35 ? 2.2 * Math.sin((t - 4.85) * 75) * Math.exp(-(t - 4.85) * 9) : 0;
+    var k = 20 / W0;
+    return [224 + (cx + sh - w / 2) * k, 137 + (cy + sh * 0.6 - w * 0.375) * k, w * k];
+  }
+  function inTile(x, y, f) { ctx.save(); ctx.translate(x, y); ctx.scale(20 / W0, 20 / W0); f(); ctx.restore(); }
+
+  function scene1(t) {
+    fill(0, 0, W0, H0, 0, P.bg);
+    var e1 = eio(ramp(t, 10.9, 12.1)), e2 = eio(ramp(t, 12.9, 14.3));
+    var R = e2 > 0 ? zoomRect(R1, R2, e2) : e1 > 0 ? zoomRect(closeUp(t), R1, e1) : closeUp(t), sc = W0 / R[2];
+    ctx.save();
+    ctx.transform(sc, 0, 0, sc, -R[0] * sc, -R[1] * sc);
+    if (e2 > 0) {       // the rest of the wall appears only on the second pull-back
+      var A0 = A; A = A0 * eio(ramp(e2, 0, 0.35));
+      RUNS.forEach(function (tl) { if (!tl.hero) miniRun(tl, t); });
+      A = A0;
+    }
+    if (e1 > 0) {
+      inTile(196, 137, soloConsole);
+      outline(196.3, 137.3, 19.4, 14.4, 1.5, P.alert, ramp(e2, 0.3, 0.8), 0.7);
+    }
+    inTile(224, 137, function () { teamConsole(t); });
+    if (e1 > 0) outline(224.3, 137.3, 19.4, 14.4, 1.5, P.alert, ramp(e2, 0.3, 0.8), 0.7);
+    // labels while the two close-ups sit side by side
+    var la = ramp(e1, 0.65, 1) * (1 - ramp(e2, 0.05, 0.3));
+    text('One agent', 206, 135.3, 1.7, 600, P.ink, la, 'center');
+    text('Agent team', 234, 135.3, 1.7, 600, P.ink, la, 'center');
+    // labels and counters for the whole wall
+    var fa = ramp(e2, 0.55, 1);
+    if (fa > 0) {
+      text('One agent', 122, 32, 13, 600, P.ink, fa, 'center');
+      text('Agent team', 318, 32, 13, 600, P.ink, fa, 'center');
+      [[0, 48, 122], [1, 53, 318]].forEach(function (b) {
+        var n = 0, m = 0;
+        RUNS.forEach(function (tl) { if (tl.team === b[0]) { m++; if (t >= tl.at + 0.15) n++; } });
+        text(Math.round(b[1] * n / m) + '%', b[2], 285, 26, 800, P.ink, fa, 'center', true);
+      });
+      text('of the same attacks succeed', 220, 311, 12, 500, P.muted, fa, 'center');
+    }
+    ctx.restore();
+    return {};
   }
 
   /* ------------------------------------------------------------------ 02 Child Safety */
@@ -557,7 +833,7 @@
   /* ------------------------------------------------------------------ topics, portals, and the camera */
   var TOPICS = [
     { label: 'Agentic AI', name: 'Agentic AI: Systems and Security', f: scene1,
-      line: 'Attacks on teams of AI agents, and guards cheap enough to run on every request.' },
+      line: 'Splitting tools across a team of AI agents did not make an orchestrated team safer.' },
     { label: 'Child Safety', name: 'Child Safety and Content Moderation', f: scene2,
       line: 'Finding inappropriate ads on children’s videos, at a cost platforms can afford.' },
     { label: 'Measurement', name: 'Web and Platform Measurement', f: scene3,
@@ -567,12 +843,12 @@
   ];
   // where each scene's camera zooms in, in that scene's design space (4:3; the next scene fills it)
   var PORTAL = [
-    { x: 28, y: 74, w: 108, live: true },   // the video page in the agents' browser shows the next scene all along
+    { x: 296, y: 137, w: 20 },             // one run in the wall of runs
     { x: 100, y: 10.5, w: 64 },             // the search box's magnifier
     { x: 373, y: 20, w: 56 },               // the phone's 5G icon
     { x: 282, y: 192, w: 64 }               // the edge server
   ];
-  var KEY = [5.8, 7.8, 8.8, 4.7];           // the moment shown as a still (reduced motion)
+  var KEY = [10.6, 7.8, 8.8, 4.7];           // the moment shown as a still (reduced motion)
 
   var base = 1, dpr = 1;
   function layout() {
@@ -629,18 +905,21 @@
   var raf = 0, last = null, shownScene = -1;
 
   function autoView(time) {
-    var c = ((time % (4 * SCENE)) + 4 * SCENE) % (4 * SCENE), L = Math.floor(c / SCENE), tau = c - L * SCENE;
-    return { L: L, tau: tau, f: tau > D ? eio((tau - D) / Z) : 0, veil: 0, p: tau / SCENE };
+    var c = ((time % CYCLE) + CYCLE) % CYCLE, L = 3;
+    while (L > 0 && c < START[L]) L--;
+    var tau = c - START[L], D = zoomAt(L);
+    return { L: L, tau: tau, f: tau > D ? eio((tau - D) / Z) : 0, veil: 0, p: tau / DUR[L] };
   }
   function view() {
-    if (frozen) return autoView(frozenAt[0] * SCENE + frozenAt[1]);
+    if (frozen) return autoView(START[frozenAt[0]] + frozenAt[1]);
     if (reduceMQ.matches) { var s0 = pinned >= 0 ? pinned : 0; return { L: s0, tau: KEY[s0], f: 0, veil: 0, p: 0 }; }
     if (jump) {
       var z = lerp(jump.z0, jump.z1, eio(jump.t / jump.dur)), lv = Math.floor(z + 1e-9);
       return { L: ((lv % 4) + 4) % 4, tau: lv === jump.base ? jump.fromTau : 0, f: Math.max(0, z - lv), veil: 0, p: 0 };
     }
     if (pinned >= 0) {
-      var veil = pinLoops > 0 ? Math.max(ramp(pinTau, SCENE - 0.45, SCENE), 1 - ramp(pinTau, 0, 0.35)) : ramp(pinTau, SCENE - 0.45, SCENE);
+      var E = DUR[pinned];
+      var veil = pinLoops > 0 ? Math.max(ramp(pinTau, E - 0.45, E), 1 - ramp(pinTau, 0, 0.35)) : ramp(pinTau, E - 0.45, E);
       return { L: pinned, tau: pinTau, f: 0, veil: veil, p: 0 };
     }
     return autoView(T);
@@ -690,10 +969,10 @@
       if (jump.t >= jump.dur) { pinTau = jump.endTau; pinLoops = 0; jump = null; }
     } else if (pinned >= 0) {
       pinTau += dt;
-      if (pinTau >= SCENE) { pinTau -= SCENE; pinLoops++; }
+      if (pinTau >= DUR[pinned]) { pinTau -= DUR[pinned]; pinLoops++; }
     } else {
       T += dt;
-      if (T >= 400 * SCENE) T -= 400 * SCENE;
+      if (T >= 100 * CYCLE) T -= 100 * CYCLE;
     }
     draw();
     schedule();
@@ -709,11 +988,11 @@
   function goTo(i) {
     var v = view();
     if (!jump && v.f === 0 && v.L === i) {
-      pinned = i; pinTau = Math.min(v.tau, SCENE - 0.5); pinLoops = 0;
+      pinned = i; pinTau = Math.min(v.tau, DUR[i] - 0.5); pinLoops = 0;
     } else {
       var n = (i - v.L + 4) % 4, z0 = v.L + v.f, z1 = v.L + n;
       jump = { base: v.L, fromTau: v.tau, z0: z0, z1: z1, t: 0, target: i,
-               dur: Math.max(0.6, 1.25 + 0.55 * (Math.abs(z1 - z0) - 1)), endTau: n === 0 ? Math.min(v.tau, D) : 0 };
+               dur: Math.max(0.6, 1.25 + 0.55 * (Math.abs(z1 - z0) - 1)), endTau: n === 0 ? Math.min(v.tau, zoomAt(i)) : 0 };
       pinned = i;
     }
     renderButtons(); say('Showing ' + TOPICS[i].name);
@@ -721,7 +1000,7 @@
   }
   function release() {
     if (jump) { pinTau = jump.endTau; jump = null; }
-    T = pinned * SCENE + Math.min(pinTau, D);
+    T = START[pinned] + Math.min(pinTau, zoomAt(pinned));
     pinned = -1;
     renderButtons(); say('Cycling through all four topics');
     draw(); schedule();

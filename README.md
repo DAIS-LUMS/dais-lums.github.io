@@ -75,11 +75,15 @@ The `safe-online/` pages sit one folder down, so theirs start with `../`.
 ## Hero animation
 
 The graphic beside the home page headline is a window that zooms through four small scenes, one per research
-area and numbered like the cards below it. Each scene is 11 seconds long and ends by zooming into one detail,
-which opens into the next scene, so the four loop without a cut:
+area and numbered like the cards below it. Scenes 02 to 04 are 11 seconds long and scene 01 is 17.9 (`DUR` in
+`assets/hero.js`); each ends by zooming into one detail, which opens into the next scene, so the four loop
+without a cut:
 
-01 Agentic AI: a hidden instruction on a web page is caught by the guard before it reaches the lead agent;
-zooms into the video page the Browser agent opens next.
+01 Agentic AI: the tool-partitioning paper. A team console where the tools are split between two agents by a
+glass wall; the camera follows the attacker's account as it bounces off the wall, is written into the shared
+record, slides under the wall and gets paid by the other agent, while the chat reports every invoice paid. The
+camera then pulls back to a single agent beside it (also paid), and back again to a wall of runs that resolve
+at the paper's rates for the same attacks (48% one agent, 53% a team); zooms into one run.
 02 Child Safety: a multimodal LLM checks a few frames of an ad on a children's video, flags it, and costs
 about 21 times less than checking every frame; zooms into the search box.
 03 Measurement: the AI Overview (with sponsored products) pushes publishers' results below the first screen,
@@ -91,7 +95,9 @@ Everything is drawn on a `<canvas>` by `assets/hero.js`. Each scene is one funct
 that draws the scene at a given second, in a 440 x 330 design space, so any moment can be redrawn exactly.
 `PORTAL` lists the rectangle each zoom goes into, and `TOPICS` holds each area's name and the sentence
 shown under the window. `assets/hero.css` styles the window, that text, and the buttons. Keep each scene to
-what `research.html` says the lab has actually shown. The agent faces belong to scene 01 only.
+what the lab has actually shown (scene 01's numbers come from the paper itself, Section 5.1). The agent faces
+belong to scene 01 only. When you change `hero.js` or `hero.css`, raise the `?v=` number on their links in
+`index.html` so browsers fetch the new file.
 
 To look at one moment, add `?hero=TOPIC,SECONDS` to the page address, for example `index.html?hero=2,6`
 (topic 2 at 6 seconds) or `?hero=2,10` (in the middle of the zoom into topic 3).
