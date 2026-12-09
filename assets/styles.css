@@ -111,7 +111,7 @@ img { max-width: 100%; }
 .site-header nav { display: flex; gap: 1.75rem; margin-left: auto; }
 .site-header nav a {
   color: var(--muted); text-decoration: none; font-size: 0.93rem; font-weight: 500;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2px solid transparent; white-space: nowrap;
 }
 .site-header nav a:hover { color: var(--text); }
 .site-header nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
@@ -307,6 +307,11 @@ details p { margin-top: 0.4rem; max-width: 44rem; }
 .paper-title a:hover { color: var(--accent); }
 .paper-links { display: flex; gap: 1rem; font-size: 0.88rem; font-weight: 500; margin-top: 0.35rem; }
 
+/* ---------- Alumni: names, and where they went next, in columns ---------- */
+.alumni-list { columns: 15rem 3; column-gap: 2.5rem; }
+.alumni-list li { break-inside: avoid; padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+.alumni-list span { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.88rem; font-weight: 400; line-height: 1.4; }
+
 /* ---------- News ---------- */
 .news li {
   display: grid; grid-template-columns: 8rem 1fr; gap: 1rem;
@@ -338,7 +343,7 @@ details p { margin-top: 0.4rem; max-width: 44rem; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 760px) {
-  html { scroll-padding-top: 84px; }
+  html { scroll-padding-top: 120px; }   /* the menu on its own row makes the sticky header 107px tall */
   .header-inner { flex-wrap: wrap; gap: 0.4rem 1rem; padding-block: 0.6rem; }
   .theme-toggle { margin-left: auto; width: 32px; height: 32px; }
   /* the menu drops to its own row under the name and button */
@@ -351,6 +356,12 @@ details p { margin-top: 0.4rem; max-width: 44rem; }
   .photo-banner h2 { font-size: 1.5rem; }
 }
 
+/* Section titles that sit in a left column stay in view while their section scrolls past: the year on Publications,
+   the area name on Research. (Under 761px the title is above its content, not beside it, so nothing sticks.) */
+@media (min-width: 761px) {
+  .year > h2, .area .split > :first-child { position: sticky; top: 5.5rem; align-self: start; }
+}
+
 /* ---------- Featured project on the home page ---------- */
 .feature-inner { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem 3.5rem; align-items: center; }
 .feature h2 { margin-top: 0.5rem; }
@@ -361,13 +372,16 @@ details p { margin-top: 0.4rem; max-width: 44rem; }
 .feature-stats span { display: block; margin-top: 0.45rem; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
 @media (max-width: 860px) { .feature-inner { grid-template-columns: 1fr; } }
 
-/* six menu links: tighten them on narrow desktops, and on phones let the second row start from the left */
+/* seven menu links: tighten them on narrow desktops, and on phones let the second row start from the left */
 @media (min-width: 761px) and (max-width: 900px) {
-  .site-header nav { gap: 1rem; }
+  .site-header nav { gap: 0.8rem; }
 }
 @media (max-width: 520px) {
   html { scroll-padding-top: 150px; }   /* the two-row menu makes the sticky header 138px tall */
   .site-header nav { justify-content: flex-start; gap: 0.25rem 1.25rem; }
+}
+@media (max-width: 325px) {
+  html { scroll-padding-top: 182px; }   /* on the narrowest phones the menu takes three rows (168px) */
 }
 
 @media (prefers-reduced-motion: reduce) {

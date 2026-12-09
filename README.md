@@ -8,7 +8,8 @@ index.html          home page
 research.html       research areas and projects
 people.html         faculty and researchers, with a short description each
 people/NAME/        one page per person, with their projects (people/zaeem/index.html)
-publications.html   papers by year
+alumni.html         past students and researchers: a name and where they went next
+publications.html   papers since 2019 by year, plus Under review and Preprints
 news.html           announcements
 safe-online/        the Safe Online project: index.html (the hub), www-2024.html,
                     www-2026.html and audit.html (one interactive results page per study)
@@ -53,8 +54,9 @@ listing when you click Home.
 | Lab photo        | Replace `assets/lab-photo.jpg` (keep the name, or update the `<img>` in `index.html`)   |
 | Research areas   | In `research.html`, edit a `<section>`; update its card in `index.html` and jump link   |
 | A new person     | Copy an `<article class="profile">` in `people.html`, and copy a folder in `people/`    |
+| An alumnus       | In `alumni.html`, copy an `<li>`: the name, and in the `<span>` where they went next     |
 | A person's work  | In `people/NAME/index.html`, add an `<li>` to the `<ul class="papers">` project list     |
-| Publications     | In `publications.html`, add an `<li>` under the year, or copy a `<div class="year">`    |
+| Publications     | In `publications.html`, add an `<li>` under the year, or copy a `<div class="year">`; add the year to the links at the top |
 | News             | In `news.html`, add an `<li>` at the top of the list                                    |
 | Safe Online text | Edit the page in `safe-online/`; the numbers in its charts are in `assets/safe-online/` |
 | Colors and fonts | Edit the variables at the top of `assets/styles.css` (light and dark have their own)    |
@@ -64,8 +66,8 @@ listing when you click Home.
 The home page shows the latest news and papers. Update those short lists in
 `index.html` when you add new items.
 
-The header and footer are repeated in every HTML file: the five pages, the four
-pages in `safe-online/`, and each `people/NAME/index.html` (16 files today). When
+The header and footer are repeated in every HTML file: the six pages, the four
+pages in `safe-online/`, and each `people/NAME/index.html` (17 files today). When
 you change a menu link, the address, or the email, change it in every file. The
 person pages sit two folders down, so their links to the site start with `../../`.
 The `safe-online/` pages sit one folder down, so theirs start with `../`.
