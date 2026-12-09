@@ -1,7 +1,8 @@
 # Distributed and AI Systems Lab @ LUMS
 
-The lab website. It is plain HTML and CSS with a little script (the theme toggle
-and the Safe Online charts). There is no build step and nothing to install.
+The lab website, live at https://dais-lums.github.io/. It is plain HTML and CSS with
+a little script (the theme toggle, the home page's hero animation, and the Safe Online
+charts). There is no build step and nothing to install.
 
 ```
 index.html          home page
@@ -93,6 +94,8 @@ server; zooms into that edge server, which opens into scene 01 again.
 
 Everything is drawn on a `<canvas>` by `assets/hero.js`. Each scene is one function (`scene1` to `scene4`)
 that draws the scene at a given second, in a 440 x 330 design space, so any moment can be redrawn exactly.
+Scene 01 is built from two consoles (`teamConsole` and `soloConsole`) placed as tiles in the wall of runs
+(`RUNS`), with its own camera: `CAM` for the close-up, then the two pull-backs.
 `PORTAL` lists the rectangle each zoom goes into, and `TOPICS` holds each area's name and the sentence
 shown under the window. `assets/hero.css` styles the window, that text, and the buttons. Keep each scene to
 what the lab has actually shown (scene 01's numbers come from the paper itself, Section 5.1). The agent faces
@@ -137,7 +140,7 @@ blinking stops for visitors who prefer reduced motion.
 The logo is the **hex seal**: a hexagonal crest with the lab's name running around
 the edge (DISTRIBUTED AI SYSTEMS LAB clockwise from the left side, LUMS LAHORE
 along the bottom), `dais` in bold pixel letters with an olive drop shadow on a lime core, and a team of agents on the corners (calm
-ones in bone, one red intruder at the top), echoing the guardrail in the home-page
+ones in bone, one red intruder at the top), echoing the agent team in the home-page
 animation. The lettering in `seal.svg` is outlined, so it looks the same everywhere
 without needing the font.
 
@@ -158,20 +161,9 @@ cp assets/brand/seal.svg assets/brand/mark.svg         # back to the full seal
 The footer uses `seal.svg` directly. The old teal and navy look of the site is
 still in the git history, from before the "rebrand the site" commit.
 
-## Before going live
+## Publishing
 
-- [ ] Replace the placeholder people, projects, publications, and news
-- [ ] Check the hero text and research descriptions (they are drafts)
-- [x] Contact email is Dr. Qazi's LUMS address (in the footer of every page)
-- [x] No placeholder `href="#"` links are left
-
-## Publish with GitHub Pages
-
-1. In the repository, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select `main` and `/ (root)`, then save.
-
-The site will appear at `https://dais-lums.github.io/`.
-
-On GitHub's free plan, Pages only works for public repositories. Make this
-repository public first, or upgrade the organization's plan.
+The site is served by GitHub Pages from the root of the `main` branch (set in the
+repository's **Settings → Pages**). Pushing to `main` updates
+https://dais-lums.github.io/ within a minute or two. On GitHub's free plan Pages
+only works for public repositories, so keep this repository public.
