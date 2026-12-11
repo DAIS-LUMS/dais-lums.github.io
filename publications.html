@@ -72,7 +72,7 @@
       <div class="wrap">
 
         <!-- One .year block per year. Copy an <li> to add a paper. When a paper is accepted, move it into its year
-             and add the authors. Remove the <details> if you have no summary, and any link you do not have. -->
+             and add the authors. Give every paper a one- or two-sentence summary written from its abstract, and remove any link you do not have. -->
         <div class="year" id="under-review">
           <h2>Under review</h2>
           <ol class="papers">
@@ -101,26 +101,46 @@
             <li>
               <p class="paper-title">Fetch, Read, Reuse: How AI Search Agents Bend the Web's Rules</p>
               <p class="paper-meta">Yixi Chen, Zafar Ayyub Qazi, Marco Canini, Suhaib A. Fahmy · <em>arXiv preprint, 2026</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>A black-box measurement of how AI search agents from several providers fetch, read, and reuse web pages. Several do not follow rules publishers rely on, such as robots.txt and caching headers, so publishers lack effective control over how their content is used.</p>
+              </details>
               <p class="paper-links"><a href="https://arxiv.org/abs/2611.30546">arXiv</a></p>
             </li>
             <li>
               <p class="paper-title">COMED: The Missing Middle Between Routing and Collaboration in Multi-LLM Inference</p>
               <p class="paper-meta">Norah Alballa, Wenxuan Zhang, Salma Kharrat, Fares Fourati, Zafar Ayyub Qazi, Mohamed Elhoseiny, Marco Canini · <em>arXiv preprint, 2026</em>. Accepted at AACL-IJCNLP 2026.</p>
+              <details>
+                <summary>Summary</summary>
+                <p>Decides when a group of LLMs should work together. After one model answers, it accepts confident answers and brings in other models only when that is likely to help, instead of querying every model on every question. It gains up to 10.7 percentage points on MedQA while using fewer models and tokens than always collaborating.</p>
+              </details>
               <p class="paper-links"><a href="https://arxiv.org/abs/2609.26913">arXiv</a></p>
             </li>
             <li>
               <p class="paper-title">Affix Cache for Diffusion Large Language Models</p>
               <p class="paper-meta">Kaihua Liang, An Zhong, Xin Tan, Zafar Ayyub Qazi, Hong Xu, Jian Weng, Marco Canini · <em>arXiv preprint, 2026</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Lets a diffusion language model reuse cached key-value states for shared pieces of context at any position in the input, recomputing only a small set of anchor tokens. It raises end-to-end throughput by up to 1.71 times and cuts peak cache memory by up to 45.8%.</p>
+              </details>
               <p class="paper-links"><a href="https://arxiv.org/abs/2608.26140">arXiv</a></p>
             </li>
             <li>
               <p class="paper-title">From Crawled to Published: A Publisher-Controlled Web Architecture for an AI-Native Internet</p>
               <p class="paper-meta">Yixi Chen, Muhammad Bilal, Tie Ma, Zafar Ayyub Qazi, Marco Canini, Suhaib Fahmy · <em>arXiv preprint, 2025</em> · Poster at USENIX NSDI 2026</p>
+              <details>
+                <summary>Summary</summary>
+                <p>Proposes AISTRAL, a web architecture for AI search in which publishers serve their own content to agents and a DNS-like resolver points each agent to the publishers worth asking, instead of copying their pages into a central index. In the paper's tests it answered more questions correctly than centralized retrieval and moved far less data than a web-search agent.</p>
+              </details>
               <p class="paper-links"><a href="https://arxiv.org/abs/2511.18354">arXiv</a><a href="https://sands.kaust.edu.sa/research/aistral/">Project page</a><a href="https://www.usenix.org/conference/nsdi26/poster-session">NSDI 2026 posters</a></p>
             </li>
             <li>
               <p class="paper-title">TweakLLM: A Routing Architecture for Dynamic Tailoring of Cached Responses</p>
               <p class="paper-meta">Muhammad Taha Cheema, Abeer Aamir, Khawaja Gul Muhammad, Naveed Anwar Bhatti, Ihsan Ayyub Qazi, Zafar Ayyub Qazi · <em>arXiv preprint, 2025</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Uses a lightweight LLM to adapt a cached response to each new prompt instead of serving it unchanged, so a response cache stays useful for personalized chat. In user studies and LLM debates it kept response quality comparable to frontier models while making the cache much more effective.</p>
+              </details>
               <p class="paper-links"><a href="https://arxiv.org/abs/2507.23674">arXiv</a></p>
             </li>
           </ol>
@@ -156,6 +176,10 @@
             <li>
               <p class="paper-title">Large Language Models Show Dunning-Kruger-Like Effects in Multilingual Fact-Checking</p>
               <p class="paper-meta">Ihsan Ayyub Qazi, Zohaib Khan, Abdullah Ghani, Agha Ali Raza, Zafar Ayyub Qazi, Wassay Sajjad, Ayesha Ali, Asher Javaid, Muhammad Abdullah Sohail, Abdul Hameed Azeemi · <em>Scientific Reports</em> (Nature Portfolio)</p>
+              <details>
+                <summary>Summary</summary>
+                <p>Tests nine LLMs on 5,000 claims already assessed by 174 professional fact-checking organizations across 47 languages. Smaller, more accessible models are confident despite lower accuracy, a pattern that resembles the Dunning-Kruger effect, and the gaps are widest for non-English languages and claims from the Global South.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1038/s41598-026-39046-w">Scientific Reports</a><a href="https://www.nature.com/articles/s41598-026-39046-w.pdf">PDF</a><a href="https://arxiv.org/abs/2509.08803">arXiv (earlier version)</a></p>
             </li>
             <li>
@@ -170,6 +194,10 @@
             <li>
               <p class="paper-title">Peeking Under the Hood of Multi-Agent Systems</p>
               <p class="paper-meta">Tie Ma, Yixi Chen, Vaastav Anand, Alessandro Cornacchia, Amândio R. Faustino, Guanheng Liu, Shan Zhang, Hongbin Luo, Suhaib A. Fahmy, Zafar Ayyub Qazi, Marco Canini · <em>ACM Conference on AI and Agentic Systems 2026</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Introduces MAESTRO, an open-source platform that standardizes the metrics for evaluating LLM-based multi-agent systems. Profiling 12 representative systems shows that their high-level interaction structure stays stable while execution order varies substantially, and that tool use brings strong architecture-dependent cost and accuracy trade-offs.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3786335.3813204">ACM Digital Library</a><a href="https://arxiv.org/abs/2601.00481">arXiv (earlier version)</a></p>
             </li>
             <li>
@@ -190,26 +218,46 @@
             <li>
               <p class="paper-title">Ten Years of Event-Driven BGP Evolution in India and Bangladesh</p>
               <p class="paper-meta">Namwar Ahmad Rauf, Faheem Shehzad Choudhry, Ayesha Mirza, Muhammad Saqib Ilyas, Qasim Lone, James H. Cowie, Kavé Salamatian, Zafar Ayyub Qazi, Zartash Afzal Uzmi, Giuseppe Platania, Frédérick Douzet, Isabelle Saint-Mézard · <em>AINTEC 2025</em> · <strong>Best Paper Award</strong></p>
+              <details>
+                <summary>Summary</summary>
+                <p>A ten-year study (2015 to 2025) of how India's and Bangladesh's networks depend on each other, using BGP routing data. It finds that Bangladesh relies increasingly on India for upstream resilience, and introduces the Relative Dependency Ratio to measure this dependence and the effect of events such as a transit agreement starting and being suspended.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3763400.3763450">ACM Digital Library</a></p>
             </li>
             <li>
               <p class="paper-title">LLM-Enabled Semantic Caching for Affordable Web Access</p>
               <p class="paper-meta">Hafsa Akbar, Danish Athar, Muhammad Ayain Fida Rana, Zartash Afzal Uzmi, Ihsan Ayyub Qazi, Zafar Ayyub Qazi · <em>Women in ML Workshop @ NeurIPS 2025</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Uses multimodal LLMs to decide when an image on a web page can be replaced by a similar image already cached, so users download fewer bytes where mobile data is expensive. On news and media websites it saved more bytes than exact caching.</p>
+              </details>
               <p class="paper-links"><a href="https://openreview.net/forum?id=tHK6X9WIAE">OpenReview</a><a href="https://arxiv.org/abs/2506.20420">arXiv (earlier version)</a></p>
             </li>
             <li>
               <p class="paper-title">DMAS-Forge: A Framework for Transparent Deployment of AI Applications as Distributed Systems</p>
               <p class="paper-meta">Alessandro Cornacchia, Vaastav Anand, Muhammad Bilal, Zafar Ayyub Qazi, Marco Canini · <em>1st Workshop on Systems for Agentic AI (SAA) 2025</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Separates an agent application's logic from how it is deployed, so multi-agent applications can run as distributed systems in different deployment setups with little manual work. A vision paper with a prototype.</p>
+              </details>
               <p class="paper-links"><a href="https://arxiv.org/abs/2510.11872">arXiv</a></p>
             </li>
             <li>
               <p class="paper-title">Quality-Preserving Extreme Image Compression: Using Interpretable Conditioning Inputs with Diffusion Models</p>
               <p class="paper-meta">Shayan Ali Hassan, Danish Humair, Ihsan Ayyub Qazi, Zafar Ayyub Qazi · <em>ECML PKDD 2025</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Sends a text prompt plus small conditioning inputs, such as edges and a color palette, instead of an image, and rebuilds the image at the client or the edge with a text-to-image diffusion model. This saves most of the bandwidth that loading images normally takes.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1007/978-3-032-06066-2_23">Springer</a><a href="https://arxiv.org/abs/2407.04542">arXiv (earlier version)</a></p>
             </li>
             <li>
               <p class="paper-title">Warping the Edge: Enabling Instant Mobility for Stateful Applications over 5G and Beyond</p>
               <p class="paper-meta">Mukhtiar Ahmad, Faaiq Bilal, Mutahar Ali, Syed Muhammad Ali Nawazish, Amir Salman, Shazer Ali, Fawad Ahmad, Zafar Ayyub Qazi · <em>ACM/IEEE Symposium on Edge Computing (SEC) 2025</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Presents EdgeWarp, which mirrors an edge application's state at the edge sites a user is likely to move to next, using a two-step synchronization protocol, and tells the 5G network each session's latency budget so critical flows are prioritized during handover. It cuts mobility-induced downtime by up to 15.4 times.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3769102.3770610">ACM Digital Library</a><a href="https://arxiv.org/abs/2412.10927">arXiv (earlier version)</a></p>
             </li>
           </ol>
@@ -230,6 +278,10 @@
             <li>
               <p class="paper-title">Uncovering the Hidden Data Costs of Mobile YouTube Video Ads</p>
               <p class="paper-meta">Emaan Atique, Saad Sher Alam, Harris Ahmad, Ihsan Ayyub Qazi, Zafar Ayyub Qazi · <em>The Web Conference (WWW) 2024</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>The first independent measurement of how much mobile data YouTube video ads use, based on over 46,000 ads. It finds avoidable sources of data wastage and shows what that wastage costs users in each country against local mobile data prices.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3589334.3645496">ACM Digital Library</a></p>
             </li>
           </ol>
@@ -241,16 +293,28 @@
             <li>
               <p class="paper-title">A Framework for Improving Web Affordability and Inclusiveness</p>
               <p class="paper-meta">Rumaisa Habib, Sarah Tanveer, Aimen Inam, Haseeb Ahmed, Ayesha Ali, Zartash Afzal Uzmi, Zafar Ayyub Qazi, Ihsan Ayyub Qazi · <em>ACM SIGCOMM 2023</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Proposes a framework and a fairness metric that adapt a web page's complexity to local mobile data prices and incomes, producing pages that keep as much quality as possible within a target size. An analysis of 99 countries shows it balances affordability and page quality better while preserving privacy.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3603269.3604872">ACM Digital Library</a><a href="https://github.com/nsgLUMS/sigcomm2023-aw4a">Code</a></p>
             </li>
             <li>
               <p class="paper-title">Learning Fast and Slow: Towards Inclusive Federated Learning</p>
               <p class="paper-meta">Muhammad Tahir Munir, Muhammad Mustansar Saeed, Mahad Ali, Zafar Ayyub Qazi, Agha Ali Raza, Ihsan Ayyub Qazi · <em>ECML PKDD 2023</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Lets slow devices take part in federated learning by training a pruned, smaller version of the global model that fits their capabilities, with an aggregation method designed for uneven data across clients. It converges robustly and is fairer than standard Federated Averaging.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1007/978-3-031-43415-0_23">Springer</a><a href="https://github.com/FederatedResearch/hasaas">Code</a><a href="https://arxiv.org/abs/2110.14205">arXiv (earlier version)</a></p>
             </li>
             <li>
               <p class="paper-title">A First Look at Public Service Websites from the Affordability Lens</p>
               <p class="paper-meta">Rumaisa Habib, Aimen Inam, Ayesha Ali, Ihsan Ayyub Qazi, Zafar Ayyub Qazi · <em>The Web Conference (WWW) 2023</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Collects 1,900 government websites from nine developing and nine developed countries and finds that those in developing countries generally miss the UN Broadband Commission's affordability target. Reducing page sizes would bring several countries within or closer to it.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3543507.3583415">ACM Digital Library</a><a href="https://github.com/nsgLUMS/public-service-sites">Code</a></p>
             </li>
           </ol>
@@ -262,21 +326,37 @@
             <li>
               <p class="paper-title">Enabling Emerging Edge Applications Through a 5G Control Plane Intervention</p>
               <p class="paper-meta">Mukhtiar Ahmad, Muhammad Ali Nawazish, Muhammad Taimoor Tariq, Muhammad Basit Iqbal Awan, Muhammad Taqi Raza, Zafar Ayyub Qazi · <em>ACM CoNEXT 2022</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Presents CellClone, an edge-based 5G control plane that runs several active copies of control processing at the network edge, with a custom quorum-based protocol to keep their state consistent. It speeds up control operations by a median of more than 3.8 times despite node failures and stragglers, and cuts missed deadlines for autonomous cars and VR applications by more than 90%.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3555050.3569130">ACM Digital Library</a><a href="https://github.com/nsgLUMS/cellclone">Code</a></p>
             </li>
             <li>
               <p class="paper-title">Coal Not Diamonds: How Memory Pressure Falters Mobile Video QoE</p>
               <p class="paper-meta">Talha Waheed, Ihsan Ayyub Qazi, Zahaib Akhtar, Zafar Ayyub Qazi · <em>ACM CoNEXT 2022</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Studies how low memory on smartphones hurts mobile video, through a user study, a survey, and experiments on real phones. Memory pressure is common and, when streaming high-quality video, causes mean frame drop rates of 9 to 100% across phones, mainly because of how video processes interact with the kernel's memory management.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3555050.3569120">ACM Digital Library</a><a href="https://github.com/nsgLUMS/mobileVideo">Code and data</a></p>
             </li>
             <li>
               <p class="paper-title">Causal Impact of Android Go on Mobile Web Performance</p>
               <p class="paper-meta">Muhammad Abdullah, Zafar Ayyub Qazi, Ihsan Ayyub Qazi · <em>ACM Internet Measurement Conference (IMC) 2022</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>The first independent analysis of how Android Go, a lightweight Android for entry-level phones, causally affects mobile web performance, using controlled experiments and econometric methods to get unbiased estimates.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3517745.3561456">ACM Digital Library</a><a href="https://github.com/nsgLUMS/androidGo-imc22">Code and data</a></p>
             </li>
             <li>
               <p class="paper-title">Neutrino: A Fast and Consistent Edge-Based Cellular Control Plane</p>
               <p class="paper-meta">Mukhtiar Ahmad, Syed Muhammad Nawazish Ali, Muhammad Taimoor Tariq, Syed Usman Jafri, Adnan Abbas, Syeda Mashal Abbas Zaidi, Muhammad Basit Iqbal Awan, Zartash Afzal Uzmi, Zafar Ayyub Qazi · <em>IEEE/ACM Transactions on Networking</em> 31(2)</p>
+              <details>
+                <summary>Summary</summary>
+                <p>Presents Neutrino, an edge-based cellular control plane that completes control procedures up to 3.1 times faster than existing 5G without failures and up to 5.6 times faster under failures, in testbed tests with real traffic traces. This improves AR/VR and self-driving car performance by up to 2.5 and 2.8 times.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1109/TNET.2022.3202496">IEEE Xplore</a><a href="https://github.com/nsgLUMS/neutrino">Code</a></p>
             </li>
           </ol>
@@ -288,6 +368,10 @@
             <li>
               <p class="paper-title">Rethinking Web for Affordability and Inclusion</p>
               <p class="paper-meta">Ihsan Ayyub Qazi, Zafar Ayyub Qazi, Ayesha Ali, Muhammad Abdullah, Rumaisa Habib · <em>ACM Workshop on Hot Topics in Networks (HotNets) 2021</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Proposes a framework and a fairness metric for rethinking the Web around affordability, adapting web complexity to local mobile broadband prices and incomes. A preliminary evaluation shows it balances web quality and affordability while preserving privacy.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3484266.3487376">ACM Digital Library</a><a href="https://web.lums.edu.pk/~zafar/hotnets21.pdf">PDF</a></p>
             </li>
           </ol>
@@ -299,16 +383,28 @@
             <li>
               <p class="paper-title">Mobile Web Browsing Under Memory Pressure</p>
               <p class="paper-meta">Ihsan Ayyub Qazi, Zafar Ayyub Qazi, Theophilus A. Benson, Ghulam Murtaza, Ehsan Latif, Abdul Manan, Abrar Tariq · <em>ACM SIGCOMM Computer Communication Review 50(4)</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Measures how much memory popular web pages use across phones, browsers, and Android versions, where it goes inside the browser, and how performance suffers under memory pressure. The optimizations it proposes cut the memory footprint, improve performance, and make browser crashes less likely when memory is low.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3431832.3431837">ACM Digital Library</a><a href="https://web.lums.edu.pk/~zafar/sigcomm-ccr-20.pdf">PDF</a></p>
             </li>
             <li>
               <p class="paper-title">A Low Latency and Consistent Cellular Control Plane</p>
               <p class="paper-meta">Mukhtiar Ahmad, Syed Usman Jafri, Azam Ikram, Wasiq Noor Ahmad Qasmi, Muhammad Ali Nawazish, Zartash Afzal Uzmi, Zafar Ayyub Qazi · <em>ACM SIGCOMM 2020</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Designs Neutrino, a cellular control plane built for 5G's low-latency needs. In testbed tests with real traffic traces it completes control procedures up to 3.1 times faster without failures and up to 5.6 times faster under failures than existing cellular core proposals, and improves AR/VR and self-driving car performance by up to 2.5 and 2.8 times over today's EPC.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3387514.3406218">ACM Digital Library</a><a href="https://web.lums.edu.pk/~zafar/sigcomm2020.pdf">PDF</a></p>
             </li>
             <li>
               <p class="paper-title">Deconstructing Google's Web Light Service</p>
               <p class="paper-meta">Ammar Tahir, Muhammad Tahir Munir, Shaiq Munir Malik, Zafar Ayyub Qazi, Ihsan Ayyub Qazi · <em>The Web Conference (WWW) 2020</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>The first independent study of Google's Web Light, which rewrites pages on the fly for users on slow phones. It examines how Web Light changes pages, how ads appear on them, how fast they load, the privacy concerns for users and publishers, and whether it could be used to circumvent censorship.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3366423.3380168">ACM Digital Library</a><a href="https://web.lums.edu.pk/~zafar/weblight_www2020.pdf">PDF</a></p>
             </li>
           </ol>
@@ -320,11 +416,19 @@
             <li>
               <p class="paper-title">Fast EPC: A Low Latency Cellular Control Plane</p>
               <p class="paper-meta">Mukhtiar Ahmad, Wasiq Noor Ahmad Qasmi, Syed Usman Jafri, Ridah Naseem, Muhammad Ali Nawazish, Muhammed Azam Ikram, Zartash Afzal Uzmi, Zafar Ayyub Qazi · <em>ACM SIGCOMM 2019 (poster)</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>An edge-based cellular control plane that cuts control-plane latency by serializing control messages quickly and recovering rapidly from failures.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3342280.3342324">ACM Digital Library</a></p>
             </li>
             <li>
               <p class="paper-title">Device-Aware Adaptive Video Streaming</p>
               <p class="paper-meta">Arsalan Ali Jumani, Fizza Zafar, Zafar Ayyub Qazi, Ihsan Ayyub Qazi · <em>ACM SIGCOMM 2019 (poster)</em></p>
+              <details>
+                <summary>Summary</summary>
+                <p>Analyzes how and when a phone's memory pressure hurts video performance, and proposes DAVS, a video-player module that adjusts the playback buffer size and the video bitrate to the device's memory pressure.</p>
+              </details>
               <p class="paper-links"><a href="https://doi.org/10.1145/3342280.3342321">ACM Digital Library</a></p>
             </li>
           </ol>

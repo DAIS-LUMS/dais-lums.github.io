@@ -57,7 +57,7 @@ listing when you click Home.
 | A new person     | Copy an `<article class="profile">` in `people.html`, and copy a folder in `people/`    |
 | An alumnus       | In `alumni.html`, copy an `<li>` into its place in the list, which is ordered by placement (top CS programs first, then other schools, then jobs); give the name, and in the `<span>` where they went next |
 | A person's work  | In `people/NAME/index.html`, add an `<li>` to the `<ul class="papers">` project list     |
-| Publications     | In `publications.html`, add an `<li>` under the year, or copy a `<div class="year">`; add the year to the links at the top |
+| Publications     | In `publications.html`, add an `<li>` under the year with a one- or two-sentence summary from the abstract, or copy a `<div class="year">`; add the year to the links at the top |
 | News             | In `news.html`, add an `<li>` at the top of the list                                    |
 | Safe Online text | Edit the page in `safe-online/`; the numbers in its charts are in `assets/safe-online/` |
 | Colors and fonts | Edit the variables at the top of `assets/styles.css` (light and dark have their own)    |
