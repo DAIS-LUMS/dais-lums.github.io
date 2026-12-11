@@ -298,6 +298,37 @@ img { max-width: 100%; }
 details { margin-top: 0.4rem; font-size: 0.93rem; }
 summary { cursor: pointer; color: var(--muted); width: fit-content; }
 details p { margin-top: 0.4rem; max-width: 44rem; }
+
+/* The Summary fold on each paper: a small pill that turns lime when open, and a card that fades in under it */
+.papers details { margin-top: 0.75rem; }
+.papers summary {
+  display: inline-flex; align-items: center; gap: 0.55rem; list-style: none; cursor: pointer;
+  padding: 0.38rem 0.8rem 0.38rem 0.7rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font: 600 0.72rem/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.papers summary::-webkit-details-marker { display: none; }
+.papers summary::before {
+  content: ""; width: 0.42rem; height: 0.42rem; flex: none; margin-right: 0.1rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateX(-0.08rem) rotate(-45deg); transition: transform 0.2s ease;
+}
+.papers summary:hover { border-color: var(--accent); }
+.papers summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.papers details[open] > summary { background: var(--lime); border-color: var(--lime); color: #0b0b0b; }
+.papers details[open] > summary::before { transform: translateY(-0.1rem) rotate(45deg); }
+.papers details p {
+  margin-top: 0.7rem; padding: 0.85rem 1.1rem; max-width: 44rem;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 4px var(--radius) var(--radius) 4px; color: var(--text); line-height: 1.6;
+  animation: summary-in 0.22s ease-out;
+}
+@keyframes summary-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .papers summary, .papers summary::before { transition: none; }
+  .papers details p { animation: none; }
+}
 .papers li { padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
 .papers li:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
 .paper-title { font-weight: 600; }
