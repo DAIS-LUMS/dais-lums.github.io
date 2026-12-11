@@ -55,7 +55,7 @@ listing when you click Home.
 | Lab photo        | Replace `assets/lab-photo.jpg` (keep the name, or update the `<img>` in `index.html`)   |
 | Research areas   | In `research.html`, edit a `<section>`; update its card in `index.html` and jump link   |
 | A new person     | Copy an `<article class="profile">` in `people.html`, and copy a folder in `people/`    |
-| An alumnus       | In `alumni.html`, copy an `<li>`: the name, and in the `<span>` where they went next     |
+| An alumnus       | In `alumni.html`, copy an `<li>` into its place in the list, which is ordered by placement (top CS programs first, then other schools, then jobs); give the name, and in the `<span>` where they went next |
 | A person's work  | In `people/NAME/index.html`, add an `<li>` to the `<ul class="papers">` project list     |
 | Publications     | In `publications.html`, add an `<li>` under the year, or copy a `<div class="year">`; add the year to the links at the top |
 | News             | In `news.html`, add an `<li>` at the top of the list                                    |
