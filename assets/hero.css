@@ -16,8 +16,13 @@
 .hz-kicker { margin: 0; font: 600 0.72rem/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .hz-kicker b { color: var(--text); font-weight: 800; margin-right: 0.5em; }
 .hz-line { margin: 0.5rem 0 0; min-height: 2.8em; font: 500 1rem/1.4 var(--sans); color: var(--text); }
-.hz-kicker, .hz-line { transition: opacity 0.26s; }
-.hz-kicker.is-changing, .hz-line.is-changing { opacity: 0; }
+/* caption change (hero.js): the old caption lifts away quickly, the new one rises into place and settles */
+.hz-kicker, .hz-line { transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+.hz-kicker.is-changing, .hz-line.is-changing {
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 0.16s cubic-bezier(0.4, 0, 1, 1), transform 0.18s cubic-bezier(0.4, 0, 1, 1);
+}
+.hz-kicker.is-entering, .hz-line.is-entering { opacity: 0; transform: translateY(5px); transition: none; }
 
 /* the Auto switch */
 .hero-switch {
@@ -48,7 +53,10 @@
 .ht::after {
   content: ""; position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.2rem; height: 2px; border-radius: 1px;
   background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left center;
+  opacity: 0; transition: opacity 0.4s ease-out;
 }
+/* the line shows on the topic being played; when the cycle moves on, the full line fades rather than snapping back */
+.ht[data-current]::after { opacity: 1; transition: opacity 0.15s ease-out; }
 [data-theme="dark"] .ht::after { background: var(--lime); }
 /* a held topic is filled */
 .ht[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -66,5 +74,6 @@
 /* Reduced motion: no cycle, so no Auto switch; each topic button shows a still of that topic. */
 @media (prefers-reduced-motion: reduce) {
   .hero-switch { display: none; }
-  .hz-kicker, .hz-line { transition: none; }
+  .hz-kicker, .hz-line, .ht::after { transition: none; }
+  .hz-kicker, .hz-line { transform: none; }
 }
