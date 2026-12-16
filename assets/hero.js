@@ -14,7 +14,11 @@
      one continuous picture rather than a cut.
    - Any frame can be reproduced: add ?hero=2,6.5 to the page address to freeze topic 2 at 6.5 s
      (?hero=2,10 freezes it in the middle of the zoom into topic 3).
-   - Drawing stops when the graphic is off screen, when the tab is hidden, and while the mouse rests on it.
+   - Drawing stops when the graphic is off screen and when the tab is hidden. While the mouse rests on it the clock
+     eases to a stop over about a quarter of a second, and eases back up when the mouse leaves.
+   - The zoom between topics uses a smootherstep curve on a logarithmic scale, so the camera starts and lands with no
+     jolt and its top speed is about a third lower than with a cubic ease. The canvas is sized to the exact device pixels
+     it covers, so lines and text stay sharp on every screen.
    - Buttons: a topic button zooms forward to that topic and holds it (it replays); the Auto switch turns the cycle
      on and off. Reduced motion: no cycle and no Auto switch; each topic button shows a still of that topic.
    - Colours follow the page's light or dark mode. Scenes show only the lab's own work; scene 01's numbers are from the
@@ -46,6 +50,8 @@
   function ramp(t, a, b) { return cl((t - a) / (b - a)); }
   function eio(v) { v = cl(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
   function eout(v) { v = cl(v); return 1 - Math.pow(1 - v, 3); }
+  // smootherstep: zero speed and zero acceleration at both ends; used for the camera's zoom between topics
+  function ess(v) { v = cl(v); return v * v * v * (v * (v * 6 - 15) + 10); }
   function win(t, a, b, f) {
     f = f || 0.35;
     var l = ramp(t, a, a + f);
@@ -851,10 +857,18 @@
   var KEY = [10.6, 7.8, 8.8, 4.7];           // the moment shown as a still (reduced motion)
 
   var base = 1, dpr = 1;
+  var devW = 0, devH = 0;      // the canvas's size in device pixels, when the browser reports it (ResizeObserver below)
+  // Size the drawing buffer to the device pixels the canvas covers, so the browser never resamples it (a buffer that
+  // is a pixel off, or rounded from a fractional CSS width, softens every line and letter). Capped at 3x.
   function layout() {
-    var w = canvas.clientWidth || W0;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var Wd = Math.round(w * dpr), Hd = Math.round(w * H0 / W0 * dpr);
+    var real = window.devicePixelRatio || 1;
+    dpr = Math.min(real, 3);
+    var Wd, Hd;
+    if (devW && devH && dpr === real) { Wd = devW; Hd = devH; }
+    else {
+      var w = (canvas.getBoundingClientRect && canvas.getBoundingClientRect().width) || canvas.clientWidth || W0;
+      Wd = Math.round(w * dpr); Hd = Math.round(w * H0 / W0 * dpr);
+    }
     if (canvas.width !== Wd || canvas.height !== Hd) { canvas.width = Wd; canvas.height = Hd; }
     base = Wd / W0;
   }
@@ -880,7 +894,7 @@
     var fade = eio(ramp(f, 0.12, 0.55));
     var na = Pt.live ? Math.max(r.portal || 0, fade) : fade;
     if (na > 0.003) {
-      var ph = Pt.w * 0.75, rad = lerp(6, 18 / S, f);
+      var ph = Pt.w * 0.75, rad = lerp(6, 12 / S, f);   // ends at 12 px on screen, inside the window's own corners
       useCamera(k, tx, ty);
       ctx.save();
       shape(Pt.x, Pt.y, Pt.w, ph, rad); ctx.clip();
@@ -902,24 +916,26 @@
   var hoverMQ = window.matchMedia ? window.matchMedia('(hover: hover)') : { matches: false };
   var T = 0, pinned = -1, pinTau = 0, pinLoops = 0, jump = null;
   var hovering = false, onScreen = true, frozen = false, frozenAt = [0, 0];
-  var raf = 0, last = null, shownScene = -1;
+  var raf = 0, last = null, shownScene = -1, speed = 1;    // speed: 1 running, eases to 0 while the mouse rests on it
 
   function autoView(time) {
     var c = ((time % CYCLE) + CYCLE) % CYCLE, L = 3;
     while (L > 0 && c < START[L]) L--;
     var tau = c - START[L], D = zoomAt(L);
-    return { L: L, tau: tau, f: tau > D ? eio((tau - D) / Z) : 0, veil: 0, p: tau / DUR[L] };
+    // p fills the topic button's line so that it is full when the caption hands over, halfway through the zoom
+    return { L: L, tau: tau, f: tau > D ? ess((tau - D) / Z) : 0, veil: 0, p: Math.min(1, tau / (D + Z / 2)) };
   }
   function view() {
     if (frozen) return autoView(START[frozenAt[0]] + frozenAt[1]);
     if (reduceMQ.matches) { var s0 = pinned >= 0 ? pinned : 0; return { L: s0, tau: KEY[s0], f: 0, veil: 0, p: 0 }; }
     if (jump) {
-      var z = lerp(jump.z0, jump.z1, eio(jump.t / jump.dur)), lv = Math.floor(z + 1e-9);
+      var z = lerp(jump.z0, jump.z1, ess(jump.t / jump.dur)), lv = Math.floor(z + 1e-9);
       return { L: ((lv % 4) + 4) % 4, tau: lv === jump.base ? jump.fromTau : 0, f: Math.max(0, z - lv), veil: 0, p: 0 };
     }
     if (pinned >= 0) {
       var E = DUR[pinned];
-      var veil = pinLoops > 0 ? Math.max(ramp(pinTau, E - 0.45, E), 1 - ramp(pinTau, 0, 0.35)) : ramp(pinTau, E - 0.45, E);
+      var out = eio(ramp(pinTau, E - 0.45, E)), back = 1 - eio(ramp(pinTau, 0, 0.35));
+      var veil = pinLoops > 0 ? Math.max(out, back) : out;
       return { L: pinned, tau: pinTau, f: 0, veil: veil, p: 0 };
     }
     return autoView(T);
@@ -931,47 +947,57 @@
     if (kickerEl) kickerEl.innerHTML = '<b>0' + (s + 1) + '</b> ' + TOPICS[s].label;
     if (lineEl) lineEl.textContent = TOPICS[s].line;
   }
+  // The caption fades up and out, the text changes, and the new caption rises into place (hero.css times both halves).
+  var capEls = [kickerEl, lineEl].filter(Boolean), capTimer = 0;
   function updateUI(v) {
     var s = jump ? jump.target : shown(v);
     if (s !== shownScene) {
       var first = shownScene < 0;
       shownScene = s;
-      if (first || reduceMQ.matches || frozen) setText(s);
-      else {
-        [kickerEl, lineEl].forEach(function (el) { if (el) el.classList.add('is-changing'); });
-        setTimeout(function () {
-          if (shownScene === s) setText(s);
-          [kickerEl, lineEl].forEach(function (el) { if (el) el.classList.remove('is-changing'); });
-        }, 260);
+      clearTimeout(capTimer);
+      if (first || reduceMQ.matches || frozen) {
+        setText(s);
+        capEls.forEach(function (el) { el.classList.remove('is-changing', 'is-entering'); });
+      } else {
+        capEls.forEach(function (el) { el.classList.remove('is-entering'); el.classList.add('is-changing'); });
+        capTimer = setTimeout(function () {
+          setText(shownScene);
+          capEls.forEach(function (el) { el.classList.remove('is-changing'); el.classList.add('is-entering'); });
+          if (capEls[0]) void capEls[0].offsetWidth;      // apply the entering position before transitioning out of it
+          capEls.forEach(function (el) { el.classList.remove('is-entering'); });
+        }, 180);
       }
     }
+    // The topic on screen is outlined and its line fills; when the cycle moves on, the full line fades out
+    // (hero.css) instead of snapping back to empty.
     var cycling = pinned < 0 && !jump && !reduceMQ.matches, outlineOnly = pinned < 0 && reduceMQ.matches;
     topicBtns.forEach(function (b, i) {
-      if ((cycling || outlineOnly) && i === s) {
-        b.setAttribute('data-current', '');
-        b.style.setProperty('--p', cycling && s === v.L ? v.p.toFixed(3) : '0');
-      } else {
-        b.removeAttribute('data-current');
-        b.style.setProperty('--p', '0');
-      }
+      var cur = (cycling || outlineOnly) && i === s;
+      if (cur !== b.hasAttribute('data-current')) { if (cur) b.setAttribute('data-current', ''); else b.removeAttribute('data-current'); }
+      if (cur) setP(b, cycling && s === v.L ? v.p.toFixed(3) : '0');
     });
   }
+  function setP(b, p) { if (b._p !== p) { b._p = p; b.style.setProperty('--p', p); } }
 
-  function running() { return !reduceMQ.matches && !frozen && onScreen && !document.hidden && !hovering; }
+  function running() { return !reduceMQ.matches && !frozen && onScreen && !document.hidden && (!hovering || speed > 0 || !!jump); }
   function schedule() { if (!raf && running()) raf = requestAnimationFrame(tick); }
   function tick(now) {
     raf = 0;
     if (!running()) { last = null; return; }
     var dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000);
     last = now;
+    speed += ((hovering ? 0 : 1) - speed) * (1 - Math.exp(-dt / 0.09));
+    if (hovering && speed < 0.01) speed = 0;
+    if (!hovering && speed > 0.995) speed = 1;
+    var adv = dt * speed;
     if (jump) {
       jump.t += dt;
       if (jump.t >= jump.dur) { pinTau = jump.endTau; pinLoops = 0; jump = null; }
     } else if (pinned >= 0) {
-      pinTau += dt;
+      pinTau += adv;
       if (pinTau >= DUR[pinned]) { pinTau -= DUR[pinned]; pinLoops++; }
     } else {
-      T += dt;
+      T += adv;
       if (T >= 100 * CYCLE) T -= 100 * CYCLE;
     }
     draw();
@@ -1018,7 +1044,7 @@
   });
 
   /* ------------------------------------------------------------------ pausing, resizing, theme, fonts */
-  canvas.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && hoverMQ.matches) { hovering = true; last = null; } });
+  canvas.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && hoverMQ.matches) { hovering = true; schedule(); } });
   canvas.addEventListener('pointerleave', function () { if (hovering) { hovering = false; schedule(); } });
   document.addEventListener('visibilitychange', function () { if (document.hidden) last = null; else schedule(); });
   if ('IntersectionObserver' in window) {
@@ -1030,8 +1056,14 @@
   function onReduceChange() { renderButtons(); draw(); schedule(); }
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', onReduceChange);
   else if (reduceMQ.addListener) reduceMQ.addListener(onReduceChange);
-  if ('ResizeObserver' in window) new ResizeObserver(function () { layout(); draw(); }).observe(canvas);
-  else window.addEventListener('resize', function () { layout(); draw(); });
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function (entries) {
+      var e = entries[entries.length - 1], d = e && e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0];
+      devW = d ? d.inlineSize : 0; devH = d ? d.blockSize : 0;
+      layout(); draw();
+    });
+    try { ro.observe(canvas, { box: 'device-pixel-content-box' }); } catch (err) { ro.observe(canvas); }
+  } else window.addEventListener('resize', function () { layout(); draw(); });
   if ('MutationObserver' in window) {
     new MutationObserver(function () { readColours(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
