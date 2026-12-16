@@ -5,15 +5,16 @@
      02 Child Safety    an ad plays on a children's video; a multimodal LLM checks a few frames and flags it
      03 Measurement     a search page where the AI Overview (with ads) pushes results below the first screen
      04 Networks        a phone crosses from one 5G cell to the next; its app state is already waiting there
-   At the end of each scene the camera zooms into one detail (one run, the search box, the phone's 5G icon,
-   the edge server), and that detail opens into the next scene, so the four loop forever.
+   Between scenes, one thing carries the story on, so the four loop forever: the camera zooms into one run, which
+   opens into scene 2; scene 2's search box, with its query, moves into place as scene 3's search box; scene 3's
+   phone shrinks into the phone on scene 4's map; and the camera zooms into scene 4's edge server, which opens into
+   scene 1.
 
    How it works
    - Every scene is a function of its own time (0 to DUR[i] seconds) that draws onto the canvas in a 440 x 330 design space.
-     A camera transform scales that space. During a zoom the next scene is drawn, at the scale of its "portal"
-     rectangle, on a second canvas and shown through a soft-edged oval that opens out from the portal; the oval covers
-     the whole frame by the end of the zoom, so the hand-off to the next scene is exact and the zoom is one
-     continuous picture rather than a cut.
+     A camera transform scales that space; in a zoom the next scene is drawn inside its "portal" rectangle, so the
+     zoom is one continuous picture rather than a cut. In a carried change (CARRY) the element is drawn on its own,
+     moving from its place in one scene to its place in the next, and ends exactly where the next scene draws it.
    - Any frame can be reproduced: add ?hero=2,6.5 to the page address to freeze topic 2 at 6.5 s
      (?hero=2,10 freezes it in the middle of the zoom into topic 3).
    - Drawing stops when the graphic is off screen and when the tab is hidden. While the mouse rests on it the clock
@@ -96,6 +97,7 @@
 
   /* ------------------------------------------------------------------ drawing helpers (design-space units) */
   var A = 1;                     // opacity of the scene being drawn (a scene fading in inside a portal is < 1)
+  var omit = null;               // 'search' or 'phone': the scenes leave that element out while it is carried to the next scene
   function al(a) { ctx.globalAlpha = cl(A * (a === undefined ? 1 : a)); }
   function shape(x, y, w, h, r) {
     r = Math.max(0, Math.min(r, w / 2, h / 2));
@@ -183,6 +185,14 @@
     ctx.fillStyle = col; al(a); ctx.fill();
   }
   function magnifier(x, y, r, col, a) { ring(x, y, r, col, a, 1.6); line(x + r * 0.75, y + r * 0.75, x + r * 1.6, y + r * 1.6, col, a, 1.6); }
+  // a search box; q = { s: text, col, a: text opacity, cur: cursor opacity, cw: width of the text before the cursor }
+  function searchBox(B, q, a) {
+    fill(B.x, B.y, B.w, B.h, B.r, P.inset, a); outline(B.x + 0.5, B.y + 0.5, B.w - 1, B.h - 1, B.r, P.border, a, 1);
+    magnifier(B.mx, B.my, B.mr, P.muted, a);
+    text(q.s, B.tx, B.ty, 13, 500, q.col, a * q.a);
+    if (q.cur > 0) { var cx = B.tx + (q.cw || 0) + 1.5; line(cx, B.ty - 11, cx, B.ty + 2, P.ink, a * q.cur, 1.3); }
+  }
+  function lerpBox(a, b, m) { var o = {}; for (var key in a) o[key] = lerp(a[key], b[key], m); return o; }
   function envelope(x, y, w, h, col, a) {
     outline(x, y, w, h, 2, col, a, 1.5);
     ctx.beginPath(); ctx.moveTo(x + 1, y + 1.5); ctx.lineTo(x + w / 2, y + h * 0.6); ctx.lineTo(x + w - 1, y + 1.5);
@@ -574,6 +584,15 @@
 
   /* ------------------------------------------------------------------ 02 Child Safety */
   var SAMPLED = [5, 19, 33], QUERY = 'best budget phone';
+  var SEARCH2 = { x: 118, y: 23, w: 206, h: 26, r: 13, mx: 132, my: 34.5, mr: 4.6, tx: 146, ty: 40.5 };
+  // what scene 2's search box shows at time t: the placeholder, then the query typed in, then a blinking cursor
+  function search2(t) {
+    var n = Math.floor(QUERY.length * ramp(t, 7.8, 8.9));
+    var q = n === 0 ? { s: 'Search', col: P.muted, a: 1 - ramp(t, 7.4, 7.6) } : { s: QUERY.slice(0, n), col: P.ink, a: 1 };
+    q.cur = t > 7.6 && (t < 8.9 || Math.floor(t * 2.4) % 2 === 0) ? 1 : 0;
+    q.cw = n ? textW(QUERY.slice(0, n), 13, 500) : 0;
+    return q;
+  }
   function scene2(t) {
     fill(0, 0, W0, H0, 0, P.bg);
     card(14, 14, 412, 302, 14);
@@ -581,15 +600,7 @@
     // app bar: logo, search box, avatar
     fill(28, 24, 24, 24, 7, P.ink);
     ctx.beginPath(); ctx.moveTo(37, 30); ctx.lineTo(46, 36); ctx.lineTo(37, 42); ctx.closePath(); ctx.fillStyle = P.paper; al(); ctx.fill();
-    fill(118, 23, 206, 26, 13, P.inset); outline(118.5, 23.5, 205, 25, 13, P.border, 1, 1);
-    magnifier(132, 34.5, 4.6, P.muted);
-    var n = Math.floor(QUERY.length * ramp(t, 7.8, 8.9));
-    if (n === 0) text('Search', 146, 40.5, 13, 500, P.muted, 1 - ramp(t, 7.4, 7.6));
-    else text(QUERY.slice(0, n), 146, 40.5, 13, 500, P.ink);
-    if (t > 7.6 && (t < 8.9 || Math.floor(t * 2.4) % 2 === 0)) {
-      var cx = 146 + (n ? textW(QUERY.slice(0, n), 13, 500) : 0) + 1.5;
-      line(cx, 29.5, cx, 42.5, P.ink, 1, 1.3);
-    }
+    if (omit !== 'search') searchBox(SEARCH2, search2(t), 1);
     dot(402, 36, 11, P.skel);
     line(14.5, 60, 425.5, 60, P.border, 1, 1);
 
@@ -679,6 +690,38 @@
   }
 
   /* ------------------------------------------------------------------ 03 Web and Platform Measurement */
+  var SEARCH3 = { x: 60, y: 20, w: 244, h: 20, r: 10, mx: 73, my: 29, mr: 4.2, tx: 86, ty: 34.5 };
+  var PHONE3 = { x: 330, y: 26, w: 98, h: 200, r: 18, sx: 334, sy: 30, sw: 90, sh: 192, sr: 14 };
+  // the inside of scene 3's phone screen (334, 30, 90 x 192), at opacity a
+  function phoneScreen(Hm, sp, a) {
+    var A0 = A, k; A = A0 * a;
+    text('9:41', 345, 45.5, 9, 500, P.ink, 1, 'left', true);
+    text('5G', 390, 45.5, 10, 700, P.ink);
+    for (k = 0; k < 3; k++) fill(405 + 3 * k, 42 - 2 * k, 2, 3 + 2 * k, 0.6, P.ink);
+    ctx.save(); shape(334, 30, 90, 192, 14); ctx.clip();
+    fill(340, 52, 78, 13, 6.5, P.inset);
+    fill(340, 70, 78, Hm, 8, P.soft); outline(340.5, 70.5, 77, Hm - 1, 8, P.softLine, 1, 1);
+    ctx.save(); shape(340, 70, 78, Hm, 8); ctx.clip();
+    sparkle(349, 80, 4, P.ink); bar(357, 77, 40, 6, P.ink, 0.7);
+    bar(346, 92, 66, 4, P.skel); bar(346, 100, 60, 4, P.skel); bar(346, 108, 50, 4, P.skel);
+    for (k = 0; k < 2; k++) { fill(346 + 34 * k, 124, 30, 34, 4, P.card, sp); fill(349 + 34 * k, 127, 24, 14, 3, P.skel2, sp); bar(349 + 34 * k, 146, 18, 4, P.ink, sp * 0.6); }
+    ctx.restore();
+    var rm = 70 + Hm + 10;
+    for (k = 0; k < 3; k++) { bar(340, rm + 34 * k, 60, 6, P.ink, 0.5); bar(340, rm + 34 * k + 12, 78, 4, P.skel); bar(340, rm + 34 * k + 20, 64, 4, P.skel); }
+    ctx.restore();
+    A = A0;
+  }
+  // a phone of geometry B (body, then screen) with the screen's content at opacity ca and the screen turning lime by la
+  function phoneMorph(B, ca, la, Hm, sp) {
+    fill(B.x, B.y, B.w, B.h, B.r, P.device);
+    if (la < 1) fill(B.sx, B.sy, B.sw, B.sh, B.sr, P.card);
+    if (la > 0) fill(B.sx, B.sy, B.sw, B.sh, B.sr, P.lime, la);
+    if (ca > 0.003) {
+      ctx.save(); ctx.translate(B.sx, B.sy); ctx.scale(B.sw / 90, B.sh / 192); ctx.translate(-334, -30);
+      phoneScreen(Hm, sp, ca);
+      ctx.restore();
+    }
+  }
   var QUERIES = ['best budget phone', 'how to boil an egg', 'flights to karachi', 'learn python', 'used cars lahore',
     'vitamin d foods', 'cheap laptops', 'weather today', 'tea or coffee', 'study tips', 'hiking shoes'];
   function scene3(t) {
@@ -698,9 +741,8 @@
     // desktop browser
     card(14, 14, 302, 302, 12);
     for (k = 0; k < 3; k++) dot(28 + 9 * k, 30, 3, P.skel);
-    fill(60, 20, 244, 20, 10, P.inset); outline(60.5, 20.5, 243, 19, 10, P.border, 1, 1);
-    magnifier(73, 29, 4.2, P.muted);
-    text(QUERIES[qi % QUERIES.length], 86, 34.5, 13, 500, P.ink);
+    var q3 = QUERIES[qi % QUERIES.length];
+    if (omit !== 'search') searchBox(SEARCH3, { s: q3, col: P.ink, a: 1, cur: 0 }, 1);
     ctx.save(); shape(14, 14, 302, 302, 12); ctx.clip();
     line(14, 48, 316, 48, P.border, 1, 1);
     var H = lerp(56, 168, grow) + jit, oy = 58;
@@ -737,33 +779,20 @@
     chip('First screen', 256, 236, 'ink', fa);
 
     // the same search on a phone: the Overview fills the whole first screen
-    fill(330, 26, 98, 200, 18, P.device);
-    fill(334, 30, 90, 192, 14, P.card);
-    text('9:41', 345, 45.5, 9, 500, P.ink, 1, 'left', true);
-    text('5G', 390, 45.5, 10, 700, P.ink);
-    for (k = 0; k < 3; k++) fill(405 + 3 * k, 42 - 2 * k, 2, 3 + 2 * k, 0.6, P.ink);
-    ctx.save(); shape(334, 30, 90, 192, 14); ctx.clip();
-    fill(340, 52, 78, 13, 6.5, P.inset);
     var Hm = lerp(40, 146, grow) + jit * 0.4;
-    fill(340, 70, 78, Hm, 8, P.soft); outline(340.5, 70.5, 77, Hm - 1, 8, P.softLine, 1, 1);
-    ctx.save(); shape(340, 70, 78, Hm, 8); ctx.clip();
-    sparkle(349, 80, 4, P.ink); bar(357, 77, 40, 6, P.ink, 0.7);
-    bar(346, 92, 66, 4, P.skel); bar(346, 100, 60, 4, P.skel); bar(346, 108, 50, 4, P.skel);
-    for (k = 0; k < 2; k++) { fill(346 + 34 * k, 124, 30, 34, 4, P.card, sp); fill(349 + 34 * k, 127, 24, 14, 3, P.skel2, sp); bar(349 + 34 * k, 146, 18, 4, P.ink, sp * 0.6); }
-    ctx.restore();
-    var rm = 70 + Hm + 10;
-    for (k = 0; k < 3; k++) { bar(340, rm + 34 * k, 60, 6, P.ink, 0.5); bar(340, rm + 34 * k + 12, 78, 4, P.skel); bar(340, rm + 34 * k + 20, 64, 4, P.skel); }
-    ctx.restore();
+    if (omit !== 'phone') { fill(330, 26, 98, 200, 18, P.device); fill(334, 30, 90, 192, 14, P.card); phoneScreen(Hm, sp, 1); }
 
     // how many searches the study ran
     var ca = ramp(t, 3.9, 4.3), cv = Math.round(1 + 10067 * eout(ramp(t, 4.0, 8.2)));
     text(cv.toLocaleString('en-US'), 379, 266, 22, 800, P.ink, ca, 'center', true);
     text('searches', 379, 286, 13, 500, P.muted, ca, 'center');
-    return {};
+    return { q: q3, Hm: Hm, sp: sp };
   }
 
   /* ------------------------------------------------------------------ 04 Networks and Affordable Access */
   var CELLS = [128, 314];
+  // scene 4's phone at time 0 (it starts moving at 0.8 s)
+  var PHONE4 = { x: 43, y: 81, w: 18, h: 30, r: 4, sx: 45.5, sy: 84, sw: 13, sh: 22, sr: 2 };
   function phoneX(t) { return lerp(52, 392, eio(ramp(t, 0.8, 7.4))); }
   function tower(x, yb, h) {
     line(x, yb - h, x - h * 0.28, yb, P.ink, 1, 2); line(x, yb - h, x + h * 0.28, yb, P.ink, 1, 2);
@@ -820,11 +849,10 @@
 
     // the phone travels along the road and hands over from one cell to the next
     var px = phoneX(t), py = 96, tx = px < 221 ? CELLS[0] : CELLS[1];
-    hiLine(px, py + 15, tx, 138, 1, 2);
+    if (omit !== 'phone') hiLine(px, py + 15, tx, 138, 1, 2);
     var hp = pulse(t, 4.0, 0.7);
     if (hp > 0) ring(px, py, 18 + 10 * hp, dark ? P.lime : '#0b0b0b', hp * 0.7, 1.5);
-    fill(px - 9, py - 15, 18, 30, 4, P.device);
-    fill(px - 6.5, py - 12, 13, 22, 2, P.lime);
+    if (omit !== 'phone') { fill(px - 9, py - 15, 18, 30, 4, P.device); fill(px - 6.5, py - 12, 13, 22, 2, P.lime); }
     chip('Instant handover', 222, 60, 'lime', win(t, 4.05, 6.3, 0.25), 0.85 + 0.15 * eout(ramp(t, 4.05, 4.3)));
 
     // an image reaches the phone heavily compressed, and arrives at full quality
@@ -849,7 +877,8 @@
     { label: 'Networks', name: 'Networks and Affordable Access', f: scene4,
       line: 'Edge apps that follow you across 5G cells, and images that cost less to send.' }
   ];
-  // where each scene's camera zooms in, in that scene's design space (4:3; the next scene fills it)
+  // where each scene's camera zooms in, in that scene's design space (4:3; the next scene fills it); scenes 2 and 3
+  // carry an element over instead (CARRY), so their entries are not used
   var PORTAL = [
     { x: 296, y: 137, w: 20 },             // one run in the wall of runs
     { x: 100, y: 10.5, w: 64 },             // the search box's magnifier
@@ -874,17 +903,68 @@
     if (canvas.width !== Wd || canvas.height !== Hd) { canvas.width = Wd; canvas.height = Hd; }
     base = Wd / W0;
   }
-  // a second canvas for the scene that opens during a zoom (it is masked to a soft oval, then drawn over the first)
-  var off = document.createElement ? document.createElement('canvas') : null;
-  var octx = off && off.getContext ? off.getContext('2d') : null;
-  var VEIL = 0.65;               // how far the scene being left fades back towards the page colour by the end of a zoom
   function useCamera(k, tx, ty) { ctx.setTransform(base * k, 0, 0, base * k, base * tx, base * ty); }
+  function cameraAbout(k, x, y) { useCamera(k, x * (1 - k), y * (1 - k)); }
 
-  // draw scene L at time tau, zoomed a fraction f of the way into its portal; the next scene sits in the portal at time 0
+  // Two changes carry one element across instead of zooming: scene 2's search box, with its query, becomes scene 3's
+  // search box, and scene 3's phone shrinks into the phone on scene 4's map. The element is drawn on its own, moving
+  // and reshaping from where it sits in one scene to where it sits in the next, while the rest of the old scene fades
+  // back and the new scene settles in around it. Scenes leave the element out while it is being carried (see omit).
+  var CARRY = [null, 'search', 'phone', null];
+  var off = document.createElement ? document.createElement('canvas') : null;     // the new scene, before it fades in
+  var octx = off && off.getContext ? off.getContext('2d') : null;
+  function centre(B) { return [B.x + B.w / 2, B.y + B.h / 2]; }
+  function carry(L, tau, m, kind) {
+    var from = kind === 'search' ? SEARCH2 : PHONE3, to = kind === 'search' ? SEARCH3 : PHONE4;
+    var a = centre(from), b = centre(to), G = lerpBox(from, to, m);
+    // the old scene leans in a little towards the element, and fades back to the page colour
+    omit = kind; A = 1;
+    cameraAbout(1 + 0.08 * m, a[0], a[1]);
+    ctx.save(); var r = TOPICS[L].f(tau) || {}; ctx.restore();
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.8 * eio(ramp(m, 0, 0.45));
+    ctx.fillStyle = P.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // the new scene, at its time 0, settles from slightly smaller around where the element lands
+    var na = eio(ramp(m, 0.3, 0.85)), kn = lerp(0.94, 1, m), next = TOPICS[(L + 1) % 4].f;
+    if (na > 0.003) {
+      if (octx) {
+        if (off.width !== canvas.width || off.height !== canvas.height) { off.width = canvas.width; off.height = canvas.height; }
+        var main = ctx; ctx = octx;
+        try {
+          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+          ctx.fillStyle = P.bg; ctx.fillRect(0, 0, off.width, off.height);
+          cameraAbout(kn, b[0], b[1]);
+          ctx.save(); next(0); ctx.restore();
+        } finally { ctx = main; }
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = na; ctx.drawImage(off, 0, 0);
+      } else {
+        cameraAbout(kn, b[0], b[1]); A = na;
+        ctx.save(); next(0); ctx.restore();
+        A = 1;
+      }
+    }
+    omit = null;
+    // the element itself, on top
+    useCamera(1, 0, 0);
+    if (kind === 'search') {
+      var q = search2(tau), cur = q.cur * (1 - ramp(m, 0, 0.25));
+      if (q.s === QUERIES[0] && q.col === P.ink) searchBox(G, { s: q.s, col: P.ink, a: 1, cur: cur, cw: q.cw }, 1);
+      else {      // (only on a topic-button jump that leaves scene 2 before the query is typed)
+        var mt = ramp(m, 0.15, 0.7);
+        searchBox(G, { s: q.s, col: q.col, a: q.a * (1 - mt), cur: cur, cw: q.cw }, 1);
+        text(QUERIES[0], G.tx, G.ty, 13, 500, P.ink, mt);
+      }
+    } else {
+      // its signal line to the first cell comes in with the map
+      hiLine(G.x + G.w / 2, G.y + G.h, CELLS[0], 138, na, 2);
+      phoneMorph(G, 1 - ramp(m, 0.2, 0.65), ramp(m, 0.5, 0.9), r.Hm === undefined ? 146 : r.Hm, r.sp === undefined ? 1 : r.sp);
+    }
+  }
+
   function render(L, tau, f, veil) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (CARRY[L] && f > 0) { carry(L, tau, f, CARRY[L]); finish(veil); return; }
     var Pt = PORTAL[L], S = W0 / Pt.w, k = Math.pow(S, f);
     var cx = S * Pt.x / (S - 1), cy = S * Pt.y / (S - 1);
     var tx = cx * (1 - k), ty = cy * (1 - k);
@@ -894,46 +974,28 @@
     var r = TOPICS[L].f(tau) || {};
     ctx.restore();
     if (f > 0) {        // the scene being left recedes as the next one opens
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = VEIL * eio(ramp(f, 0.1, 0.85));
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.72 * eio(ramp(f, 0.15, 0.75));
       ctx.fillStyle = P.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
-    var fade = eio(ramp(f, 0.04, 0.45));
+    var fade = eio(ramp(f, 0.12, 0.55));
     var na = Pt.live ? Math.max(r.portal || 0, fade) : fade;
     if (na > 0.003) {
-      var s = Pt.w / W0, main = ctx;
-      if (octx) {
-        // The next scene is drawn whole on a second canvas and shown through a soft oval that opens from the portal's
-        // centre. The oval is opaque across the whole frame by f = 1, so the hand-off to the next scene is exact.
-        if (off.width !== canvas.width || off.height !== canvas.height) { off.width = canvas.width; off.height = canvas.height; }
-        ctx = octx;
-        try {
-          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-          ctx.fillStyle = P.bg; ctx.fillRect(0, 0, off.width, off.height);     // page colour beyond the scene's own edges
-          useCamera(k * s, tx + k * Pt.x, ty + k * Pt.y);
-          A = 1;
-          ctx.save(); TOPICS[(L + 1) % 4].f(0); ctx.restore();
-          // the oval, in the portal's own units (half its width = 1, squashed to the 4:3 frame)
-          var hw = Pt.w / 2, inner = lerp(0.35, 1.5, f), soft = lerp(1, 0.05, f);
-          useCamera(k, tx, ty); ctx.translate(Pt.x + hw, Pt.y + hw * 0.75); ctx.scale(hw, hw * 0.75);
-          var g = ctx.createRadialGradient(0, 0, inner, 0, 0, inner + soft);
-          for (var gi = 0; gi <= 8; gi++) g.addColorStop(gi / 8, 'rgba(0,0,0,' + (1 - ess(gi / 8)).toFixed(4) + ')');
-          ctx.globalCompositeOperation = 'destination-in'; ctx.globalAlpha = 1;
-          ctx.fillStyle = g; ctx.fillRect(-500, -500, 1000, 1000);
-          ctx.globalCompositeOperation = 'source-over';
-        } finally { ctx = main; }
-        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = na; ctx.drawImage(off, 0, 0);
-      } else {            // no second canvas: the next scene opens in a rounded window instead
-        var ph = Pt.w * 0.75, rad = lerp(6, 12 / S, f);
-        useCamera(k, tx, ty);
-        ctx.save();
-        shape(Pt.x, Pt.y, Pt.w, ph, rad); ctx.clip();
-        useCamera(k * s, tx + k * Pt.x, ty + k * Pt.y);
-        A = na;
-        TOPICS[(L + 1) % 4].f(0);
-        ctx.restore();
-      }
+      var ph = Pt.w * 0.75, rad = lerp(6, 12 / S, f);   // ends at 12 px on screen, inside the window's own corners
+      useCamera(k, tx, ty);
+      ctx.save();
+      shape(Pt.x, Pt.y, Pt.w, ph, rad); ctx.clip();
+      var s = Pt.w / W0;
+      useCamera(k * s, tx + k * Pt.x, ty + k * Pt.y);
+      A = na;
+      TOPICS[(L + 1) % 4].f(0);
+      ctx.restore();
       A = 1;
+      useCamera(k, tx, ty);
+      outline(Pt.x + 0.25, Pt.y + 0.25, Pt.w - 0.5, ph - 0.5, rad, P.border, na * (1 - f), 0.8);
     }
+    finish(veil);
+  }
+  function finish(veil) {
     if (veil > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = veil; ctx.fillStyle = P.bg; ctx.fillRect(0, 0, canvas.width, canvas.height); }
     ctx.globalAlpha = 1;
   }
