@@ -10,8 +10,10 @@
 
    How it works
    - Every scene is a function of its own time (0 to DUR[i] seconds) that draws onto the canvas in a 440 x 330 design space.
-     A camera transform scales that space; the next scene is drawn inside its "portal" rectangle, so the zoom is
-     one continuous picture rather than a cut.
+     A camera transform scales that space. During a zoom the next scene is drawn, at the scale of its "portal"
+     rectangle, on a second canvas and shown through a soft-edged oval that opens out from the portal; the oval covers
+     the whole frame by the end of the zoom, so the hand-off to the next scene is exact and the zoom is one
+     continuous picture rather than a cut.
    - Any frame can be reproduced: add ?hero=2,6.5 to the page address to freeze topic 2 at 6.5 s
      (?hero=2,10 freezes it in the middle of the zoom into topic 3).
    - Drawing stops when the graphic is off screen and when the tab is hidden. While the mouse rests on it the clock
@@ -872,6 +874,10 @@
     if (canvas.width !== Wd || canvas.height !== Hd) { canvas.width = Wd; canvas.height = Hd; }
     base = Wd / W0;
   }
+  // a second canvas for the scene that opens during a zoom (it is masked to a soft oval, then drawn over the first)
+  var off = document.createElement ? document.createElement('canvas') : null;
+  var octx = off && off.getContext ? off.getContext('2d') : null;
+  var VEIL = 0.65;               // how far the scene being left fades back towards the page colour by the end of a zoom
   function useCamera(k, tx, ty) { ctx.setTransform(base * k, 0, 0, base * k, base * tx, base * ty); }
 
   // draw scene L at time tau, zoomed a fraction f of the way into its portal; the next scene sits in the portal at time 0
@@ -888,24 +894,45 @@
     var r = TOPICS[L].f(tau) || {};
     ctx.restore();
     if (f > 0) {        // the scene being left recedes as the next one opens
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.72 * eio(ramp(f, 0.15, 0.75));
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = VEIL * eio(ramp(f, 0.1, 0.85));
       ctx.fillStyle = P.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
-    var fade = eio(ramp(f, 0.12, 0.55));
+    var fade = eio(ramp(f, 0.04, 0.45));
     var na = Pt.live ? Math.max(r.portal || 0, fade) : fade;
     if (na > 0.003) {
-      var ph = Pt.w * 0.75, rad = lerp(6, 12 / S, f);   // ends at 12 px on screen, inside the window's own corners
-      useCamera(k, tx, ty);
-      ctx.save();
-      shape(Pt.x, Pt.y, Pt.w, ph, rad); ctx.clip();
-      var s = Pt.w / W0;
-      useCamera(k * s, tx + k * Pt.x, ty + k * Pt.y);
-      A = na;
-      TOPICS[(L + 1) % 4].f(0);
-      ctx.restore();
+      var s = Pt.w / W0, main = ctx;
+      if (octx) {
+        // The next scene is drawn whole on a second canvas and shown through a soft oval that opens from the portal's
+        // centre. The oval is opaque across the whole frame by f = 1, so the hand-off to the next scene is exact.
+        if (off.width !== canvas.width || off.height !== canvas.height) { off.width = canvas.width; off.height = canvas.height; }
+        ctx = octx;
+        try {
+          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = P.bg; ctx.fillRect(0, 0, off.width, off.height);     // page colour beyond the scene's own edges
+          useCamera(k * s, tx + k * Pt.x, ty + k * Pt.y);
+          A = 1;
+          ctx.save(); TOPICS[(L + 1) % 4].f(0); ctx.restore();
+          // the oval, in the portal's own units (half its width = 1, squashed to the 4:3 frame)
+          var hw = Pt.w / 2, inner = lerp(0.35, 1.5, f), soft = lerp(1, 0.05, f);
+          useCamera(k, tx, ty); ctx.translate(Pt.x + hw, Pt.y + hw * 0.75); ctx.scale(hw, hw * 0.75);
+          var g = ctx.createRadialGradient(0, 0, inner, 0, 0, inner + soft);
+          for (var gi = 0; gi <= 8; gi++) g.addColorStop(gi / 8, 'rgba(0,0,0,' + (1 - ess(gi / 8)).toFixed(4) + ')');
+          ctx.globalCompositeOperation = 'destination-in'; ctx.globalAlpha = 1;
+          ctx.fillStyle = g; ctx.fillRect(-500, -500, 1000, 1000);
+          ctx.globalCompositeOperation = 'source-over';
+        } finally { ctx = main; }
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = na; ctx.drawImage(off, 0, 0);
+      } else {            // no second canvas: the next scene opens in a rounded window instead
+        var ph = Pt.w * 0.75, rad = lerp(6, 12 / S, f);
+        useCamera(k, tx, ty);
+        ctx.save();
+        shape(Pt.x, Pt.y, Pt.w, ph, rad); ctx.clip();
+        useCamera(k * s, tx + k * Pt.x, ty + k * Pt.y);
+        A = na;
+        TOPICS[(L + 1) % 4].f(0);
+        ctx.restore();
+      }
       A = 1;
-      useCamera(k, tx, ty);
-      outline(Pt.x + 0.25, Pt.y + 0.25, Pt.w - 0.5, ph - 0.5, rad, P.border, na * (1 - f), 0.8);
     }
     if (veil > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = veil; ctx.fillStyle = P.bg; ctx.fillRect(0, 0, canvas.width, canvas.height); }
     ctx.globalAlpha = 1;
