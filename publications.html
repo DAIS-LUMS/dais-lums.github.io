@@ -77,14 +77,6 @@
           <h2>Under review</h2>
           <ol class="papers">
             <li>
-              <p class="paper-title">More Agents, Same Exposure: Measuring the Safety of Tool-Partitioned Agent Teams</p>
-              <p class="paper-meta"><em>ICLR 2027</em></p>
-              <details>
-                <summary>Summary</summary>
-                <p>Introduces safeMAS, a framework for testing whether splitting tools across a team of LLM agents limits the damage of an attack. Splitting the tools did not make an orchestrated team safer.</p>
-              </details>
-            </li>
-            <li>
               <p class="paper-title">Making Room for the Answer: A First Look at What Google's AI Overviews Advertise, Cite, and Displace</p>
               <p class="paper-meta"><em>ACM Internet Measurement Conference (IMC) 2027</em></p>
               <details>
@@ -115,15 +107,6 @@
                 <p>Decides when a group of LLMs should work together. After one model answers, it accepts confident answers and brings in other models only when that is likely to help, instead of querying every model on every question. It gains up to 10.7 percentage points on MedQA while using fewer models and tokens than always collaborating.</p>
               </details>
               <p class="paper-links"><a href="https://arxiv.org/abs/2609.26913">arXiv</a></p>
-            </li>
-            <li>
-              <p class="paper-title">Affix Cache for Diffusion Large Language Models</p>
-              <p class="paper-meta">Kaihua Liang, An Zhong, Xin Tan, Zafar Ayyub Qazi, Hong Xu, Jian Weng, Marco Canini · <em>arXiv preprint, 2026</em></p>
-              <details>
-                <summary>Summary</summary>
-                <p>Lets a diffusion language model reuse cached key-value states for shared pieces of context at any position in the input, recomputing only a small set of anchor tokens. It raises end-to-end throughput by up to 1.71 times and cuts peak cache memory by up to 45.8%.</p>
-              </details>
-              <p class="paper-links"><a href="https://arxiv.org/abs/2608.26140">arXiv</a></p>
             </li>
             <li>
               <p class="paper-title">From Crawled to Published: A Publisher-Controlled Web Architecture for an AI-Native Internet</p>
@@ -157,6 +140,23 @@
                 <p>A multimodal LLM pipeline that judges whether a YouTube thumbnail misleads viewers, tested on 2,843 videos from eight countries against both open-weight and proprietary models.</p>
               </details>
               <p class="paper-links"><a href="https://arxiv.org/abs/2607.23739">arXiv</a><a href="https://arxiv.org/abs/2509.04714">arXiv (earlier version)</a></p>
+            </li>
+            <li>
+              <p class="paper-title">More Agents, Same Exposure: Measuring the Safety of Tool-Partitioned Agent Teams</p>
+              <p class="paper-meta">Ilies Benhabbour, Muhammad Muneeb Pervez, Zafar Ayyub Qazi, Marco Canini · <em>International Conference on Learning Representations (ICLR) 2027</em>, to appear</p>
+              <details>
+                <summary>Summary</summary>
+                <p>Introduces safeMAS, a framework for testing whether splitting tools across a team of LLM agents limits the damage of an attack. Splitting the tools did not make an orchestrated team safer.</p>
+              </details>
+            </li>
+            <li>
+              <p class="paper-title">Affix Cache for Diffusion Large Language Models</p>
+              <p class="paper-meta">Kaihua Liang, An Zhong, Xin Tan, Zafar Ayyub Qazi, Hong Xu, Jian Weng, Marco Canini · <em>International Conference on Learning Representations (ICLR) 2027</em>, to appear</p>
+              <details>
+                <summary>Summary</summary>
+                <p>Lets a diffusion language model reuse cached key-value states for shared pieces of context at any position in the input, recomputing only a small set of anchor tokens. It raises end-to-end throughput by up to 1.71 times and cuts peak cache memory by up to 45.8%.</p>
+              </details>
+              <p class="paper-links"><a href="https://arxiv.org/abs/2608.26140">arXiv</a></p>
             </li>
           </ol>
         </div>
@@ -202,7 +202,7 @@
             </li>
             <li>
               <p class="paper-title">Efficient and Adaptable Detection of Malicious LLM Prompts via Bootstrap Aggregation</p>
-              <p class="paper-meta">Shayan Ali Hassan, Zaeem Mohtashim Khan, Tao Ni, Zafar Ayyub Qazi, Marco Canini · <em>OSDI 2026 (poster)</em>. An extended version is under review at ICLR 2027.</p>
+              <p class="paper-meta">Shayan Ali Hassan, Zaeem Mohtashim Khan, Tao Ni, Zafar Ayyub Qazi, Marco Canini · <em>OSDI 2026 (poster)</em></p>
               <details>
                 <summary>Summary</summary>
                 <p>BAGEL is an ensemble of small classifiers that detects malicious prompts at a fraction of the cost of large LLM guardrails, and absorbs a new attack family with a single fine-tune.</p>
