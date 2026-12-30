@@ -1,4 +1,4 @@
-# Everyone in the lab, past and present. The order here is the order on the People and Alumni pages.
+# Everyone in the lab, past and present. Current members appear in the order they have here.
 #
 #   id             a short name that never changes; publications.yml uses it to link an author to a person.
 #                  For current members it is also their folder: people/<id>/
@@ -15,8 +15,7 @@
 #   batch          the year they graduated from LUMS (their latest LUMS degree, if they have more than one)
 #                  Leave it out for someone who was not a LUMS student; they go in their own group at the end.
 #   now            where they went next
-#                  The list is ordered by batch, newest first. Within a batch it is by placement: top CS programs
-#                  first (PhD before MS within a school), then other schools, then jobs.
+#                  The Alumni page sorts by batch, newest first, and then by name, so the order here does not matter.
 #
 # This repository is public. Only add what may appear on the website.
 
@@ -141,74 +140,74 @@
 # ---------- Alumni ----------
 
 # Batch of 2026
-- {id: namwar, name: Namwar Ahmad Rauf, status: alumni, batch: 2026, now: PhD student at Columbia University}
-- {id: muiz-farhan, name: Muhammad Muiz Farhan, status: alumni, batch: 2026, now: PhD student at Georgia Institute of Technology}
-- {id: faheem, name: Faheem Shehzad, status: alumni, batch: 2026, now: PhD student at Duke University}
 - {id: eman-nabeel, name: Eman Nabeel, status: alumni, batch: 2026, now: PhD student at UC Irvine}
+- {id: faheem, name: Faheem Shehzad, status: alumni, batch: 2026, now: PhD student at Duke University}
+- {id: muiz-farhan, name: Muhammad Muiz Farhan, status: alumni, batch: 2026, now: PhD student at Georgia Institute of Technology}
+- {id: namwar, name: Namwar Ahmad Rauf, status: alumni, batch: 2026, now: PhD student at Columbia University}
 
 # Batch of 2025
-- {id: hafsa-akbar, name: Hafsa Akbar, status: alumni, batch: 2025, now: MS student at MIT}
-- {id: hamna-shafqat, name: Hamna Shafqat, status: alumni, batch: 2025, now: PhD student at Carnegie Mellon University}
 - {id: ghani, name: Abdullah Ghani, status: alumni, batch: 2025, now: MS student at University of Cambridge}
 - {id: ayain-fida-rana, name: Ayain Fida Rana, status: alumni, batch: 2025, now: MPhil student at University of Cambridge}
 - {id: danish-athar, name: Danish Athar, status: alumni, batch: 2025, now: PhD student at Purdue University}
-- {id: wajiha, name: Wajiha Naveed, status: alumni, batch: 2025, now: PhD student at Duke University}
-- {id: taha-cheema, name: Taha Cheema, status: alumni, batch: 2025, now: MS student at University of Waterloo}
-- {id: hamza-elahi, name: Sheikh Hamza Elahi Sodana, status: alumni, batch: 2025, now: PhD student at University of Arizona}
 - {id: danish-humair, name: Danish Humair, status: alumni, batch: 2025, now: MS student at University of Texas at Dallas}
+- {id: hafsa-akbar, name: Hafsa Akbar, status: alumni, batch: 2025, now: MS student at MIT}
+- {id: hamna-shafqat, name: Hamna Shafqat, status: alumni, batch: 2025, now: PhD student at Carnegie Mellon University}
 - {id: shayan-ali-hassan, name: Shayan Ali Hassan, status: alumni, batch: 2025, now: MS student at KAUST}
+- {id: hamza-elahi, name: Sheikh Hamza Elahi Sodana, status: alumni, batch: 2025, now: PhD student at University of Arizona}
+- {id: taha-cheema, name: Taha Cheema, status: alumni, batch: 2025, now: MS student at University of Waterloo}
+- {id: wajiha, name: Wajiha Naveed, status: alumni, batch: 2025, now: PhD student at Duke University}
 
 # Batch of 2024
-- {id: emaan-bilal, name: Emaan Bilal, status: alumni, batch: 2024, now: MS student at MIT}
 - {id: emaan-atique, name: Emaan Atique, status: alumni, batch: 2024, now: PhD student at University of Illinois Urbana-Champaign}
-- {id: saad-sher-alam, name: Saad Sher Alam, status: alumni, batch: 2024, now: MS student at University of Illinois Urbana-Champaign}
-- {id: muhammad-ahmed, name: Muhammad Ahmed, status: alumni, batch: 2024, now: PhD student at Cornell University}
-- {id: nida-tanveer, name: Nida Tanveer, status: alumni, batch: 2024, now: PhD student at University of Wisconsin-Madison}
-- {id: shazer-ali, name: Shazer Ali, status: alumni, batch: 2024, now: PhD student at UT Austin}
-- {id: jazlan, name: Muhammad Jazlan, status: alumni, batch: 2024, now: PhD student at UC Davis}
+- {id: emaan-bilal, name: Emaan Bilal, status: alumni, batch: 2024, now: MS student at MIT}
 - {id: hamza-khawaja, name: Hamza Khawaja, status: alumni, batch: 2024, now: PhD student at Stony Brook University}
+- {id: muhammad-ahmed, name: Muhammad Ahmed, status: alumni, batch: 2024, now: PhD student at Cornell University}
+- {id: jazlan, name: Muhammad Jazlan, status: alumni, batch: 2024, now: PhD student at UC Davis}
+- {id: nida-tanveer, name: Nida Tanveer, status: alumni, batch: 2024, now: PhD student at University of Wisconsin-Madison}
+- {id: saad-sher-alam, name: Saad Sher Alam, status: alumni, batch: 2024, now: MS student at University of Illinois Urbana-Champaign}
+- {id: shazer-ali, name: Shazer Ali, status: alumni, batch: 2024, now: PhD student at UT Austin}
 
 # Batch of 2023
+- {id: faaiq-bilal, name: Faaiq Bilal, status: alumni, batch: 2023, now: PhD student at University of Minnesota}
+- {id: haseeb-ahmed, name: Haseeb Ahmed, status: alumni, batch: 2023, now: MS student at University of Waterloo}
+- {id: mukhtiar-ahmad, name: Mukhtiar Ahmad, status: alumni, batch: 2023, now: Research Scientist at KAUST}
+- {id: mutahar-ali, name: Mutahar Ali, status: alumni, batch: 2023, now: PhD student at UC Irvine}
 - {id: rumaisa, name: Rumaisa Habib, status: alumni, batch: 2023, now: PhD student at Stanford University}
 - {id: sarah-tanveer, name: Sarah Tanveer, status: alumni, batch: 2023, now: PhD student at University of Wisconsin-Madison}
-- {id: mutahar-ali, name: Mutahar Ali, status: alumni, batch: 2023, now: PhD student at UC Irvine}
-- {id: haseeb-ahmed, name: Haseeb Ahmed, status: alumni, batch: 2023, now: MS student at University of Waterloo}
-- {id: faaiq-bilal, name: Faaiq Bilal, status: alumni, batch: 2023, now: PhD student at University of Minnesota}
-- {id: mukhtiar-ahmad, name: Mukhtiar Ahmad, status: alumni, batch: 2023, now: Research Scientist at KAUST}
 
 # Batch of 2022
-- {id: taimoor-tariq, name: Taimoor Tariq, status: alumni, batch: 2022, now: PhD student at University of Illinois Urbana-Champaign}
-- {id: talha-waheed, name: Talha Waheed, status: alumni, batch: 2022, now: PhD student at University of Illinois Urbana-Champaign}
-- {id: talal-touseef, name: Talal Touseef, status: alumni, batch: 2022, now: MS student at University of Illinois Urbana-Champaign}
+- {id: adnan-abbas, name: Adnan Abbas, status: alumni, batch: 2022, now: PhD student at Virginia Tech}
 - {id: anna-mazhar, name: Anna Mazhar, status: alumni, batch: 2022, now: PhD student at Cornell University}
 - {id: mashal-abbas, name: Mashal Abbas, status: alumni, batch: 2022, now: MS student at University of Waterloo}
-- {id: adnan-abbas, name: Adnan Abbas, status: alumni, batch: 2022, now: PhD student at Virginia Tech}
+- {id: taimoor-tariq, name: Taimoor Tariq, status: alumni, batch: 2022, now: PhD student at University of Illinois Urbana-Champaign}
+- {id: talal-touseef, name: Talal Touseef, status: alumni, batch: 2022, now: MS student at University of Illinois Urbana-Champaign}
+- {id: talha-waheed, name: Talha Waheed, status: alumni, batch: 2022, now: PhD student at University of Illinois Urbana-Champaign}
 - {id: vafa-batool, name: Vafa Batool, status: alumni, batch: 2022, now: PhD student at Dartmouth}
 
 # Batch of 2021
-- {id: muhammad-abdullah, name: Muhammad Abdullah, status: alumni, batch: 2021, now: PhD student at EPFL}
 - {id: maleeha-masood, name: Maleeha Masood, status: alumni, batch: 2021, now: PhD student at University of Illinois Urbana-Champaign}
+- {id: muhammad-abdullah, name: Muhammad Abdullah, status: alumni, batch: 2021, now: PhD student at EPFL}
 - {id: nawazish, name: Syed Ali Nawazish, status: alumni, batch: 2021, now: PhD student at University of Utah}
 - {id: wasiq-qasmi, name: Wasiq Qasmi, status: alumni, batch: 2021, now: Software Engineer at Educative}
 
 # Batch of 2020
-- {id: ammar-tahir, name: Ammar Tahir, status: alumni, batch: 2020, now: PhD student at University of Illinois Urbana-Champaign}
-- {id: abrar-tariq, name: Abrar Tariq, status: alumni, batch: 2020, now: PhD student at University of Illinois Chicago}
-- {id: azam-ikram, name: Azam Ikram, status: alumni, batch: 2020, now: PhD student at Purdue University}
-- {id: ahmed-hassan, name: Ahmed Hassan, status: alumni, batch: 2020, now: PhD student at University of Southern California}
 - {id: abdul-manan, name: Abdul Manan, status: alumni, batch: 2020, now: PhD student at Brown University}
-- {id: basit-iqbal-awan, name: Muhammad Basit Iqbal Awan, status: alumni, batch: 2020, now: PhD student at University of Utah}
+- {id: abrar-tariq, name: Abrar Tariq, status: alumni, batch: 2020, now: PhD student at University of Illinois Chicago}
 - {id: ahmed-faraz, name: Ahmed Faraz, status: alumni, batch: 2020, now: PhD student at Virginia Tech}
+- {id: ahmed-hassan, name: Ahmed Hassan, status: alumni, batch: 2020, now: PhD student at University of Southern California}
+- {id: ammar-tahir, name: Ammar Tahir, status: alumni, batch: 2020, now: PhD student at University of Illinois Urbana-Champaign}
+- {id: azam-ikram, name: Azam Ikram, status: alumni, batch: 2020, now: PhD student at Purdue University}
+- {id: basit-iqbal-awan, name: Muhammad Basit Iqbal Awan, status: alumni, batch: 2020, now: PhD student at University of Utah}
 
 # Batch of 2019
+- {id: arsalan-jumani, name: Arsalan Jumani, status: alumni, batch: 2019, now: Senior Software Engineer at Apple}
 - {id: fizza-zafar, name: Fizza Zafar, status: alumni, batch: 2019, now: MS student at ETH Zurich}
+- {id: ghulam-murtaza, name: Ghulam Murtaza, status: alumni, batch: 2019, now: PhD student at Brown University}
 - {id: osama-khurshid, name: Osama Khurshid, status: alumni, batch: 2019, now: MS student at Georgia Institute of Technology}
 - {id: salman-munaf, name: Salman Munaf, status: alumni, batch: 2019, now: MS student at University of Wisconsin-Madison}
 - {id: syed-usman-jafri, name: Syed Usman Jafri, status: alumni, batch: 2019, now: PhD student at Purdue University}
-- {id: ghulam-murtaza, name: Ghulam Murtaza, status: alumni, batch: 2019, now: PhD student at Brown University}
-- {id: arsalan-jumani, name: Arsalan Jumani, status: alumni, batch: 2019, now: Senior Software Engineer at Apple}
 
 # Not LUMS students (researchers and teaching fellows), so no batch
 - {id: ehsan-latif, name: Ehsan Latif, status: alumni, now: PhD student at University of Georgia}
-- {id: shizza, name: Shizza Asher, status: alumni, now: Teaching Fellow at LUMS}
 - {id: haleema-jamil, name: Haleema Jamil, status: alumni, now: Teaching Fellow at LUMS}
+- {id: shizza, name: Shizza Asher, status: alumni, now: Teaching Fellow at LUMS}
