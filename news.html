@@ -14,120 +14,18 @@ description: >-
 
     <section class="section">
       <div class="wrap">
-        <!-- Add new items at the top -->
+        {%- comment -%} The news is in _data/news.yml, sorted here by date; the newest three also show on the home page. {%- endcomment -%}
+        {%- assign days = site.data.news | group_by: "date" | sort: "name" | reverse %}
         <ul class="news">
+{%- for d in days %}{% for n in d.items %}
           <li>
-            <time datetime="2026-12">Dec 2026</time>
+            <time datetime="{{ n.date | append: "" | slice: 0, 7 }}">{{ n.date | append: "" | slice: 0, 7 | append: "-01" | date: "%b %Y" }}</time>
             <article>
-              <h2>Two papers accepted at ICLR 2027</h2>
-              <p>"More Agents, Same Exposure: Measuring the Safety of Tool-Partitioned Agent Teams" and "Affix Cache for Diffusion Large Language Models" were accepted to the main conference of the International Conference on Learning Representations (ICLR) 2027. <a href="https://arxiv.org/abs/2608.26140">Read the Affix Cache paper</a>.</p>
+              <h2>{{ n.title }}</h2>
+              <p>{{ n.text }}</p>
             </article>
           </li>
-          <li>
-            <time datetime="2026-11">Nov 2026</time>
-            <article>
-              <h2>Our lab website is online</h2>
-              <p>This is the new home of the Distributed and AI Systems Lab. Research, people, and publications will be updated here.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2026-10">Oct 2026</time>
-            <article>
-              <h2>Router-geolocation paper at NewGeo 2026</h2>
-              <p>"Leveraging Large Language Models to Locate Routers: Using LLMs for Parsing rDNS Hostnames" appears at the NewGeo 2026 workshop in Karlsruhe, Germany, on October 12. It was written with collaborators at Purdue, Savoie-Mont Blanc, Paris 8, and RIPE NCC. <a href="https://newgeo-workshop.github.io/papers/athar2026leveraging.pdf">Read the paper</a>.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2026-09">Sep 2026</time>
-            <article>
-              <h2>Dr. Zafar Ayyub Qazi completes his visit at KAUST</h2>
-              <p>Dr. Qazi, the lab's director, spent the 2025-26 academic year at KAUST as a Visiting Associate Professor, on sabbatical from LUMS. Joint work with KAUST collaborators over the year includes <a href="research.html#agentic-ai">AISTRAL</a>, a publisher-controlled web architecture for AI search, and a <a href="research.html#web-and-platform-measurement">study of how AI search agents treat the Web's rules</a>.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2026-07">Jul 2026</time>
-            <article>
-              <h2>Paper accepted at ICWSM 2027</h2>
-              <p>"Separating Clicks from Baits: Using Large Language Models to Detect Misleading YouTube Thumbnails" was accepted at the AAAI International Conference on Web and Social Media (ICWSM) 2027. <a href="https://arxiv.org/abs/2607.23739">Read the paper</a>.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2026-07">Jul 2026</time>
-            <article>
-              <h2>Poster at OSDI 2026</h2>
-              <p>"Efficient and Adaptable Detection of Malicious LLM Prompts via Bootstrap Aggregation", joint work with collaborators at KAUST, was presented at the OSDI 2026 poster session in Seattle.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2026-05">May 2026</time>
-            <article>
-              <h2>Paper at ACM CAIS 2026</h2>
-              <p>"Peeking Under the Hood of Multi-Agent Systems", which introduces the MAESTRO evaluation platform, appears at the ACM Conference on AI and Agentic Systems (CAIS) 2026, with collaborators at KAUST.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2026-05">May 2026</time>
-            <article>
-              <h2>Poster at NSDI 2026</h2>
-              <p>"Toward an AI-Native Internet", early work on how AI agents retrieve from the Web, was presented at the NSDI 2026 poster session with collaborators at KAUST.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2026-02">Feb 2026</time>
-            <article>
-              <h2>Paper accepted at Scientific Reports</h2>
-              <p>Our paper on Dunning-Kruger-like effects in large language models doing multilingual fact-checking was accepted at Scientific Reports, a Nature Portfolio journal.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2026-01">Jan 2026</time>
-            <article>
-              <h2>Child-safety paper accepted at The Web Conference</h2>
-              <p>"Safeguarding Children at Scale: Cost-Effective Multimodal LLM Detection of Inappropriate YouTube Advertising" was accepted at The Web Conference 2026, in the Web4Good track.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2025-12">Dec 2025</time>
-            <article>
-              <h2>Paper at ACM/IEEE SEC 2025</h2>
-              <p>"Warping the Edge: Enabling Instant Mobility for Stateful Applications over 5G and Beyond" appears at the ACM/IEEE Symposium on Edge Computing (SEC) 2025 in Arlington, Virginia.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2025-12">Dec 2025</time>
-            <article>
-              <h2>Best Paper at AINTEC 2025</h2>
-              <p>Our paper on the evolving Internet relationship between India and Bangladesh won the Best Paper Award at AINTEC 2025, written with collaborators at GEODE and RIPE NCC.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2025-07">Jul 2025</time>
-            <article>
-              <h2>Dr. Zafar Ayyub Qazi joins KAUST as a Visiting Associate Professor</h2>
-              <p>Dr. Qazi, the lab's director, joined KAUST as a Visiting Associate Professor for the 2025-26 academic year, on sabbatical from LUMS.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2025-06">Jun 2025</time>
-            <article>
-              <h2>Safe Online grant awarded</h2>
-              <p>The lab was awarded a Safe Online grant to tackle the challenge of identifying and filtering harmful ad content on children's video content.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2025-06">Jun 2025</time>
-            <article>
-              <h2>Paper accepted at ECML PKDD 2025</h2>
-              <p>Our work on quality-preserving extreme image compression with diffusion models was accepted at ECML PKDD 2025.</p>
-            </article>
-          </li>
-          <li>
-            <time datetime="2025-04">Apr 2025</time>
-            <article>
-              <h2>Dr. Qazi granted tenure</h2>
-              <p>Dr. Zafar Ayyub Qazi was granted tenure and promoted to Associate Professor.</p>
-            </article>
-          </li>
+{%- endfor %}{% endfor %}
         </ul>
       </div>
     </section>

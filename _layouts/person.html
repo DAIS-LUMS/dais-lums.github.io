@@ -52,7 +52,11 @@ layout: default
           <h2>Projects with Dr. Zafar Qazi</h2>
 {%- if h.projects %}
           <ul class="papers">
-{%- for project in h.projects %}{% include project.html id=project.paper note=project.note %}{% endfor %}
+{%- for project in h.projects %}
+            <li>
+{%- include project.html id=project.paper note=project.note %}
+            </li>
+{%- endfor %}
           </ul>
 {%- elsif h.projects_note %}
           <p class="paper-desc">{{ h.projects_note }}</p>

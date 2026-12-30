@@ -111,47 +111,44 @@ head_extra:
     <!-- ============ Latest ============ -->
     <section class="section">
       <div class="wrap columns">
-        <!-- Keep this short: copy the newest items from news.html -->
+        {%- comment -%} The newest three items in _data/news.yml, by date {%- endcomment -%}
+        {%- assign days = site.data.news | group_by: "date" | sort: "name" | reverse -%}
+        {%- assign count = 0 %}
         <div>
           <div class="section-head">
             <h2>Latest news</h2>
             <a href="news.html">All news →</a>
           </div>
           <ul class="brief">
+{%- for d in days %}{% for n in d.items %}{% if count < 3 %}{% assign count = count | plus: 1 %}
             <li>
-              <time datetime="2026-12">Dec 2026</time>
-              <p>Two of our papers were accepted at ICLR 2027.</p>
+              <time datetime="{{ n.date | append: "" | slice: 0, 7 }}">{{ n.date | append: "" | slice: 0, 7 | append: "-01" | date: "%b %Y" }}</time>
+              <p>{{ n.short | default: n.title }}</p>
             </li>
-            <li>
-              <time datetime="2026-11">Nov 2026</time>
-              <p>Our lab website is online.</p>
-            </li>
-            <li>
-              <time datetime="2026-10">Oct 2026</time>
-              <p>Our paper on locating routers with LLMs appears at the NewGeo 2026 workshop.</p>
-            </li>
+{%- endif %}{% endfor %}{% endfor %}
           </ul>
         </div>
 
-        <!-- Keep this short: copy the newest papers from publications.html -->
+        {%- comment -%}
+          The first three published papers in _data/publications.yml. Shows the first author, and the second one too if
+          they are in _data/people.yml.
+        {%- endcomment %}
         <div>
           <div class="section-head">
             <h2>Recent papers</h2>
             <a href="publications.html">All papers →</a>
           </div>
           <ul class="brief">
+{%- assign published = site.data.publications | where_exp: "p", "p.status == nil" -%}
+{%- for p in published limit: 3 %}
+{%- assign url = p.links[0].url -%}
+{%- assign shown = 1 -%}
+{%- if p.authors[1].person -%}{%- assign shown = 2 -%}{%- endif %}
             <li>
-              <p class="paper-title">More Agents, Same Exposure: Measuring the Safety of Tool-Partitioned Agent Teams</p>
-              <p class="paper-meta">Ilies Benhabbour, Muhammad Muneeb Pervez et al. · <em>ICLR 2027</em></p>
+              <p class="paper-title">{% if url %}<a href="{{ url | escape }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+              <p class="paper-meta">{% for a in p.authors limit: shown %}{{ a.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if p.authors.size > shown %} et al.{% endif %} · <em>{{ p.short_venue | default: p.venue }}</em></p>
             </li>
-            <li>
-              <p class="paper-title"><a href="https://arxiv.org/abs/2608.26140">Affix Cache for Diffusion Large Language Models</a></p>
-              <p class="paper-meta">Kaihua Liang et al. · <em>ICLR 2027</em></p>
-            </li>
-            <li>
-              <p class="paper-title"><a href="https://newgeo-workshop.github.io/papers/athar2026leveraging.pdf">Leveraging Large Language Models to Locate Routers: Using LLMs for Parsing rDNS Hostnames</a></p>
-              <p class="paper-meta">Danish Athar, Muhammad Abdullah et al. · <em>NewGeo 2026 workshop</em></p>
-            </li>
+{%- endfor %}
           </ul>
         </div>
       </div>
