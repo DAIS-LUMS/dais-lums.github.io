@@ -5,6 +5,7 @@
 #                  Ongoing projects are not shown on the Publications page, only on the pages of the people
 #                  who list them in people.yml. They need just an id, title, status and summary.
 #   year           the year heading a published paper goes under
+#                  Every entry needs a status or a year, or it will not show up anywhere on the Publications page.
 #   authors        name is printed as it is on the paper; person is the id in people.yml, if there is one;
 #                  equal marks equal contribution
 #   venue          printed in italics; venue_note is printed right after it
