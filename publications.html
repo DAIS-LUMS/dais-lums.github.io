@@ -12,7 +12,7 @@ description: >-
 {%- comment -%}
   This page is built from _data/publications.yml: add or edit papers there, not here.
   Sections with no papers are left out, and a new year gets its own section and link by itself.
-  Ongoing projects (status: ongoing) are not shown.
+  Within a year, papers are sorted by their date. Ongoing projects (status: ongoing) are not shown.
 {%- endcomment -%}
 {%- assign papers = site.data.publications -%}
 {%- assign under_review = papers | where: "status", "under-review" -%}
@@ -52,7 +52,8 @@ description: >-
         <div class="year" id="y{{ y.name }}">
           <h2>{{ y.name }}</h2>
           <ol class="papers">
-            {%- for paper in y.items %}{% include paper.html paper=paper %}{% endfor %}
+            {%- assign months = y.items | group_by: "date" | sort: "name" | reverse -%}
+            {%- for m in months %}{% for paper in m.items %}{% include paper.html paper=paper %}{% endfor %}{% endfor %}
           </ol>
         </div>
 {% endfor %}

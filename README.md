@@ -94,13 +94,14 @@ shows the newest three. The site shows only the month and year; use `01` if you 
 
 ### A paper
 
-Add it to `_data/publications.yml`, above the older papers of the same kind. The home page shows the
-first three published papers in the file.
+Add it to `_data/publications.yml`. Published papers are sorted by `date`, newest first, on the Publications
+page and the home page, and the home page shows the newest three.
 
 ```yaml
 - id: example-paper
   title: "Example Paper: What a New Entry Looks Like"
   year: 2027
+  date: 2027-01
   authors:
     - {name: First Author, person: umar, equal: true}
     - {name: Second Author, equal: true}
@@ -112,13 +113,15 @@ first three published papers in the file.
     One or two sentences from the abstract.
 ```
 
+- `year` is the heading the paper goes under, usually the year of the conference. `date` is the year and month it
+  was accepted, or came out; it is only used for sorting.
 - `person` is the author's id in `people.yml`, if they are in it. `equal` marks equal contribution.
-- **Preprint:** write `status: preprint` instead of the year.
-- **Under review:** write `status: under-review` instead of the year, and leave out the authors.
+- **Preprint:** write `status: preprint` instead of the year and date.
+- **Under review:** write `status: under-review` instead of the year and date, and leave out the authors.
 - **Ongoing project:** it needs only an id, a title, `status: ongoing` and a summary. It does not
   appear on the Publications page, only on the pages of the people who list it.
-- **When a paper is accepted:** replace `status` with `year`, add the authors, venue and links, and move
-  the entry up to its year. Everything that refers to its id updates by itself.
+- **When a paper is accepted:** replace `status` with `year` and `date`, and add the authors, venue and
+  links. Everything that refers to its id updates by itself.
 
 To show the paper on someone's page, add its id to their `projects` in `people.yml`. To show it on the
 Research page, add this line under an area in `research.html`:

@@ -1,5 +1,6 @@
-# Every paper and ongoing project once. The order here is the order on the Publications page (newest first).
-# The first three published papers here are also the "Recent papers" on the home page.
+# Every paper and ongoing project once. Published papers are sorted by date, newest first, so they can go anywhere
+# here; the newest three are also the "Recent papers" on the home page. Papers under review and preprints show in
+# the order they have here.
 #
 #   id             a short name that never changes; people.yml uses it to list someone's papers
 #   status         ongoing, under-review or preprint; leave it out for a published paper.
@@ -7,6 +8,9 @@
 #                  who list them in people.yml. They need just an id, title, status and summary.
 #   year           the year heading a published paper goes under
 #                  Every entry needs a status or a year, or it will not show up anywhere on the Publications page.
+#   date           year-month, such as 2026-12: when a published paper was accepted, or came out. It is only for sorting
+#                  and is not shown. It can differ from the year: ICLR 2027 papers were accepted in 2026-12.
+#                  Without a date, a paper goes last in its year and is not one of the home page's recent papers.
 #   authors        name is printed as it is on the paper; person is the id in people.yml, if there is one;
 #                  equal marks equal contribution
 #   venue          printed in italics; venue_note is printed right after it
@@ -154,6 +158,7 @@
 - id: clicks-from-baits
   title: "Separating Clicks from Baits: Using Large Language Models to Detect Misleading YouTube Thumbnails"
   year: 2027
+  date: 2026-07
   authors:
     - {name: Wajiha Naveed, person: wajiha}
     - {name: Muhammad Muneeb Pervez, person: muneeb, equal: true}
@@ -173,6 +178,7 @@
 - id: safemas
   title: "More Agents, Same Exposure: Measuring the Safety of Tool-Partitioned Agent Teams"
   year: 2027
+  date: 2026-12
   authors:
     - {name: Ilies Benhabbour}
     - {name: Muhammad Muneeb Pervez, person: muneeb}
@@ -189,6 +195,7 @@
 - id: affix-cache
   title: "Affix Cache for Diffusion Large Language Models"
   year: 2027
+  date: 2026-12
   authors:
     - {name: Kaihua Liang}
     - {name: An Zhong}
@@ -213,6 +220,7 @@
 - id: l4r-locating-routers
   title: "Leveraging Large Language Models to Locate Routers: Using LLMs for Parsing rDNS Hostnames"
   year: 2026
+  date: 2026-10
   authors:
     - {name: Danish Athar, person: danish-athar, equal: true}
     - {name: Muhammad Abdullah, person: abdullah, equal: true}
@@ -241,6 +249,7 @@
 - id: dunning-kruger-fact-checking
   title: "Large Language Models Show Dunning-Kruger-Like Effects in Multilingual Fact-Checking"
   year: 2026
+  date: 2026-02
   authors:
     - {name: Ihsan Ayyub Qazi}
     - {name: Zohaib Khan}
@@ -267,6 +276,7 @@
 - id: safeguarding-children
   title: "Safeguarding Children at Scale: Cost-Effective Multimodal LLM Detection of Inappropriate YouTube Advertising"
   year: 2026
+  date: 2026-01
   authors:
     - {name: Eman Nabeel, person: eman-nabeel, equal: true}
     - {name: Haleema Jamil, person: haleema-jamil, equal: true}
@@ -288,6 +298,7 @@
 - id: maestro
   title: "Peeking Under the Hood of Multi-Agent Systems"
   year: 2026
+  date: 2026-05
   authors:
     - {name: Tie Ma}
     - {name: Yixi Chen}
@@ -313,6 +324,7 @@
 - id: bagel
   title: "Efficient and Adaptable Detection of Malicious LLM Prompts via Bootstrap Aggregation"
   year: 2026
+  date: 2026-07
   authors:
     - {name: Shayan Ali Hassan, person: shayan-ali-hassan}
     - {name: Zaeem Mohtashim Khan, person: zaeem}
@@ -338,6 +350,7 @@
 - id: bgp-india-bangladesh
   title: "Ten Years of Event-Driven BGP Evolution in India and Bangladesh"
   year: 2025
+  date: 2025-11
   authors:
     - {name: Namwar Ahmad Rauf, person: namwar}
     - {name: Faheem Shehzad Choudhry, person: faheem}
@@ -364,6 +377,7 @@
 - id: semantic-caching
   title: "LLM-Enabled Semantic Caching for Affordable Web Access"
   year: 2025
+  date: 2025-12
   authors:
     - {name: Hafsa Akbar, person: hafsa-akbar}
     - {name: Danish Athar, person: danish-athar}
@@ -386,6 +400,7 @@
 - id: dmas-forge
   title: "DMAS-Forge: A Framework for Transparent Deployment of AI Applications as Distributed Systems"
   year: 2025
+  date: 2025-10
   authors:
     - {name: Alessandro Cornacchia}
     - {name: Vaastav Anand}
@@ -407,6 +422,7 @@
 - id: extreme-image-compression
   title: "Quality-Preserving Extreme Image Compression: Using Interpretable Conditioning Inputs with Diffusion Models"
   year: 2025
+  date: 2025-05
   authors:
     - {name: Shayan Ali Hassan, person: shayan-ali-hassan}
     - {name: Danish Humair, person: danish-humair}
@@ -427,6 +443,7 @@
 - id: edgewarp
   title: "Warping the Edge: Enabling Instant Mobility for Stateful Applications over 5G and Beyond"
   year: 2025
+  date: 2025-12
   authors:
     - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
     - {name: Faaiq Bilal, person: faaiq-bilal}
@@ -456,6 +473,7 @@
 - id: child-ad-exposure
   title: "Analyzing Ad Exposure and Content in Child-Oriented Videos on YouTube"
   year: 2024
+  date: 2024-05
   authors:
     - {name: Emaan Bilal Khan, person: emaan-bilal}
     - {name: Nida Tanveer, person: nida-tanveer}
@@ -478,6 +496,7 @@
 - id: youtube-ad-data-costs
   title: "Uncovering the Hidden Data Costs of Mobile YouTube Video Ads"
   year: 2024
+  date: 2024-05
   authors:
     - {name: Emaan Atique, person: emaan-atique}
     - {name: Saad Sher Alam, person: saad-sher-alam}
@@ -498,6 +517,7 @@
 - id: web-affordability-framework
   title: "A Framework for Improving Web Affordability and Inclusiveness"
   year: 2023
+  date: 2023-09
   authors:
     - {name: Rumaisa Habib, person: rumaisa}
     - {name: Sarah Tanveer, person: sarah-tanveer}
@@ -520,6 +540,7 @@
 - id: inclusive-federated-learning
   title: "Learning Fast and Slow: Towards Inclusive Federated Learning"
   year: 2023
+  date: 2023-09
   authors:
     - {name: Muhammad Tahir Munir}
     - {name: Muhammad Mustansar Saeed}
@@ -540,6 +561,7 @@
 - id: public-service-websites
   title: "A First Look at Public Service Websites from the Affordability Lens"
   year: 2023
+  date: 2023-04
   authors:
     - {name: Rumaisa Habib, person: rumaisa}
     - {name: Aimen Inam}
@@ -561,6 +583,7 @@
 - id: cellclone
   title: "Enabling Emerging Edge Applications Through a 5G Control Plane Intervention"
   year: 2022
+  date: 2022-11
   authors:
     - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
     - {name: Muhammad Ali Nawazish, person: nawazish}
@@ -581,6 +604,7 @@
 - id: memory-pressure-video-qoe
   title: "Coal Not Diamonds: How Memory Pressure Falters Mobile Video QoE"
   year: 2022
+  date: 2022-11
   authors:
     - {name: Talha Waheed, person: talha-waheed}
     - {name: Ihsan Ayyub Qazi}
@@ -599,6 +623,7 @@
 - id: android-go
   title: "Causal Impact of Android Go on Mobile Web Performance"
   year: 2022
+  date: 2022-10
   authors:
     - {name: Muhammad Abdullah, person: muhammad-abdullah}
     - {name: Zafar Ayyub Qazi, person: zafar}
@@ -615,6 +640,7 @@
 - id: neutrino-journal
   title: "Neutrino: A Fast and Consistent Edge-Based Cellular Control Plane"
   year: 2022
+  date: 2022-09
   authors:
     - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
     - {name: Syed Muhammad Nawazish Ali, person: nawazish}
@@ -642,6 +668,7 @@
 - id: rethinking-web-affordability
   title: "Rethinking Web for Affordability and Inclusion"
   year: 2021
+  date: 2021-11
   authors:
     - {name: Ihsan Ayyub Qazi}
     - {name: Zafar Ayyub Qazi, person: zafar}
@@ -663,6 +690,7 @@
 - id: memory-pressure-browsing
   title: "Mobile Web Browsing Under Memory Pressure"
   year: 2020
+  date: 2020-10
   authors:
     - {name: Ihsan Ayyub Qazi}
     - {name: Zafar Ayyub Qazi, person: zafar}
@@ -684,6 +712,7 @@
 - id: neutrino-sigcomm
   title: "A Low Latency and Consistent Cellular Control Plane"
   year: 2020
+  date: 2020-07
   authors:
     - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
     - {name: Syed Usman Jafri, person: syed-usman-jafri}
@@ -705,6 +734,7 @@
 - id: web-light
   title: "Deconstructing Google's Web Light Service"
   year: 2020
+  date: 2020-04
   authors:
     - {name: Ammar Tahir, person: ammar-tahir}
     - {name: Muhammad Tahir Munir}
@@ -726,6 +756,7 @@
 - id: fast-epc
   title: "Fast EPC: A Low Latency Cellular Control Plane"
   year: 2019
+  date: 2019-08
   authors:
     - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
     - {name: Wasiq Noor Ahmad Qasmi, person: wasiq-qasmi}
@@ -745,6 +776,7 @@
 - id: device-aware-streaming
   title: "Device-Aware Adaptive Video Streaming"
   year: 2019
+  date: 2019-08
   authors:
     - {name: Arsalan Ali Jumani, person: arsalan-jumani}
     - {name: Fizza Zafar, person: fizza-zafar}
@@ -764,6 +796,7 @@
 - id: poor-video-streaming
   title: "Unraveling Poor Video Streaming Experiences in the Developing World"
   year: 2018
+  date: 2018-10
   authors:
     - {name: Arsalan Ali Jumani, person: arsalan-jumani}
     - {name: Fizza Zafar, person: fizza-zafar}
@@ -776,6 +809,7 @@
 - id: low-end-web-browsing
   title: "Untangling Web Browsing on Low-end Mobile Devices"
   year: 2018
+  date: 2018-10
   authors:
     - {name: Ihsan Ayyub Qazi}
     - {name: Zafar Ayyub Qazi, person: zafar}

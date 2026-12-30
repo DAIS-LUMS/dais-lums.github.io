@@ -130,7 +130,7 @@ head_extra:
         </div>
 
         {%- comment -%}
-          The first three published papers in _data/publications.yml. Shows the first author, and the second one too if
+          The newest three published papers in _data/publications.yml, by date. Shows the first author, and the second one too if
           they are in _data/people.yml.
         {%- endcomment %}
         <div>
@@ -139,8 +139,9 @@ head_extra:
             <a href="publications.html">All papers →</a>
           </div>
           <ul class="brief">
-{%- assign published = site.data.publications | where_exp: "p", "p.status == nil" -%}
-{%- for p in published limit: 3 %}
+{%- assign months = site.data.publications | where_exp: "p", "p.status == nil" | where_exp: "p", "p.date != nil" | group_by: "date" | sort: "name" | reverse -%}
+{%- assign count = 0 -%}
+{%- for m in months %}{% for p in m.items %}{% if count < 3 %}{% assign count = count | plus: 1 %}
 {%- assign url = p.links[0].url -%}
 {%- assign shown = 1 -%}
 {%- if p.authors[1].person -%}{%- assign shown = 2 -%}{%- endif %}
@@ -148,7 +149,7 @@ head_extra:
               <p class="paper-title">{% if url %}<a href="{{ url | escape }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
               <p class="paper-meta">{% for a in p.authors limit: shown %}{{ a.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if p.authors.size > shown %} et al.{% endif %} · <em>{{ p.short_venue | default: p.venue }}</em></p>
             </li>
-{%- endfor %}
+{%- endif %}{% endfor %}{% endfor %}
           </ul>
         </div>
       </div>
