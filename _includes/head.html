@@ -1,0 +1,18 @@
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.full_title | default: page_title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <meta property="og:title" content="{{ page.full_title | default: page_title }}">
+  <meta property="og:description" content="{{ page.og_description | default: page.description }}">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="{{ root }}assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ root }}assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ root }}assets/styles.css">
+{% for style in page.styles %}  <link rel="stylesheet" href="{{ root }}{{ style }}">
+{% endfor %}  <script src="{{ root }}assets/theme.js"></script>
+{% for line in page.head_extra %}  {{ line }}
+{% endfor %}

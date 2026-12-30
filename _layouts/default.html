@@ -1,0 +1,27 @@
+{%- comment -%}
+  The shell around every page: head, header and footer come from _includes/.
+  "root" is the path back to the top of the site (empty, "../" or "../../"), worked out from the page's folder.
+  A page sets title, section and description, and if it needs them: styles, scripts (loaded at the end of the page),
+  head_extra (extra lines for <head>), full_title (used as is) and og_description.
+{%- endcomment -%}
+{%- assign folders = page.path | split: "/" | size | minus: 1 -%}
+{%- capture root -%}{%- for i in (1..folders) -%}../{%- endfor -%}{%- endcapture -%}
+{%- if folders == 0 -%}{%- assign root = "" -%}{%- endif -%}
+{%- assign home = root | default: "./" -%}
+{%- capture page_title -%}{{ page.title }} · DAIS @ LUMS{%- endcapture -%}
+<!doctype html>
+<html lang="en">
+<head>
+{% include head.html %}</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+{% include header.html %}
+  <main id="main">
+
+{{ content }}
+  </main>
+
+{% include footer.html %}{% for script in page.scripts %}  <script src="{{ root }}{{ script }}"></script>
+{% endfor %}</body>
+</html>

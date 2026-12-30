@@ -1,0 +1,23 @@
+  <!-- Header: the same on every page. aria-current marks the open page. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ home }}" aria-label="DAIS at LUMS, home">
+        <img src="{{ root }}assets/brand/mark.svg" alt="" width="54" height="54">
+        <span class="wordmark" aria-hidden="true">dais<i></i></span>
+        <span class="brand-sub" aria-hidden="true">@ LUMS</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="{{ home }}"{% if page.section == "home" %} aria-current="page"{% endif %}>Home</a>
+        <a href="{{ root }}research.html"{% if page.section == "research" %} aria-current="page"{% endif %}>Research</a>
+        <a href="{{ root }}safe-online/"{% if page.section == "safe-online" %} aria-current="page"{% endif %}>Safe Online</a>
+        <a href="{{ root }}people.html"{% if page.section == "people" %} aria-current="page"{% endif %}>People</a>
+        <a href="{{ root }}alumni.html"{% if page.section == "alumni" %} aria-current="page"{% endif %}>Alumni</a>
+        <a href="{{ root }}publications.html"{% if page.section == "publications" %} aria-current="page"{% endif %}>Publications</a>
+        <a href="{{ root }}news.html"{% if page.section == "news" %} aria-current="page"{% endif %}>News</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </button>
+    </div>
+  </header>
