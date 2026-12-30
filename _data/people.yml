@@ -156,7 +156,7 @@
 - {id: taha-cheema, name: Taha Cheema, status: alumni, batch: 2025, now: MS student at University of Waterloo}
 - {id: hamza-elahi, name: Sheikh Hamza Elahi Sodana, status: alumni, batch: 2025, now: PhD student at University of Arizona}
 - {id: danish-humair, name: Danish Humair, status: alumni, batch: 2025, now: MS student at University of Texas at Dallas}
-- {id: shayan-ali-hassan, name: Shayan Ali Hassan, status: alumni, batch: 2025, now: PhD student at KAUST}
+- {id: shayan-ali-hassan, name: Shayan Ali Hassan, status: alumni, batch: 2025, now: MS student at KAUST}
 
 # Batch of 2024
 - {id: emaan-bilal, name: Emaan Bilal, status: alumni, batch: 2024, now: MS student at MIT}
@@ -180,7 +180,7 @@
 - {id: taimoor-tariq, name: Taimoor Tariq, status: alumni, batch: 2022, now: PhD student at University of Illinois Urbana-Champaign}
 - {id: talha-waheed, name: Talha Waheed, status: alumni, batch: 2022, now: PhD student at University of Illinois Urbana-Champaign}
 - {id: talal-touseef, name: Talal Touseef, status: alumni, batch: 2022, now: MS student at University of Illinois Urbana-Champaign}
-- {id: anna-mazhar, name: Anna Mazhar, status: alumni, batch: 2022, now: MS student at University of Illinois Urbana-Champaign}
+- {id: anna-mazhar, name: Anna Mazhar, status: alumni, batch: 2022, now: PhD student at Cornell University}
 - {id: mashal-abbas, name: Mashal Abbas, status: alumni, batch: 2022, now: MS student at University of Waterloo}
 - {id: adnan-abbas, name: Adnan Abbas, status: alumni, batch: 2022, now: PhD student at Virginia Tech}
 - {id: vafa-batool, name: Vafa Batool, status: alumni, batch: 2022, now: PhD student at Dartmouth}
@@ -193,7 +193,7 @@
 
 # Batch of 2020
 - {id: ammar-tahir, name: Ammar Tahir, status: alumni, batch: 2020, now: PhD student at University of Illinois Urbana-Champaign}
-- {id: abrar-tariq, name: Abrar Tariq, status: alumni, batch: 2020, now: PhD student at University of Illinois}
+- {id: abrar-tariq, name: Abrar Tariq, status: alumni, batch: 2020, now: PhD student at University of Illinois Chicago}
 - {id: azam-ikram, name: Azam Ikram, status: alumni, batch: 2020, now: PhD student at Purdue University}
 - {id: ahmed-hassan, name: Ahmed Hassan, status: alumni, batch: 2020, now: PhD student at University of Southern California}
 - {id: abdul-manan, name: Abdul Manan, status: alumni, batch: 2020, now: PhD student at Brown University}
