@@ -5,7 +5,7 @@
 {%- assign h = include.person %}
 
         <article class="profile" id="{{ h.id }}">
-          <a class="avatar-link" href="people/{{ h.id }}/" tabindex="-1" aria-hidden="true"><img class="avatar large" src="assets/people/{{ h.photo }}" width="140" height="140" alt=""></a>
+          <a class="avatar-link" href="people/{{ h.id }}/" tabindex="-1" aria-hidden="true">{% include avatar.html person=h size=140 class="avatar large" %}</a>
           <div>
             <h3><a href="people/{{ h.id }}/">{{ h.name }}</a></h3>
             <p class="role">{{ h.role }}</p>

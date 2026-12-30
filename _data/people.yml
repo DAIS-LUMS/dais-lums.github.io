@@ -6,7 +6,7 @@
 #
 # Current members
 #   group          faculty or researchers (the heading on the People page)
-#   photo          a square image in assets/people/, about 320 px
+#   photo          a square image in assets/people/, about 320 px; without one, their initials show instead
 #   bio            shown on the People page and their own page
 #   projects       in order. paper is an id in publications.yml, and note is an extra for this person
 #   projects_note  shown when there are no projects to list

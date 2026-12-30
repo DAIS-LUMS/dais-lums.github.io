@@ -16,8 +16,8 @@ description: >-
   This page is built from _data/people.yml. To add someone, add them there, put a square photo (about 320 px) in
   assets/people/, and copy one of the folders in people/, changing the settings at the top of its index.html.
 {% endcomment -%}
-{%- assign faculty = site.data.people | where: "group", "faculty" -%}
-{%- assign researchers = site.data.people | where: "group", "researchers" %}
+{%- assign faculty = site.data.people | where: "status", "current" | where: "group", "faculty" -%}
+{%- assign researchers = site.data.people | where: "status", "current" | where: "group", "researchers" %}
     <section class="section">
       <div class="wrap">
         <h2>Faculty</h2>

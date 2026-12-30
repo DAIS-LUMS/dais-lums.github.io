@@ -11,7 +11,7 @@ layout: default
 {%- assign h = site.data.people | where: "id", page.person | first %}
         <a class="back-link" href="../../people.html">← All people</a>
         <div class="person-hero">
-          <img class="avatar xl" src="../../assets/people/{{ h.photo }}" width="180" height="180" alt="">
+          {% include avatar.html root="../../" person=h size=180 class="avatar xl" %}
           <div>
             <h1>{{ h.name }}</h1>
             <p class="role">{{ h.role }}</p>
@@ -35,10 +35,10 @@ layout: default
 {%- if h.group == "faculty" %}
         <h2>Researchers in the lab</h2>
         <ul class="people">
-{%- assign researchers = site.data.people | where: "group", "researchers" -%}
+{%- assign researchers = site.data.people | where: "status", "current" | where: "group", "researchers" -%}
 {%- for r in researchers %}
             <li>
-              <a href="../{{ r.id }}/"><img class="avatar" src="../../assets/people/{{ r.photo }}" width="64" height="64" alt=""></a>
+              <a href="../{{ r.id }}/">{% include avatar.html root="../../" person=r size=64 class="avatar" %}</a>
               <div>
                 <a class="person-name" href="../{{ r.id }}/">{{ r.name }}</a>
                 <p>{{ r.role }}</p>
