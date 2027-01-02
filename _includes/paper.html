@@ -1,0 +1,26 @@
+{%- comment -%}
+  One paper on the Publications page. Use: {% raw %}{% include paper.html paper=paper %}{% endraw %}
+  The fields are explained at the top of _data/publications.yml. Anything a paper does not have is left out.
+{%- endcomment -%}
+{%- assign p = include.paper -%}
+{%- assign equal = false -%}
+{%- capture authors -%}
+  {%- for a in p.authors -%}
+    {%- if a.equal %}{% assign equal = true %}{% endif -%}
+    {{ a.name }}{% if a.equal %}*{% endif %}{% unless forloop.last %}, {% endunless %}
+  {%- endfor -%}
+{%- endcapture %}
+            <li>
+              <p class="paper-title">{{ p.title }}</p>
+              <p class="paper-meta">{% if p.authors %}{{ authors }} · {% endif %}<em>{{ p.venue }}</em>{{ p.venue_note }}{% if p.award %} · <strong>{{ p.award }}</strong>{% endif %}{% if equal %} · *Equal contribution{% endif %}</p>
+{%- if p.summary %}
+              <details>
+                <summary>Summary</summary>
+                <p>{{ p.summary }}</p>
+              </details>
+{%- endif -%}
+{%- if p.links %}
+              <p class="paper-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+{%- endif %}
+            </li>
+{%- comment -%} The closing dash keeps blank lines out of the list. {%- endcomment -%}

@@ -1,0 +1,213 @@
+# Everyone in the lab, past and present. Current members appear in the order they have here.
+#
+#   id             a short name that never changes; publications.yml uses it to link an author to a person.
+#                  For current members it is also their folder: people/<id>/
+#   status         current or alumni
+#
+# Current members
+#   group          faculty or researchers (the heading on the People page)
+#   photo          a square image in assets/people/, about 320 px; without one, their initials show instead
+#   bio            shown on the People page and their own page
+#   projects       in order. paper is an id in publications.yml, and note is an extra for this person
+#   projects_note  shown when there are no projects to list
+#
+# Alumni
+#   batch          the year they graduated from LUMS (their latest LUMS degree, if they have more than one)
+#                  Leave it out for someone who was not a LUMS student; they go in their own group at the end.
+#   now            where they went next
+#                  The Alumni page sorts by batch, newest first, and then by name, so the order here does not matter.
+#
+# This repository is public. Only add what may appear on the website.
+
+# ---------- Current members ----------
+
+- id: zafar
+  name: Zafar Ayyub Qazi
+  status: current
+  group: faculty
+  role: Principal Investigator and Lab Director · Associate Professor, Department of Computer Science
+  photo: zafar-qazi.jpg
+  email: zafar.qazi@lums.edu.pk
+  bio: >-
+    Dr. Qazi's research covers securing LLM agents, protecting children from inappropriate ads,
+    measuring what AI search and video platforms show people, and building networks that work on
+    low-cost phones and costly data. The common thread is an AI-driven Internet that is safe, reliable,
+    and affordable for everyone.
+  # bio_more follows bio on both pages; bio_page_only is just on the profile page
+  bio_more: >-
+    Dr. Qazi was a Visiting Associate Professor at KAUST in the 2025-26 academic year and is co-director
+    of the Internet, Data, and Society Lab at LUMS.
+  bio_page_only: >-
+    Before joining LUMS, Dr. Qazi was a postdoc at UC Berkeley with Sylvia Ratnasamy and Scott Shenker,
+    and earned a PhD at Stony Brook University, working with Vyas Sekar and Samir Das.
+  links:
+    - {label: Website, url: "https://web.lums.edu.pk/~zafar/"}
+    - {label: Google Scholar, url: "https://scholar.google.com/citations?user=O5uXfioAAAAJ&hl=en"}
+    - {label: CV, url: "https://web.lums.edu.pk/~zafar/CV-zafar-long.pdf"}
+
+- id: zaeem
+  name: Zaeem Mohtashim Khan
+  status: current
+  group: researchers
+  role: Research Associate
+  photo: zaeem-khan.jpg
+  bio: >-
+    A LUMS Computer Science graduate. Zaeem's research covers LLM security and child safety and, more
+    broadly, embodied robotics and human-aware AI.
+  links:
+    - {label: Website, url: "https://portfolio-zaeem.vercel.app"}
+  projects:
+    - paper: clicks-from-baits
+    - paper: safeguarding-children
+    - paper: bagel
+    - paper: ai-overviews
+
+- id: abubakar
+  name: Muhammad Abubakar Mughal
+  status: current
+  group: researchers
+  role: Research Associate
+  photo: abubakar-mughal.jpg
+  bio: >-
+    Holds a BS in Computer Science from LUMS (2026) and is co-advised by Dr. Zafar Ayyub Qazi and Dr.
+    Ihsan Ayyub Qazi. Abubakar's interests are social computing, platform governance, and measurement
+    studies.
+  links:
+    - {label: Website, url: "https://abubakarmugha1.github.io"}
+  projects:
+    - paper: cultural-personas
+
+- id: muneeb
+  name: Muneeb Pervez
+  status: current
+  group: researchers
+  role: Research Assistant
+  photo: muneeb-pervez.jpg
+  bio: >-
+    A Computer Science undergraduate at LUMS (class of 2027) who has been with the lab since March 2026.
+    Muneeb studies how systems break, with interests in security, privacy, and measurement: LLM agents
+    that get attacked, YouTube thumbnails that mislead, and how Google's AI Overviews reshape search
+    results.
+  links:
+    - {label: Website, url: "https://m-muneeb-pervez.github.io"}
+  projects:
+    - paper: safemas
+    - paper: safemas-internal-threats
+    - paper: clicks-from-baits
+    - paper: ai-overviews
+
+- id: umar
+  name: Umar Habib
+  status: current
+  group: researchers
+  role: Research Assistant
+  photo: umar-habib.jpg
+  bio: >-
+    A senior Computer Science student at LUMS (class of 2027) who has been a
+    research assistant at the lab since November 2025. Umar is interested in Internet measurement,
+    security and privacy, and distributed systems.
+  links:
+    - {label: Website, url: "https://umr-1000.github.io"}
+  projects_note: >-
+    Umar's current work with Dr. Zafar Qazi is under review and will be listed here once it is
+    published.
+
+- id: abdullah
+  name: Muhammad Abdullah
+  status: current
+  group: researchers
+  role: Research Assistant
+  photo: muhammad-abdullah.jpg
+  projects:
+    - paper: l4r-locating-routers
+      note: Co-first author
+    - paper: ai-overviews
+
+- id: ammar
+  name: Muhammad Ammar Faisal
+  status: current
+  group: researchers
+  role: Research Assistant
+  photo: ammar-faisal.jpg
+  bio: >-
+    A Computer Science undergraduate at LUMS (class of 2027) who joined the lab in September 2026.
+  links:
+    - {label: Website, url: "https://ammarfaisal.com"}
+  projects:
+    - paper: child-safety-agent-security
+
+
+# ---------- Alumni ----------
+
+# Batch of 2026
+- {id: eman-nabeel, name: Eman Nabeel, status: alumni, batch: 2026, now: PhD student at UC Irvine}
+- {id: faheem, name: Faheem Shehzad, status: alumni, batch: 2026, now: PhD student at Duke University}
+- {id: muiz-farhan, name: Muhammad Muiz Farhan, status: alumni, batch: 2026, now: PhD student at Georgia Institute of Technology}
+- {id: namwar, name: Namwar Ahmad Rauf, status: alumni, batch: 2026, now: PhD student at Columbia University}
+
+# Batch of 2025
+- {id: ghani, name: Abdullah Ghani, status: alumni, batch: 2025, now: MS student at University of Cambridge}
+- {id: ayain-fida-rana, name: Ayain Fida Rana, status: alumni, batch: 2025, now: MPhil student at University of Cambridge}
+- {id: danish-athar, name: Danish Athar, status: alumni, batch: 2025, now: PhD student at Purdue University}
+- {id: danish-humair, name: Danish Humair, status: alumni, batch: 2025, now: MS student at University of Texas at Dallas}
+- {id: hafsa-akbar, name: Hafsa Akbar, status: alumni, batch: 2025, now: MS student at MIT}
+- {id: hamna-shafqat, name: Hamna Shafqat, status: alumni, batch: 2025, now: PhD student at Carnegie Mellon University}
+- {id: shayan-ali-hassan, name: Shayan Ali Hassan, status: alumni, batch: 2025, now: MS student at KAUST}
+- {id: hamza-elahi, name: Sheikh Hamza Elahi Sodana, status: alumni, batch: 2025, now: PhD student at University of Arizona}
+- {id: taha-cheema, name: Taha Cheema, status: alumni, batch: 2025, now: MS student at University of Waterloo}
+- {id: wajiha, name: Wajiha Naveed, status: alumni, batch: 2025, now: PhD student at Duke University}
+
+# Batch of 2024
+- {id: emaan-atique, name: Emaan Atique, status: alumni, batch: 2024, now: PhD student at University of Illinois Urbana-Champaign}
+- {id: emaan-bilal, name: Emaan Bilal, status: alumni, batch: 2024, now: MS student at MIT}
+- {id: hamza-khawaja, name: Hamza Khawaja, status: alumni, batch: 2024, now: PhD student at Stony Brook University}
+- {id: muhammad-ahmed, name: Muhammad Ahmed, status: alumni, batch: 2024, now: PhD student at Cornell University}
+- {id: jazlan, name: Muhammad Jazlan, status: alumni, batch: 2024, now: PhD student at UC Davis}
+- {id: nida-tanveer, name: Nida Tanveer, status: alumni, batch: 2024, now: PhD student at University of Wisconsin-Madison}
+- {id: saad-sher-alam, name: Saad Sher Alam, status: alumni, batch: 2024, now: MS student at University of Illinois Urbana-Champaign}
+- {id: shazer-ali, name: Shazer Ali, status: alumni, batch: 2024, now: PhD student at UT Austin}
+
+# Batch of 2023
+- {id: faaiq-bilal, name: Faaiq Bilal, status: alumni, batch: 2023, now: PhD student at University of Minnesota}
+- {id: haseeb-ahmed, name: Haseeb Ahmed, status: alumni, batch: 2023, now: MS student at University of Waterloo}
+- {id: mukhtiar-ahmad, name: Mukhtiar Ahmad, status: alumni, batch: 2023, now: Research Scientist at KAUST}
+- {id: mutahar-ali, name: Mutahar Ali, status: alumni, batch: 2023, now: PhD student at UC Irvine}
+- {id: rumaisa, name: Rumaisa Habib, status: alumni, batch: 2023, now: PhD student at Stanford University}
+- {id: sarah-tanveer, name: Sarah Tanveer, status: alumni, batch: 2023, now: PhD student at University of Wisconsin-Madison}
+
+# Batch of 2022
+- {id: adnan-abbas, name: Adnan Abbas, status: alumni, batch: 2022, now: PhD student at Virginia Tech}
+- {id: anna-mazhar, name: Anna Mazhar, status: alumni, batch: 2022, now: PhD student at Cornell University}
+- {id: mashal-abbas, name: Mashal Abbas, status: alumni, batch: 2022, now: MS student at University of Waterloo}
+- {id: taimoor-tariq, name: Taimoor Tariq, status: alumni, batch: 2022, now: PhD student at University of Illinois Urbana-Champaign}
+- {id: talal-touseef, name: Talal Touseef, status: alumni, batch: 2022, now: MS student at University of Illinois Urbana-Champaign}
+- {id: talha-waheed, name: Talha Waheed, status: alumni, batch: 2022, now: PhD student at University of Illinois Urbana-Champaign}
+- {id: vafa-batool, name: Vafa Batool, status: alumni, batch: 2022, now: PhD student at Dartmouth}
+
+# Batch of 2021
+- {id: maleeha-masood, name: Maleeha Masood, status: alumni, batch: 2021, now: PhD student at University of Illinois Urbana-Champaign}
+- {id: muhammad-abdullah, name: Muhammad Abdullah, status: alumni, batch: 2021, now: PhD student at EPFL}
+- {id: nawazish, name: Syed Ali Nawazish, status: alumni, batch: 2021, now: PhD student at University of Utah}
+- {id: wasiq-qasmi, name: Wasiq Qasmi, status: alumni, batch: 2021, now: Software Engineer at Educative}
+
+# Batch of 2020
+- {id: abdul-manan, name: Abdul Manan, status: alumni, batch: 2020, now: PhD student at Brown University}
+- {id: abrar-tariq, name: Abrar Tariq, status: alumni, batch: 2020, now: PhD student at University of Illinois Chicago}
+- {id: ahmed-faraz, name: Ahmed Faraz, status: alumni, batch: 2020, now: PhD student at Virginia Tech}
+- {id: ahmed-hassan, name: Ahmed Hassan, status: alumni, batch: 2020, now: PhD student at University of Southern California}
+- {id: ammar-tahir, name: Ammar Tahir, status: alumni, batch: 2020, now: PhD student at University of Illinois Urbana-Champaign}
+- {id: azam-ikram, name: Azam Ikram, status: alumni, batch: 2020, now: PhD student at Purdue University}
+- {id: basit-iqbal-awan, name: Muhammad Basit Iqbal Awan, status: alumni, batch: 2020, now: PhD student at University of Utah}
+
+# Batch of 2019
+- {id: arsalan-jumani, name: Arsalan Jumani, status: alumni, batch: 2019, now: Senior Software Engineer at Apple}
+- {id: fizza-zafar, name: Fizza Zafar, status: alumni, batch: 2019, now: MS student at ETH Zurich}
+- {id: ghulam-murtaza, name: Ghulam Murtaza, status: alumni, batch: 2019, now: PhD student at Brown University}
+- {id: osama-khurshid, name: Osama Khurshid, status: alumni, batch: 2019, now: MS student at Georgia Institute of Technology}
+- {id: salman-munaf, name: Salman Munaf, status: alumni, batch: 2019, now: MS student at University of Wisconsin-Madison}
+- {id: syed-usman-jafri, name: Syed Usman Jafri, status: alumni, batch: 2019, now: PhD student at Purdue University}
+
+# Not LUMS students (researchers and teaching fellows), so no batch
+- {id: ehsan-latif, name: Ehsan Latif, status: alumni, now: PhD student at University of Georgia}
+- {id: haleema-jamil, name: Haleema Jamil, status: alumni, now: Teaching Fellow at LUMS}
+- {id: shizza, name: Shizza Asher, status: alumni, now: Teaching Fellow at LUMS}

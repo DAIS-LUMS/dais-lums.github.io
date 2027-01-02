@@ -1,0 +1,9 @@
+# Made by the local preview (see "Preview" in the README)
+/_site/
+/.jekyll-cache/
+/.sass-cache/
+/.bundle/
+/vendor/
+/Gemfile.lock
+
+.DS_Store

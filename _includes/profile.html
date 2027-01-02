@@ -1,0 +1,18 @@
+{%- comment -%}
+  One person's card on the People page. Use: {% raw %}{% include profile.html person=person %}{% endraw %}
+  The fields are explained at the top of _data/people.yml.
+{%- endcomment -%}
+{%- assign h = include.person %}
+
+        <article class="profile" id="{{ h.id }}">
+          <a class="avatar-link" href="people/{{ h.id }}/" tabindex="-1" aria-hidden="true">{% include avatar.html person=h size=140 class="avatar large" %}</a>
+          <div>
+            <h3><a href="people/{{ h.id }}/">{{ h.name }}</a></h3>
+            <p class="role">{{ h.role }}</p>
+{%- if h.bio %}
+            <p>{{ h.bio }}{% if h.bio_more %} {{ h.bio_more }}{% endif %}</p>
+{%- endif %}
+            <p class="paper-links"><a href="people/{{ h.id }}/">{% if h.group == "faculty" %}Profile{% else %}Projects{% endif %}</a>{% for l in h.links %}<a href="{{ l.url | escape }}">{{ l.label }}</a>{% endfor %}</p>
+          </div>
+        </article>
+{%- comment -%} The closing dash keeps blank lines out of the page. {%- endcomment -%}

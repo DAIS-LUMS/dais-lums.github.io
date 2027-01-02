@@ -1,0 +1,18 @@
+{%- comment -%}
+  A "Recent work" box on the Research page.
+  Use: {% raw %}{% include research-paper.html id="an-id-from-publications.yml" %}{% endraw %}
+  Optional: links="arXiv, Project page" also shows those of the paper's links, by their labels in publications.yml
+  (the first one is shown as "Paper"), and more="..." adds a paragraph at the end.
+{%- endcomment -%}
+<div class="project">
+            <p class="project-label">Recent work</p>
+{%- include project.html id=include.id %}
+{%- if include.links %}
+{%- assign p = site.data.publications | where: "id", include.id | first %}
+              <p class="paper-links">{% for l in p.links %}{% if include.links contains l.label %}<a href="{{ l.url | escape }}">{% if forloop.first %}Paper{% else %}{{ l.label }}{% endif %}</a>{% endif %}{% endfor %}</p>
+{%- endif %}
+{%- if include.more %}
+              <p class="paper-desc">{{ include.more }}</p>
+{%- endif %}
+          </div>
+{%- comment -%} The closing dash keeps blank lines out of the page. {%- endcomment -%}

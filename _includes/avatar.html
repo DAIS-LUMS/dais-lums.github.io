@@ -1,0 +1,11 @@
+{%- comment -%}
+  A person's round photo, or their initials if they have no photo.
+  Use: {% raw %}{% include avatar.html person=h size=140 class="avatar large" %}{% endraw %}
+  root is the path back to the top of the site, such as "../../" from a person's page.
+{%- endcomment -%}
+{%- if include.person.photo -%}
+<img class="{{ include.class }}" src="{{ include.root }}assets/people/{{ include.person.photo }}" width="{{ include.size }}" height="{{ include.size }}" alt="">
+{%- else -%}
+{%- assign words = include.person.name | split: " " -%}
+<span class="{{ include.class }}">{{ words.first | slice: 0 }}{{ words.last | slice: 0 }}</span>
+{%- endif -%}

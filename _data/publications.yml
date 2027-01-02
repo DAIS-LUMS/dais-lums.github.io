@@ -1,0 +1,823 @@
+# Every paper and ongoing project once. Published papers are sorted by date, newest first, so they can go anywhere
+# here; the newest three are also the "Recent papers" on the home page. Papers under review and preprints show in
+# the order they have here.
+#
+#   id             a short name that never changes; people.yml uses it to list someone's papers
+#   status         ongoing, under-review or preprint; leave it out for a published paper.
+#                  Ongoing projects are not shown on the Publications page, only on the pages of the people
+#                  who list them in people.yml. They need just an id, title, status and summary.
+#   year           the year heading a published paper goes under
+#                  Every entry needs a status or a year, or it will not show up anywhere on the Publications page.
+#   date           year-month, such as 2026-12: when a published paper was accepted, or came out. It is only for sorting
+#                  and is not shown. It can differ from the year: ICLR 2027 papers were accepted in 2026-12.
+#                  Without a date, a paper goes last in its year and is not one of the home page's recent papers.
+#   authors        name is printed as it is on the paper; person is the id in people.yml, if there is one;
+#                  equal marks equal contribution
+#   venue          printed in italics; venue_note is printed right after it
+#   award          printed in bold
+#   links          the first one is also where the title links to on other pages
+#   summary        one or two sentences from the abstract
+#   short_venue, short_note, short_summary
+#                  used on the Research page, the home page and people's pages when they differ from the above
+#
+# This repository is public. Do not list the authors of a paper that is under review.
+
+
+# ---------- Ongoing (not shown on the Publications page) ----------
+
+- id: cultural-personas
+  title: "Cultural Personas in LLM-Based Ad Moderation for Children's Content"
+  status: ongoing
+  summary: >-
+    Tests whether an LLM moderator applies YouTube's Made for Kids ad policy consistently when it is
+    given different country, gender, age, and political identities.
+
+- id: safemas-internal-threats
+  title: "Extending safeMAS to internal threats"
+  status: ongoing
+  summary: >-
+    Studies harm caused by an agent inside the team when there is no outside attacker.
+
+- id: child-safety-agent-security
+  title: "Child safety in large language models and security in multi-agent systems"
+  status: ongoing
+  short_note: Early stage
+  summary: >-
+    Early-stage research on how safe LLMs are for children and on how multi-agent systems can be
+    attacked and defended.
+
+
+# ---------- Under review ----------
+
+- id: ai-overviews
+  title: "Making Room for the Answer: A First Look at What Google's AI Overviews Advertise, Cite, and Displace"
+  status: under-review
+  venue: ACM Internet Measurement Conference (IMC) 2027
+  summary: >-
+    Measures how often Google's AI Overviews carry ads and how much first-screen space they take from
+    publishers, using 10,068 queries on desktop and mobile.
+  short_venue: ACM IMC 2027
+  short_note: Under review
+
+
+# ---------- Preprints ----------
+
+- id: fetch-read-reuse
+  title: "Fetch, Read, Reuse: How AI Search Agents Bend the Web's Rules"
+  status: preprint
+  authors:
+    - {name: Yixi Chen}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Marco Canini}
+    - {name: Suhaib A. Fahmy}
+  venue: arXiv preprint, 2026
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2611.30546"}
+  summary: >-
+    A black-box measurement of how AI search agents from several providers fetch, read, and reuse web
+    pages. Several do not follow rules publishers rely on, such as robots.txt and caching headers, so
+    publishers lack effective control over how their content is used.
+  short_summary: >-
+    A black-box measurement of how AI search agents from several providers fetch, read, and reuse web
+    pages. Several do not follow the rules publishers rely on, such as robots.txt and caching headers,
+    so publishers lack effective control over how their content is used. Joint work with collaborators
+    at KAUST.
+
+- id: comed
+  title: "COMED: The Missing Middle Between Routing and Collaboration in Multi-LLM Inference"
+  status: preprint
+  authors:
+    - {name: Norah Alballa}
+    - {name: Wenxuan Zhang}
+    - {name: Salma Kharrat}
+    - {name: Fares Fourati}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Mohamed Elhoseiny}
+    - {name: Marco Canini}
+  venue: arXiv preprint, 2026
+  venue_note: ". Accepted at AACL-IJCNLP 2026."
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2609.26913"}
+  summary: >-
+    Decides when a group of LLMs should work together. After one model answers, it accepts confident
+    answers and brings in other models only when that is likely to help, instead of querying every model
+    on every question. It gains up to 10.7 percentage points on MedQA while using fewer models and
+    tokens than always collaborating.
+
+- id: aistral
+  title: "From Crawled to Published: A Publisher-Controlled Web Architecture for an AI-Native Internet"
+  status: preprint
+  authors:
+    - {name: Yixi Chen}
+    - {name: Muhammad Bilal}
+    - {name: Tie Ma}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Marco Canini}
+    - {name: Suhaib Fahmy}
+  venue: arXiv preprint, 2025
+  venue_note: " · Poster at USENIX NSDI 2026"
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2511.18354"}
+    - {label: Project page, url: "https://sands.kaust.edu.sa/research/aistral/"}
+    - {label: NSDI 2026 posters, url: "https://www.usenix.org/conference/nsdi26/poster-session"}
+  summary: >-
+    Proposes AISTRAL, a web architecture for AI search in which publishers serve their own content to
+    agents and a DNS-like resolver points each agent to the publishers worth asking, instead of copying
+    their pages into a central index. In the paper's tests it answered more questions correctly than
+    centralized retrieval and moved far less data than a web-search agent.
+  short_venue: AISTRAL · arXiv preprint
+  short_note: Poster at USENIX NSDI 2026
+  short_summary: >-
+    AISTRAL is a web architecture for AI search in which publishers serve their own content to agents,
+    and a DNS-like resolver points each agent to the publishers worth asking, instead of copying their
+    pages into a central index. In the paper's tests it answered more questions correctly than
+    centralized retrieval and moved far less data than a web-search agent. Joint work with collaborators
+    at KAUST.
+
+- id: tweakllm
+  title: "TweakLLM: A Routing Architecture for Dynamic Tailoring of Cached Responses"
+  status: preprint
+  authors:
+    - {name: Muhammad Taha Cheema, person: taha-cheema}
+    - {name: Abeer Aamir}
+    - {name: Khawaja Gul Muhammad}
+    - {name: Naveed Anwar Bhatti}
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: arXiv preprint, 2025
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2507.23674"}
+  summary: >-
+    Uses a lightweight LLM to adapt a cached response to each new prompt instead of serving it
+    unchanged, so a response cache stays useful for personalized chat. In user studies and LLM debates
+    it kept response quality comparable to frontier models while making the cache much more effective.
+
+
+# ---------- 2027 ----------
+
+- id: clicks-from-baits
+  title: "Separating Clicks from Baits: Using Large Language Models to Detect Misleading YouTube Thumbnails"
+  year: 2027
+  date: 2026-07
+  authors:
+    - {name: Wajiha Naveed, person: wajiha}
+    - {name: Muhammad Muneeb Pervez, person: muneeb, equal: true}
+    - {name: Zaeem Mohtashim Khan, person: zaeem, equal: true}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Zartash Afzal Uzmi}
+  venue: AAAI International Conference on Web and Social Media (ICWSM) 2027
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2607.23739"}
+    - {label: arXiv (earlier version), url: "https://arxiv.org/abs/2509.04714"}
+  summary: >-
+    A multimodal LLM pipeline that judges whether a YouTube thumbnail misleads viewers, tested on 2,843
+    videos from eight countries against both open-weight and proprietary models.
+  short_venue: AAAI ICWSM 2027
+  short_note: Accepted
+
+- id: safemas
+  title: "More Agents, Same Exposure: Measuring the Safety of Tool-Partitioned Agent Teams"
+  year: 2027
+  date: 2026-12
+  authors:
+    - {name: Ilies Benhabbour}
+    - {name: Muhammad Muneeb Pervez, person: muneeb}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Marco Canini}
+  venue: International Conference on Learning Representations (ICLR) 2027
+  venue_note: ", to appear"
+  summary: >-
+    Introduces safeMAS, a framework for testing whether splitting tools across a team of LLM agents
+    limits the damage of an attack. Splitting the tools did not make an orchestrated team safer.
+  short_venue: ICLR 2027
+  short_note: Accepted
+
+- id: affix-cache
+  title: "Affix Cache for Diffusion Large Language Models"
+  year: 2027
+  date: 2026-12
+  authors:
+    - {name: Kaihua Liang}
+    - {name: An Zhong}
+    - {name: Xin Tan}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Hong Xu}
+    - {name: Jian Weng}
+    - {name: Marco Canini}
+  venue: International Conference on Learning Representations (ICLR) 2027
+  venue_note: ", to appear"
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2608.26140"}
+  summary: >-
+    Lets a diffusion language model reuse cached key-value states for shared pieces of context at any
+    position in the input, recomputing only a small set of anchor tokens. It raises end-to-end
+    throughput by up to 1.71 times and cuts peak cache memory by up to 45.8%.
+  short_venue: ICLR 2027
+
+
+# ---------- 2026 ----------
+
+- id: l4r-locating-routers
+  title: "Leveraging Large Language Models to Locate Routers: Using LLMs for Parsing rDNS Hostnames"
+  year: 2026
+  date: 2026-10
+  authors:
+    - {name: Danish Athar, person: danish-athar, equal: true}
+    - {name: Muhammad Abdullah, person: abdullah, equal: true}
+    - {name: Kavé Salamatian}
+    - {name: Frédérick Douzet}
+    - {name: James Cowie}
+    - {name: Qasim Lone}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Zartash Afzal Uzmi}
+  venue: NewGeo 2026 workshop
+  venue_note: ", Karlsruhe, Germany"
+  links:
+    - {label: PDF, url: "https://newgeo-workshop.github.io/papers/athar2026leveraging.pdf"}
+  summary: >-
+    L4R uses an LLM to read router hostnames and pull out location hints directly, instead of
+    hand-written extraction rules. Across five benchmarks it agrees with operator-labeled locations up
+    to 100% of the time, and it finds more than three times as many usable location hints as prior work.
+  short_note: Karlsruhe, Germany
+  short_summary: >-
+    Uses an LLM to read router hostnames and pull out location hints directly, instead of hand-written
+    extraction rules, and tests it on five benchmarks. On operator-labeled hostnames it agrees with the
+    ground truth up to 100% of the time, and it finds more than three times as many usable location
+    hints as prior work. Joint work with collaborators at Purdue, Savoie-Mont Blanc, Paris 8, and RIPE
+    NCC.
+
+- id: dunning-kruger-fact-checking
+  title: "Large Language Models Show Dunning-Kruger-Like Effects in Multilingual Fact-Checking"
+  year: 2026
+  date: 2026-02
+  authors:
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zohaib Khan}
+    - {name: Abdullah Ghani, person: ghani}
+    - {name: Agha Ali Raza}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Wassay Sajjad}
+    - {name: Ayesha Ali}
+    - {name: Asher Javaid}
+    - {name: Muhammad Abdullah Sohail}
+    - {name: Abdul Hameed Azeemi}
+  venue: Scientific Reports
+  venue_note: " (Nature Portfolio)"
+  links:
+    - {label: Scientific Reports, url: "https://doi.org/10.1038/s41598-026-39046-w"}
+    - {label: PDF, url: "https://www.nature.com/articles/s41598-026-39046-w.pdf"}
+    - {label: arXiv (earlier version), url: "https://arxiv.org/abs/2509.08803"}
+  summary: >-
+    Tests nine LLMs on 5,000 claims already assessed by 174 professional fact-checking organizations
+    across 47 languages. Smaller, more accessible models are confident despite lower accuracy, a pattern
+    that resembles the Dunning-Kruger effect, and the gaps are widest for non-English languages and
+    claims from the Global South.
+
+- id: safeguarding-children
+  title: "Safeguarding Children at Scale: Cost-Effective Multimodal LLM Detection of Inappropriate YouTube Advertising"
+  year: 2026
+  date: 2026-01
+  authors:
+    - {name: Eman Nabeel, person: eman-nabeel, equal: true}
+    - {name: Haleema Jamil, person: haleema-jamil, equal: true}
+    - {name: Shizza Asher, person: shizza, equal: true}
+    - {name: Zaeem Mohtashim Khan, person: zaeem, equal: true}
+    - {name: Nida Tanveer, person: nida-tanveer}
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: The Web Conference 2026 (Web4Good track)
+  links:
+    - {label: ACM Digital Library, url: "https://dl.acm.org/doi/10.1145/3774904.3793040"}
+  summary: >-
+    Evaluates multimodal LLMs at spotting inappropriate ads in children's YouTube content, and
+    introduces a frame-sampling pipeline that cuts moderation cost about 21 times with little loss in
+    accuracy.
+  short_venue: The Web Conference 2026
+  short_note: Web4Good track
+
+- id: maestro
+  title: "Peeking Under the Hood of Multi-Agent Systems"
+  year: 2026
+  date: 2026-05
+  authors:
+    - {name: Tie Ma}
+    - {name: Yixi Chen}
+    - {name: Vaastav Anand}
+    - {name: Alessandro Cornacchia}
+    - {name: Amândio R. Faustino}
+    - {name: Guanheng Liu}
+    - {name: Shan Zhang}
+    - {name: Hongbin Luo}
+    - {name: Suhaib A. Fahmy}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Marco Canini}
+  venue: ACM Conference on AI and Agentic Systems 2026
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3786335.3813204"}
+    - {label: arXiv (earlier version), url: "https://arxiv.org/abs/2601.00481"}
+  summary: >-
+    Introduces MAESTRO, an open-source platform that standardizes the metrics for evaluating LLM-based
+    multi-agent systems. Profiling 12 representative systems shows that their high-level interaction
+    structure stays stable while execution order varies substantially, and that tool use brings strong
+    architecture-dependent cost and accuracy trade-offs.
+
+- id: bagel
+  title: "Efficient and Adaptable Detection of Malicious LLM Prompts via Bootstrap Aggregation"
+  year: 2026
+  date: 2026-07
+  authors:
+    - {name: Shayan Ali Hassan, person: shayan-ali-hassan}
+    - {name: Zaeem Mohtashim Khan, person: zaeem}
+    - {name: Tao Ni}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Marco Canini}
+  venue: OSDI 2026 (poster)
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2602.08062"}
+    - {label: OSDI 2026 posters, url: "https://www.usenix.org/conference/osdi26/poster-session"}
+  summary: >-
+    BAGEL is an ensemble of small classifiers that detects malicious prompts at a fraction of the cost
+    of large LLM guardrails, and absorbs a new attack family with a single fine-tune.
+  short_venue: OSDI 2026 poster
+  short_summary: >-
+    BAGEL, an ensemble of small classifiers that detects malicious prompts at a fraction of the cost of
+    large LLM guardrails, and absorbs a new attack family with a single fine-tune. Joint work with
+    collaborators at KAUST.
+
+
+# ---------- 2025 ----------
+
+- id: bgp-india-bangladesh
+  title: "Ten Years of Event-Driven BGP Evolution in India and Bangladesh"
+  year: 2025
+  date: 2025-11
+  authors:
+    - {name: Namwar Ahmad Rauf, person: namwar}
+    - {name: Faheem Shehzad Choudhry, person: faheem}
+    - {name: Ayesha Mirza}
+    - {name: Muhammad Saqib Ilyas}
+    - {name: Qasim Lone}
+    - {name: James H. Cowie}
+    - {name: Kavé Salamatian}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Zartash Afzal Uzmi}
+    - {name: Giuseppe Platania}
+    - {name: Frédérick Douzet}
+    - {name: Isabelle Saint-Mézard}
+  venue: AINTEC 2025
+  award: Best Paper Award
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3763400.3763450"}
+  summary: >-
+    A ten-year study (2015 to 2025) of how India's and Bangladesh's networks depend on each other, using
+    BGP routing data. It finds that Bangladesh relies increasingly on India for upstream resilience, and
+    introduces the Relative Dependency Ratio to measure this dependence and the effect of events such as
+    a transit agreement starting and being suspended.
+
+- id: semantic-caching
+  title: "LLM-Enabled Semantic Caching for Affordable Web Access"
+  year: 2025
+  date: 2025-12
+  authors:
+    - {name: Hafsa Akbar, person: hafsa-akbar}
+    - {name: Danish Athar, person: danish-athar}
+    - {name: Muhammad Ayain Fida Rana, person: ayain-fida-rana}
+    - {name: Zartash Afzal Uzmi}
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: Women in ML Workshop @ NeurIPS 2025
+  links:
+    - {label: OpenReview, url: "https://openreview.net/forum?id=tHK6X9WIAE"}
+    - {label: arXiv (earlier version), url: "https://arxiv.org/abs/2506.20420"}
+  summary: >-
+    Uses multimodal LLMs to decide when an image on a web page can be replaced by a similar image
+    already cached, so users download fewer bytes where mobile data is expensive. On news and media
+    websites it saved more bytes than exact caching.
+  short_summary: >-
+    Uses LLMs on the server side to spot images on a web page that are similar enough to reuse, so pages
+    cost users less data to load.
+
+- id: dmas-forge
+  title: "DMAS-Forge: A Framework for Transparent Deployment of AI Applications as Distributed Systems"
+  year: 2025
+  date: 2025-10
+  authors:
+    - {name: Alessandro Cornacchia}
+    - {name: Vaastav Anand}
+    - {name: Muhammad Bilal}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Marco Canini}
+  venue: 1st Workshop on Systems for Agentic AI (SAA) 2025
+  links:
+    - {label: arXiv, url: "https://arxiv.org/abs/2510.11872"}
+  summary: >-
+    Separates an agent application's logic from how it is deployed, so multi-agent applications can run
+    as distributed systems in different deployment setups with little manual work. A vision paper with a
+    prototype.
+  short_venue: Workshop on Systems for Agentic AI (SAA) 2025
+  short_summary: >-
+    Separates an agent application's logic from how it is deployed, and aims to generate the glue code
+    and configuration needed to run its agents as a distributed system in different deployment setups.
+
+- id: extreme-image-compression
+  title: "Quality-Preserving Extreme Image Compression: Using Interpretable Conditioning Inputs with Diffusion Models"
+  year: 2025
+  date: 2025-05
+  authors:
+    - {name: Shayan Ali Hassan, person: shayan-ali-hassan}
+    - {name: Danish Humair, person: danish-humair}
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: ECML PKDD 2025
+  links:
+    - {label: Springer, url: "https://doi.org/10.1007/978-3-032-06066-2_23"}
+    - {label: arXiv (earlier version), url: "https://arxiv.org/abs/2407.04542"}
+  summary: >-
+    Sends a text prompt plus small conditioning inputs, such as edges and a color palette, instead of an
+    image, and rebuilds the image at the client or the edge with a text-to-image diffusion model. This
+    saves most of the bandwidth that loading images normally takes.
+  short_summary: >-
+    Compresses images extremely while preserving quality, by conditioning a diffusion model on
+    interpretable inputs.
+
+- id: edgewarp
+  title: "Warping the Edge: Enabling Instant Mobility for Stateful Applications over 5G and Beyond"
+  year: 2025
+  date: 2025-12
+  authors:
+    - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
+    - {name: Faaiq Bilal, person: faaiq-bilal}
+    - {name: Mutahar Ali, person: mutahar-ali}
+    - {name: Syed Muhammad Ali Nawazish, person: nawazish}
+    - {name: Amir Salman}
+    - {name: Shazer Ali, person: shazer-ali}
+    - {name: Fawad Ahmad}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: ACM/IEEE Symposium on Edge Computing (SEC) 2025
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3769102.3770610"}
+    - {label: arXiv (earlier version), url: "https://arxiv.org/abs/2412.10927"}
+  summary: >-
+    Presents EdgeWarp, which mirrors an edge application's state at the edge sites a user is likely to
+    move to next, using a two-step synchronization protocol, and tells the 5G network each session's
+    latency budget so critical flows are prioritized during handover. It cuts mobility-induced downtime
+    by up to 15.4 times.
+  short_venue: ACM/IEEE SEC 2025
+  short_summary: >-
+    A system design that keeps stateful edge applications responsive as their users move between 5G
+    cells, by cutting the delay of moving application state to the next edge site.
+
+
+# ---------- 2024 ----------
+
+- id: child-ad-exposure
+  title: "Analyzing Ad Exposure and Content in Child-Oriented Videos on YouTube"
+  year: 2024
+  date: 2024-05
+  authors:
+    - {name: Emaan Bilal Khan, person: emaan-bilal}
+    - {name: Nida Tanveer, person: nida-tanveer}
+    - {name: Aima Shahid}
+    - {name: Mohammad Jaffer Iqbal}
+    - {name: Haashim Ali Mirza}
+    - {name: Armish Javed}
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: The Web Conference (WWW) 2024
+  venue_note: ", Singapore"
+  links:
+    - {label: ACM Digital Library, url: "https://dl.acm.org/doi/10.1145/3589334.3645585"}
+    - {label: Results, url: "safe-online/www-2024.html"}
+  summary: >-
+    Measures what ads appear on child-oriented YouTube videos in 10 countries, five with strong
+    child-protection policy and five with weak, across 1,500 videos and 24,148 ads, and examines how ad
+    exposure and ad content differ between them.
+
+- id: youtube-ad-data-costs
+  title: "Uncovering the Hidden Data Costs of Mobile YouTube Video Ads"
+  year: 2024
+  date: 2024-05
+  authors:
+    - {name: Emaan Atique, person: emaan-atique}
+    - {name: Saad Sher Alam, person: saad-sher-alam}
+    - {name: Harris Ahmad}
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: The Web Conference (WWW) 2024
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3589334.3645496"}
+  summary: >-
+    The first independent measurement of how much mobile data YouTube video ads use, based on over
+    46,000 ads. It finds avoidable sources of data wastage and shows what that wastage costs users in
+    each country against local mobile data prices.
+
+
+# ---------- 2023 ----------
+
+- id: web-affordability-framework
+  title: "A Framework for Improving Web Affordability and Inclusiveness"
+  year: 2023
+  date: 2023-09
+  authors:
+    - {name: Rumaisa Habib, person: rumaisa}
+    - {name: Sarah Tanveer, person: sarah-tanveer}
+    - {name: Aimen Inam}
+    - {name: Haseeb Ahmed, person: haseeb-ahmed}
+    - {name: Ayesha Ali}
+    - {name: Zartash Afzal Uzmi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Ihsan Ayyub Qazi}
+  venue: ACM SIGCOMM 2023
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3603269.3604872"}
+    - {label: Code, url: "https://github.com/nsgLUMS/sigcomm2023-aw4a"}
+  summary: >-
+    Proposes a framework and a fairness metric that adapt a web page's complexity to local mobile data
+    prices and incomes, producing pages that keep as much quality as possible within a target size. An
+    analysis of 99 countries shows it balances affordability and page quality better while preserving
+    privacy.
+
+- id: inclusive-federated-learning
+  title: "Learning Fast and Slow: Towards Inclusive Federated Learning"
+  year: 2023
+  date: 2023-09
+  authors:
+    - {name: Muhammad Tahir Munir}
+    - {name: Muhammad Mustansar Saeed}
+    - {name: Mahad Ali}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Agha Ali Raza}
+    - {name: Ihsan Ayyub Qazi}
+  venue: ECML PKDD 2023
+  links:
+    - {label: Springer, url: "https://doi.org/10.1007/978-3-031-43415-0_23"}
+    - {label: Code, url: "https://github.com/FederatedResearch/hasaas"}
+    - {label: arXiv (earlier version), url: "https://arxiv.org/abs/2110.14205"}
+  summary: >-
+    Lets slow devices take part in federated learning by training a pruned, smaller version of the
+    global model that fits their capabilities, with an aggregation method designed for uneven data
+    across clients. It converges robustly and is fairer than standard Federated Averaging.
+
+- id: public-service-websites
+  title: "A First Look at Public Service Websites from the Affordability Lens"
+  year: 2023
+  date: 2023-04
+  authors:
+    - {name: Rumaisa Habib, person: rumaisa}
+    - {name: Aimen Inam}
+    - {name: Ayesha Ali}
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: The Web Conference (WWW) 2023
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3543507.3583415"}
+    - {label: Code, url: "https://github.com/nsgLUMS/public-service-sites"}
+  summary: >-
+    Collects 1,900 government websites from nine developing and nine developed countries and finds that
+    those in developing countries generally miss the UN Broadband Commission's affordability target.
+    Reducing page sizes would bring several countries within or closer to it.
+
+
+# ---------- 2022 ----------
+
+- id: cellclone
+  title: "Enabling Emerging Edge Applications Through a 5G Control Plane Intervention"
+  year: 2022
+  date: 2022-11
+  authors:
+    - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
+    - {name: Muhammad Ali Nawazish, person: nawazish}
+    - {name: Muhammad Taimoor Tariq, person: taimoor-tariq}
+    - {name: Muhammad Basit Iqbal Awan, person: basit-iqbal-awan}
+    - {name: Muhammad Taqi Raza}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: ACM CoNEXT 2022
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3555050.3569130"}
+    - {label: Code, url: "https://github.com/nsgLUMS/cellclone"}
+  summary: >-
+    Presents CellClone, an edge-based 5G control plane that runs several active copies of control
+    processing at the network edge, with a custom quorum-based protocol to keep their state consistent.
+    It speeds up control operations by a median of more than 3.8 times despite node failures and
+    stragglers, and cuts missed deadlines for autonomous cars and VR applications by more than 90%.
+
+- id: memory-pressure-video-qoe
+  title: "Coal Not Diamonds: How Memory Pressure Falters Mobile Video QoE"
+  year: 2022
+  date: 2022-11
+  authors:
+    - {name: Talha Waheed, person: talha-waheed}
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zahaib Akhtar}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: ACM CoNEXT 2022
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3555050.3569120"}
+    - {label: Code and data, url: "https://github.com/nsgLUMS/mobileVideo"}
+  summary: >-
+    Studies how low memory on smartphones hurts mobile video, through a user study, a survey, and
+    experiments on real phones. Memory pressure is common and, when streaming high-quality video, causes
+    mean frame drop rates of 9 to 100% across phones, mainly because of how video processes interact
+    with the kernel's memory management.
+
+- id: android-go
+  title: "Causal Impact of Android Go on Mobile Web Performance"
+  year: 2022
+  date: 2022-10
+  authors:
+    - {name: Muhammad Abdullah, person: muhammad-abdullah}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Ihsan Ayyub Qazi}
+  venue: ACM Internet Measurement Conference (IMC) 2022
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3517745.3561456"}
+    - {label: Code and data, url: "https://github.com/nsgLUMS/androidGo-imc22"}
+  summary: >-
+    The first independent analysis of how Android Go, a lightweight Android for entry-level phones,
+    causally affects mobile web performance, using controlled experiments and econometric methods to get
+    unbiased estimates.
+
+- id: neutrino-journal
+  title: "Neutrino: A Fast and Consistent Edge-Based Cellular Control Plane"
+  year: 2022
+  date: 2022-09
+  authors:
+    - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
+    - {name: Syed Muhammad Nawazish Ali, person: nawazish}
+    - {name: Muhammad Taimoor Tariq, person: taimoor-tariq}
+    - {name: Syed Usman Jafri, person: syed-usman-jafri}
+    - {name: Adnan Abbas, person: adnan-abbas}
+    - {name: Syeda Mashal Abbas Zaidi, person: mashal-abbas}
+    - {name: Muhammad Basit Iqbal Awan, person: basit-iqbal-awan}
+    - {name: Zartash Afzal Uzmi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: IEEE/ACM Transactions on Networking
+  venue_note: " 31(2)"
+  links:
+    - {label: IEEE Xplore, url: "https://doi.org/10.1109/TNET.2022.3202496"}
+    - {label: Code, url: "https://github.com/nsgLUMS/neutrino"}
+  summary: >-
+    Presents Neutrino, an edge-based cellular control plane that completes control procedures up to 3.1
+    times faster than existing 5G without failures and up to 5.6 times faster under failures, in testbed
+    tests with real traffic traces. This improves AR/VR and self-driving car performance by up to 2.5
+    and 2.8 times.
+
+
+# ---------- 2021 ----------
+
+- id: rethinking-web-affordability
+  title: "Rethinking Web for Affordability and Inclusion"
+  year: 2021
+  date: 2021-11
+  authors:
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Ayesha Ali}
+    - {name: Muhammad Abdullah, person: muhammad-abdullah}
+    - {name: Rumaisa Habib, person: rumaisa}
+  venue: ACM Workshop on Hot Topics in Networks (HotNets) 2021
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3484266.3487376"}
+    - {label: PDF, url: "https://web.lums.edu.pk/~zafar/hotnets21.pdf"}
+  summary: >-
+    Proposes a framework and a fairness metric for rethinking the Web around affordability, adapting web
+    complexity to local mobile broadband prices and incomes. A preliminary evaluation shows it balances
+    web quality and affordability while preserving privacy.
+
+
+# ---------- 2020 ----------
+
+- id: memory-pressure-browsing
+  title: "Mobile Web Browsing Under Memory Pressure"
+  year: 2020
+  date: 2020-10
+  authors:
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Theophilus A. Benson}
+    - {name: Ghulam Murtaza, person: ghulam-murtaza}
+    - {name: Ehsan Latif, person: ehsan-latif}
+    - {name: Abdul Manan, person: abdul-manan}
+    - {name: Abrar Tariq, person: abrar-tariq}
+  venue: ACM SIGCOMM Computer Communication Review 50(4)
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3431832.3431837"}
+    - {label: PDF, url: "https://web.lums.edu.pk/~zafar/sigcomm-ccr-20.pdf"}
+  summary: >-
+    Measures how much memory popular web pages use across phones, browsers, and Android versions, where
+    it goes inside the browser, and how performance suffers under memory pressure. The optimizations it
+    proposes cut the memory footprint, improve performance, and make browser crashes less likely when
+    memory is low.
+
+- id: neutrino-sigcomm
+  title: "A Low Latency and Consistent Cellular Control Plane"
+  year: 2020
+  date: 2020-07
+  authors:
+    - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
+    - {name: Syed Usman Jafri, person: syed-usman-jafri}
+    - {name: Azam Ikram, person: azam-ikram}
+    - {name: Wasiq Noor Ahmad Qasmi, person: wasiq-qasmi}
+    - {name: Muhammad Ali Nawazish, person: nawazish}
+    - {name: Zartash Afzal Uzmi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: ACM SIGCOMM 2020
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3387514.3406218"}
+    - {label: PDF, url: "https://web.lums.edu.pk/~zafar/sigcomm2020.pdf"}
+  summary: >-
+    Designs Neutrino, a cellular control plane built for 5G's low-latency needs. In testbed tests with
+    real traffic traces it completes control procedures up to 3.1 times faster without failures and up
+    to 5.6 times faster under failures than existing cellular core proposals, and improves AR/VR and
+    self-driving car performance by up to 2.5 and 2.8 times over today's EPC.
+
+- id: web-light
+  title: "Deconstructing Google's Web Light Service"
+  year: 2020
+  date: 2020-04
+  authors:
+    - {name: Ammar Tahir, person: ammar-tahir}
+    - {name: Muhammad Tahir Munir}
+    - {name: Shaiq Munir Malik}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Ihsan Ayyub Qazi}
+  venue: The Web Conference (WWW) 2020
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3366423.3380168"}
+    - {label: PDF, url: "https://web.lums.edu.pk/~zafar/weblight_www2020.pdf"}
+  summary: >-
+    The first independent study of Google's Web Light, which rewrites pages on the fly for users on slow
+    phones. It examines how Web Light changes pages, how ads appear on them, how fast they load, the
+    privacy concerns for users and publishers, and whether it could be used to circumvent censorship.
+
+
+# ---------- 2019 ----------
+
+- id: fast-epc
+  title: "Fast EPC: A Low Latency Cellular Control Plane"
+  year: 2019
+  date: 2019-08
+  authors:
+    - {name: Mukhtiar Ahmad, person: mukhtiar-ahmad}
+    - {name: Wasiq Noor Ahmad Qasmi, person: wasiq-qasmi}
+    - {name: Syed Usman Jafri, person: syed-usman-jafri}
+    - {name: Ridah Naseem}
+    - {name: Muhammad Ali Nawazish, person: nawazish}
+    - {name: Muhammed Azam Ikram, person: azam-ikram}
+    - {name: Zartash Afzal Uzmi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+  venue: ACM SIGCOMM 2019 (poster)
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3342280.3342324"}
+  summary: >-
+    An edge-based cellular control plane that cuts control-plane latency by serializing control messages
+    quickly and recovering rapidly from failures.
+
+- id: device-aware-streaming
+  title: "Device-Aware Adaptive Video Streaming"
+  year: 2019
+  date: 2019-08
+  authors:
+    - {name: Arsalan Ali Jumani, person: arsalan-jumani}
+    - {name: Fizza Zafar, person: fizza-zafar}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Ihsan Ayyub Qazi}
+  venue: ACM SIGCOMM 2019 (poster)
+  links:
+    - {label: ACM Digital Library, url: "https://doi.org/10.1145/3342280.3342321"}
+  summary: >-
+    Analyzes how and when a phone's memory pressure hurts video performance, and proposes DAVS, a
+    video-player module that adjusts the playback buffer size and the video bitrate to the device's
+    memory pressure.
+
+
+# ---------- 2018 ----------
+
+- id: poor-video-streaming
+  title: "Unraveling Poor Video Streaming Experiences in the Developing World"
+  year: 2018
+  date: 2018-10
+  authors:
+    - {name: Arsalan Ali Jumani, person: arsalan-jumani}
+    - {name: Fizza Zafar, person: fizza-zafar}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Ihsan Ayyub Qazi}
+  venue: ACM Internet Measurement Conference (IMC) 2018 (poster)
+  links:
+    - {label: IMC 2018 posters, url: "https://conferences.sigcomm.org/imc/2018/posters/"}
+
+- id: low-end-web-browsing
+  title: "Untangling Web Browsing on Low-end Mobile Devices"
+  year: 2018
+  date: 2018-10
+  authors:
+    - {name: Ihsan Ayyub Qazi}
+    - {name: Zafar Ayyub Qazi, person: zafar}
+    - {name: Theophilus Benson}
+    - {name: Zaid Ahmed Farooq}
+    - {name: Abdul Lateef Haamid}
+    - {name: Sohaib Ahmad}
+    - {name: Bismah Babar}
+  venue: ACM Internet Measurement Conference (IMC) 2018 (poster)
+  links:
+    - {label: IMC 2018 posters, url: "https://conferences.sigcomm.org/imc/2018/posters/"}

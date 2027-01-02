@@ -1,0 +1,67 @@
+---
+layout: default
+---
+    <div class="page-header">
+      <div class="wrap">
+{%- comment -%}
+  A current member's own page, built from their entry in _data/people.yml. The page itself is people/<id>/index.html,
+  which only sets layout, person (their id), title, section and description.
+  Faculty pages list the researchers in the lab; everyone else's lists their projects.
+{%- endcomment -%}
+{%- assign h = site.data.people | where: "id", page.person | first %}
+        <a class="back-link" href="../../people.html">← All people</a>
+        <div class="person-hero">
+          {% include avatar.html root="../../" person=h size=180 class="avatar xl" %}
+          <div>
+            <h1>{{ h.name }}</h1>
+            <p class="role">{{ h.role }}</p>
+{%- if h.bio %}
+            <p class="lead">{{ h.bio }}</p>
+{%- endif -%}
+{%- if h.bio_more or h.bio_page_only %}
+            <p>{{ h.bio_more }}{% if h.bio_more and h.bio_page_only %}{{ " " }}{% endif %}{{ h.bio_page_only }}</p>
+{%- endif -%}
+{%- if h.email %}
+            <p class="paper-meta">Email: <a href="mailto:{{ h.email }}">{{ h.email }}</a></p>
+{%- endif %}
+            <p class="paper-links">{% for l in h.links %}<a href="{{ l.url | escape }}">{{ l.label }}</a>{% endfor %}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section alt">
+      <div class="wrap">
+{%- if h.group == "faculty" %}
+        <h2>Researchers in the lab</h2>
+        <ul class="people">
+{%- assign researchers = site.data.people | where: "status", "current" | where: "group", "researchers" -%}
+{%- for r in researchers %}
+            <li>
+              <a href="../{{ r.id }}/">{% include avatar.html root="../../" person=r size=64 class="avatar" %}</a>
+              <div>
+                <a class="person-name" href="../{{ r.id }}/">{{ r.name }}</a>
+                <p>{{ r.role }}</p>
+              </div>
+            </li>
+{%- endfor %}
+        </ul>
+        <p class="paper-links"><a href="../../publications.html">Lab publications →</a></p>
+{%- else %}
+        <div class="person-projects">
+          <h2>Projects with Dr. Zafar Qazi</h2>
+{%- if h.projects %}
+          <ul class="papers">
+{%- for project in h.projects %}
+            <li>
+{%- include project.html id=project.paper note=project.note %}
+            </li>
+{%- endfor %}
+          </ul>
+{%- elsif h.projects_note %}
+          <p class="paper-desc">{{ h.projects_note }}</p>
+{%- endif %}
+        </div>
+{%- endif %}
+      </div>
+    </section>

@@ -1,0 +1,16 @@
+{%- comment -%}
+  The title, venue and description of one paper or ongoing project, in short form.
+  Used on people's pages (_layouts/person.html) and, through research-paper.html, on the Research page.
+  Use: {% raw %}{% include project.html id="an-id-from-publications.yml" note="optional extra" %}{% endraw %}
+  short_venue, short_note and short_summary are used when a paper has them.
+{%- endcomment -%}
+{%- assign p = site.data.publications | where: "id", include.id | first -%}
+{%- assign url = p.links[0].url -%}
+{%- if p.status == "ongoing" -%}{%- assign venue = "Ongoing" -%}{%- else -%}{%- assign venue = p.short_venue | default: p.venue -%}{%- endif -%}
+{%- assign summary = p.short_summary | default: p.summary %}
+              <p class="paper-title">{% if url %}<a href="{{ url | escape }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+              <p class="paper-meta">{{ venue }}{% if p.short_note %} · {{ p.short_note }}{% endif %}{% if include.note %} · {{ include.note }}{% endif %}</p>
+{%- if summary %}
+              <p class="paper-desc">{{ summary }}</p>
+{%- endif -%}
+{%- comment -%} The closing dash keeps blank lines out of the page. {%- endcomment -%}
